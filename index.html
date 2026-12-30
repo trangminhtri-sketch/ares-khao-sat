@@ -1046,16 +1046,30 @@
 
                 <div class="q-block" id="qBlock2">
                   <div class="q-label-row">
-                    <h3 class="q-title"><span class="q-num num">02.</span>Tổng diện tích khu vực có dùng máy lạnh khoảng bao nhiêu m²? *</h3>
+                    <h3 class="q-title"><span class="q-num num">02.</span>Có bao nhiêu phòng đang dùng máy lạnh? *</h3>
                     <span class="q-hint">Chọn 1 đáp án</span>
                   </div>
                   <div class="opt-grid-short">
-                    <label class="opt-row"><input type="radio" name="q2_rooms" value="Dưới 60 m² (1 - 2 phòng)" /> <span class="num">Dưới 60 m² (1 – 2 phòng nhỏ)</span></label>
-                    <label class="opt-row"><input type="radio" name="q2_rooms" value="60 - 100 m² (2 - 4 phòng / 1 sàn)" /> <span class="num">60 – 100 m² (2 – 4 phòng / 1 sàn)</span></label>
-                    <label class="opt-row"><input type="radio" name="q2_rooms" value="100 - 200 m² (4 - 8 phòng)" /> <span class="num">100 – 200 m² (4 – 8 phòng)</span></label>
-                    <label class="opt-row"><input type="radio" name="q2_rooms" value="Trên 200 m²" /> <span class="num">Trên 200 m²</span></label>
+                    <label class="opt-row"><input type="radio" name="q2_rooms" value="1 - 2 phòng" /> <span>1 – 2 phòng</span></label>
+                    <label class="opt-row"><input type="radio" name="q2_rooms" value="3 - 5 phòng" /> <span>3 – 5 phòng</span></label>
+                    <label class="opt-row"><input type="radio" name="q2_rooms" value="6 - 10 phòng" /> <span>6 – 10 phòng</span></label>
+                    <label class="opt-row"><input type="radio" name="q2_rooms" value="Trên 10 phòng" /> <span>Trên 10 phòng</span></label>
                     <label class="opt-row"><input type="radio" name="q2_rooms" value="Chưa có máy lạnh" /> <span>Chưa có máy lạnh</span></label>
                     <label class="opt-row"><input type="radio" name="q2_rooms" value="Không rõ" /> <span>Không rõ</span></label>
+                  </div>
+
+                  <div style="margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--bg-soft);border:1px solid var(--border);">
+                    <label class="field-label" for="q2AreaM2Input" style="margin-bottom:8px;">Diện tích trung bình 1 phòng / khu vực (không bắt buộc — giúp nhẩm sẵn tiền thiết bị ở Bước 3):</label>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                      <button type="button" class="area-chip q2-m2-chip num" data-m2="30" onclick="pickQ2AreaChip(30)" style="min-height:36px;padding:4px 11px;">30 m²</button>
+                      <button type="button" class="area-chip q2-m2-chip num" data-m2="50" onclick="pickQ2AreaChip(50)" style="min-height:36px;padding:4px 11px;">50 m²</button>
+                      <button type="button" class="area-chip q2-m2-chip num" data-m2="70" onclick="pickQ2AreaChip(70)" style="min-height:36px;padding:4px 11px;">70 m²</button>
+                      <button type="button" class="area-chip q2-m2-chip num" data-m2="100" onclick="pickQ2AreaChip(100)" style="min-height:36px;padding:4px 11px;">100 m²</button>
+                      <div class="input-unit-wrap" style="max-width:165px;min-height:38px;">
+                        <input id="q2AreaM2Input" type="number" min="5" max="5000" step="1" class="num" placeholder="Nhập m²" oninput="onQ2AreaManualInput()" style="padding:6px 10px;font-size:14.5px;" />
+                        <span class="unit-tag" style="padding:0 10px;font-size:13.5px;">m²</span>
+                      </div>
+                    </div>
                   </div>
                   <div id="errQ2" class="field-error" role="alert"></div>
                 </div>
@@ -1131,19 +1145,35 @@
 
               <!-- BƯỚC 3: NGÂN SÁCH THEO M² VÀ LIÊN HỆ -->
               <div id="surveyStep3" class="survey-step hidden">
-                <!-- Câu 06: Hỏi đơn giá theo m² hoặc tổng thiết bị trước khi hiện bảng giá câu 07 -->
+                <!-- Câu 06: Ngân sách tối đa theo đơn giá đ/m² + Bảng nhẩm sẵn 30m2 / 50m2 / 70m2 / 100m2 luôn hiển thị -->
                 <div class="q-block" id="qBlock6">
                   <div class="q-label-row">
-                    <h3 class="q-title"><span class="q-num num">06.</span>Bạn sẵn sàng chi tối đa khoảng bao nhiêu trên mỗi m² cho phần thiết bị (chưa tính công lắp đặt)? *</h3>
+                    <h3 class="q-title"><span class="q-num num">06.</span>Ngân sách tối đa cho 1 phòng bạn sẵn sàng chi là bao nhiêu (tính theo đơn giá trên mỗi m² thiết bị, chưa gồm lắp đặt)? *</h3>
                   </div>
-                  <div style="margin-bottom:8px;">
-                    <label class="field-label" for="q6BudgetInput">Nhập đơn giá thiết bị tối đa theo m² (ví dụ: 50.000 đ/m² ≈ 4.000.000 đ cho sàn 80 m²)</label>
+
+                  <div class="area-presets" style="margin:0 0 10px;">
+                    <button type="button" class="area-chip q6-rate-chip num" data-rate="40000" onclick="pickQ6RateChip(40000)" style="min-height:36px;padding:4px 12px;">40.000 đ/m²</button>
+                    <button type="button" class="area-chip q6-rate-chip num" data-rate="50000" onclick="pickQ6RateChip(50000)" style="min-height:36px;padding:4px 12px;">50.000 đ/m²</button>
+                    <button type="button" class="area-chip q6-rate-chip num" data-rate="65000" onclick="pickQ6RateChip(65000)" style="min-height:36px;padding:4px 12px;">65.000 đ/m²</button>
+                    <button type="button" class="area-chip q6-rate-chip num" data-rate="80000" onclick="pickQ6RateChip(80000)" style="min-height:36px;padding:4px 12px;">80.000 đ/m²</button>
+                  </div>
+
+                  <div style="margin-bottom:10px;">
+                    <label class="field-label" for="q6BudgetInput">Hoặc tự nhập đơn giá thiết bị tối đa theo m²</label>
                     <div class="input-unit-wrap">
                       <input id="q6BudgetInput" type="text" inputmode="numeric" class="num" placeholder="Ví dụ: 50.000" oninput="onQ6BudgetTyping(this)" />
                       <span class="unit-tag">đ / m²</span>
                     </div>
-                    <p id="q6EquivHint" class="num" style="margin:6px 0 0;font-size:14px;color:var(--teal);display:none;"></p>
                   </div>
+
+                  <!-- BẢNG QUY ĐỔI ĐỂ SẴN Ở DƯỚI CHO DỄ TÍNH (30m² = ...tr, 50m² = ...tr, 70m² = ...tr, 100m² = ...tr) -->
+                  <div id="q6ReadyCalcBox" style="margin-bottom:12px;padding:12px 14px;border-radius:14px;background:var(--bg-soft);border:1px solid var(--border);">
+                    <div id="q6ReadyTitle" style="font-size:13.5px;color:var(--muted);margin-bottom:8px;">
+                      Bảng nhẩm sẵn tổng tiền thiết bị 1 phòng (minh họa ở mức <strong class="num" style="color:var(--text);">50.000 đ/m²</strong>):
+                    </div>
+                    <div id="q6ReadyGrid" class="num" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;"></div>
+                  </div>
+
                   <label class="opt-row" id="q6UnsureRow">
                     <input type="checkbox" id="q6UnsureChk" onchange="onQ6UnsureToggle(this)" />
                     <span>Chưa đủ thông tin để quyết định</span>
@@ -1151,8 +1181,8 @@
                   <div id="errQ6" class="field-error" role="alert"></div>
                 </div>
 
-                <!-- Câu 07: Hiện sau câu 06, giá trạm dao động theo thị trường & rõ gói tháng bao gồm AI Detect -->
-                <div class="q-block hidden" id="qBlock7">
+                <!-- Câu 07: Luôn hiển thị rõ ràng, không bị ẩn -->
+                <div class="q-block" id="qBlock7">
                   <div class="q-label-row">
                     <h3 class="q-title"><span class="q-num num">07.</span>Bạn ưu tiên phương án đầu tư nào? *</h3>
                     <span class="q-hint">Chưa bao gồm công lắp đặt</span>
@@ -1193,19 +1223,22 @@
             </form>
           </div>
 
-          <!-- Màn hình cảm ơn -->
-          <div id="surveyThankYou" class="hidden" style="text-align:center;padding:18px 8px;">
-            <div style="width:48px;height:48px;border-radius:999px;background:var(--teal-soft);color:var(--teal);display:inline-flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;margin-bottom:12px;">✓</div>
-            <h3 style="margin:0 0 8px;font-size:22px;">Cảm ơn bạn đã hoàn thành khảo sát!</h3>
-            <p style="margin:0 auto 20px;max-width:500px;color:var(--muted);font-size:15.5px;">
-              Hệ thống đã ghi nhận phản hồi của bạn cho nhóm dự án ARES. Bạn có thể kiểm tra ngay đơn giá theo m² và mức tiết kiệm dự kiến cho khu vực của mình.
+          <!-- Màn hình lời cảm ơn chân thành sau khi hoàn thành khảo sát -->
+          <div id="surveyThankYou" class="hidden" style="text-align:center;padding:24px 12px;">
+            <div style="width:56px;height:56px;border-radius:999px;background:var(--teal-soft);border:1.5px solid var(--teal);color:var(--teal);display:inline-flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;margin-bottom:14px;">✓</div>
+            <h3 style="margin:0 0 10px;font-size:23px;line-height:1.3;">Cảm ơn bạn rất nhiều vì đã hoàn thành khảo sát!</h3>
+            <p style="margin:0 auto 12px;max-width:540px;color:var(--muted);font-size:15.5px;">
+              Những chia sẻ thực tế của bạn là nguồn dữ liệu rất quý giá giúp nhóm dự án <strong>ARES (UII Sandbox – UEH)</strong> hoàn thiện giải pháp và mức chi phí sát với nhu cầu vận hành thực tế nhất. Chúc bạn và cơ sở luôn hoạt động hiệu quả!
             </p>
+            <div id="thankYouTimeBadge" class="m2-pill num" style="margin-bottom:20px;color:var(--teal);border-color:rgba(20,184,166,0.35);">
+              Đã ghi nhận phản hồi thành công
+            </div>
             <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
               <button type="button" class="btn btn-primary" onclick="navigateTab('calc', true)">
-                Tính chi phí cho không gian của bạn →
+                Nhẩm nhanh theo phòng của bạn →
               </button>
               <button type="button" class="btn" onclick="resetSurveyForAnother()">
-                Gửi thêm phiếu khác
+                Gửi thêm phiếu khảo sát khác
               </button>
             </div>
           </div>
@@ -2821,32 +2854,89 @@
       });
     }
 
+    function pickQ2AreaChip(m2) {
+      document.getElementById('q2AreaM2Input').value = m2;
+      document.querySelectorAll('.q2-m2-chip').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.m2) === Number(m2));
+      });
+      renderQ6ReadyConversions();
+    }
+
+    function onQ2AreaManualInput() {
+      const v = Number(document.getElementById('q2AreaM2Input').value);
+      document.querySelectorAll('.q2-m2-chip').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.m2) === v);
+      });
+      renderQ6ReadyConversions();
+    }
+
+    function formatTrieuShort(vnd) {
+      const tr = vnd / 1e6;
+      return tr.toFixed(2).replace(/\.00$/, '').replace(/(\,\d)0$/, '$1').replace('.', ',') + ' triệu';
+    }
+
+    function renderQ6ReadyConversions() {
+      const typedRate = parseFormattedDigits(document.getElementById('q6BudgetInput').value);
+      const hasCustomRate = Number.isFinite(typedRate) && typedRate > 0;
+      const activeRate = hasCustomRate ? typedRate : 50000;
+
+      document.querySelectorAll('.q6-rate-chip').forEach(b => {
+        b.classList.toggle('active', hasCustomRate && Number(b.dataset.rate) === activeRate);
+      });
+
+      const titleEl = document.getElementById('q6ReadyTitle');
+      if (hasCustomRate) {
+        titleEl.innerHTML = `Quy đổi ngay tổng tiền thiết bị 1 phòng theo đơn giá <strong class="num" style="color:var(--teal);">${fmtInt(activeRate)} đ/m²</strong> bạn chọn:`;
+      } else {
+        titleEl.innerHTML = `Bảng nhẩm sẵn tổng tiền thiết bị 1 phòng (ví dụ ở mức <strong class="num" style="color:var(--text);">50.000 đ/m²</strong> — gõ số trên để tự động nhân):`;
+      }
+
+      const baseAreas = [30, 50, 70, 100];
+      const userM2 = Number(document.getElementById('q2AreaM2Input').value);
+      const items = baseAreas.map(a => ({ area: a, isUser: userM2 === a }));
+      if (Number.isFinite(userM2) && userM2 >= 5 && !baseAreas.includes(userM2)) {
+        items.unshift({ area: userM2, isUser: true });
+      }
+
+      document.getElementById('q6ReadyGrid').innerHTML = items.map(it => {
+        const totalVnd = it.area * activeRate;
+        const borderStyle = it.isUser
+          ? 'border:1.5px solid var(--teal);background:var(--teal-soft);'
+          : 'border:1px solid var(--border);background:var(--input-bg);';
+        const tag = it.isUser ? ' (phòng bạn)' : '';
+        return `
+          <div style="padding:9px 11px;border-radius:10px;${borderStyle}font-size:14px;">
+            <span style="color:var(--muted);">${it.area} m²${tag} =</span>
+            <strong style="display:block;font-size:15.5px;color:var(--text);margin-top:2px;">${formatTrieuShort(totalVnd)}</strong>
+          </div>`;
+      }).join('');
+    }
+
+    function pickQ6RateChip(rate) {
+      const inp = document.getElementById('q6BudgetInput');
+      inp.value = fmtInt(rate);
+      document.getElementById('q6UnsureChk').checked = false;
+      setFieldError('errQ6', '');
+      renderQ6ReadyConversions();
+      refreshOptionRowHighlights();
+    }
+
     function onQ6BudgetTyping(el) {
       const val = formatDigitsLive(el);
-      const hint = document.getElementById('q6EquivHint');
       if (Number.isFinite(val) && val > 0) {
         document.getElementById('q6UnsureChk').checked = false;
         setFieldError('errQ6', '');
-        hint.style.display = 'block';
-        hint.textContent = `Quy đổi tham khảo: ~${fmtVnd(val * 80)} cho mặt bằng 80 m² ( hoặc ~${fmtVnd(val * 100)} cho 100 m², chưa tính công lắp đặt )`;
-        revealQuestion7();
-      } else {
-        hint.style.display = 'none';
-        maybeHideQuestion7();
       }
+      renderQ6ReadyConversions();
       refreshOptionRowHighlights();
     }
 
     function onQ6UnsureToggle(chk) {
-      const hint = document.getElementById('q6EquivHint');
       if (chk.checked) {
         document.getElementById('q6BudgetInput').value = '';
-        hint.style.display = 'none';
         setFieldError('errQ6', '');
-        revealQuestion7();
-      } else {
-        maybeHideQuestion7();
       }
+      renderQ6ReadyConversions();
       refreshOptionRowHighlights();
     }
 
@@ -2854,16 +2944,6 @@
       const unsure = document.getElementById('q6UnsureChk').checked;
       const vndPerM2 = parseFormattedDigits(document.getElementById('q6BudgetInput').value);
       return unsure || (Number.isFinite(vndPerM2) && vndPerM2 > 0);
-    }
-
-    function revealQuestion7() {
-      document.getElementById('qBlock7').classList.remove('hidden');
-    }
-
-    function maybeHideQuestion7() {
-      if (!hasValidQ6Answer()) {
-        document.getElementById('qBlock7').classList.add('hidden');
-      }
     }
 
     function validateSurveyStep(step) {
@@ -2883,7 +2963,7 @@
 
         const q2 = form.querySelector('input[name="q2_rooms"]:checked');
         if (!q2) {
-          setFieldError('errQ2', 'Vui lòng chọn quy mô diện tích khu vực có máy lạnh.', 'input[name="q2_rooms"]');
+          setFieldError('errQ2', 'Vui lòng chọn số lượng phòng đang dùng máy lạnh.', 'input[name="q2_rooms"]');
           return false;
         }
         setFieldError('errQ2', '');
@@ -2924,11 +3004,10 @@
 
       if (step === 3) {
         if (!hasValidQ6Answer()) {
-          setFieldError('errQ6', 'Vui lòng nhập đơn giá đ/m² bạn sẵn sàng chi (số dương) hoặc chọn "Chưa đủ thông tin để quyết định".', '#q6BudgetInput');
+          setFieldError('errQ6', 'Vui lòng chọn hoặc nhập đơn giá đ/m² bạn sẵn sàng chi (số dương) hoặc chọn "Chưa đủ thông tin để quyết định".', '#q6BudgetInput');
           return false;
         }
         setFieldError('errQ6', '');
-        revealQuestion7();
 
         const q7 = form.querySelector('input[name="q7_payment"]:checked');
         if (!q7) {
@@ -2972,9 +3051,57 @@
       return `Trên 75.000 đ/m² (~trên 6,0tr / 80m²)`;
     }
 
-    const STORAGE_KEY = 'ares_survey_minimal_v3';
+    const STORAGE_KEY = 'ares_survey_unified_v4';
+    const LEGACY_KEYS = ['ares_web_survey_submissions_v1', 'ares_web_survey_submissions_v2', 'ares_survey_minimal_v3'];
     const WEBHOOK_KEY = 'ares_google_sheet_webhook_url';
     const DEFAULT_WEBHOOK = '';
+
+    // Bảo toàn 100% các bài khảo sát trước đó trong trình duyệt, ánh xạ sang bảng mới, dữ kiện thiếu giữ trống ''
+    function migrateLegacyLocalSurveys() {
+      try {
+        const current = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        const seen = new Set(current.map(r => `${r.timestamp}|${r.q1_model}|${r.q9_contact || ''}`));
+        let added = false;
+
+        LEGACY_KEYS.forEach(k => {
+          const oldArr = JSON.parse(localStorage.getItem(k) || '[]');
+          if (!Array.isArray(oldArr)) return;
+          oldArr.forEach(d => {
+            if (!d || typeof d !== 'object') return;
+            const normalized = {
+              timestamp: d.timestamp || '',
+              q1_model: d.q1_model || '',
+              q2_rooms: d.q2_rooms || '',
+              q2_area_m2: d.q2_area_m2 || '',
+              q3_bill: d.q3_bill || '',
+              q4_waste: d.q4_waste || '',
+              q5_fear: d.q5_fear || d.q7_fear || '',
+              q6_good_price: d.q6_good_price || d.q9a_good_price || '',
+              q6_raw_vnd: d.q6_raw_vnd || '',
+              q7_payment: d.q7_payment || d.q10_payment || '',
+              q8_interest: d.q8_interest || d.q11_pilot || '',
+              q9_contact: d.q9_contact || d.q12_contact || '',
+              calc_bill_vnd: d.calc_bill_vnd || '',
+              calc_tariff: d.calc_tariff || '',
+              calc_rooms: d.calc_rooms || '',
+              calc_hours_day: d.calc_hours_day || '',
+              calc_payback_months: d.calc_payback_months || '',
+              calc_roi_pct: d.calc_roi_pct || ''
+            };
+            const sig = `${normalized.timestamp}|${normalized.q1_model}|${normalized.q9_contact}`;
+            if (!seen.has(sig)) {
+              seen.add(sig);
+              current.push(normalized);
+              added = true;
+            }
+          });
+        });
+
+        if (added) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
+        }
+      } catch (_) {}
+    }
 
     async function handleSurveySubmit(e) {
       e.preventDefault();
@@ -3003,7 +3130,13 @@
 
       const isUnsure = document.getElementById('q6UnsureChk').checked;
       const rawPerM2 = isUnsure ? null : parseFormattedDigits(document.getElementById('q6BudgetInput').value);
-      const q6Bucket = bucketPerM2ForStats(rawPerM2, isUnsure);
+      const q2AreaRaw = document.getElementById('q2AreaM2Input').value.trim();
+      const q2AreaNum = q2AreaRaw ? Number(q2AreaRaw) : null;
+
+      let q6Bucket = bucketPerM2ForStats(rawPerM2, isUnsure);
+      if (!isUnsure && Number.isFinite(rawPerM2) && Number.isFinite(q2AreaNum) && q2AreaNum > 0) {
+        q6Bucket += ` (Phòng ${q2AreaNum}m² ≈ ${fmtVnd(rawPerM2 * q2AreaNum)})`;
+      }
       const q6RawStr = isUnsure ? 'Chưa đủ thông tin' : `${Math.round(rawPerM2)} đ/m²`;
 
       const q8Val = form.querySelector('input[name="q8_interest"]:checked').value;
@@ -3011,10 +3144,12 @@
         ? ''
         : document.getElementById('q9ContactInput').value.trim();
 
+      const nowStr = new Date().toLocaleString('vi-VN');
       const payload = {
-        timestamp: new Date().toLocaleString('vi-VN'),
+        timestamp: nowStr,
         q1_model: q1Val,
         q2_rooms: form.querySelector('input[name="q2_rooms"]:checked').value,
+        q2_area_m2: (Number.isFinite(q2AreaNum) && q2AreaNum > 0) ? `${q2AreaNum} m²` : '',
         q3_bill: form.querySelector('input[name="q3_bill"]:checked').value,
         q4_waste: q4List.join('; '),
         q5_fear: q5List.join('; '),
@@ -3069,6 +3204,7 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
         } catch (_) {}
 
+        document.getElementById('thankYouTimeBadge').textContent = `Đã ghi nhận khảo sát thành công lúc ${nowStr}`;
         document.getElementById('surveyFormContainer').classList.add('hidden');
         document.getElementById('surveyThankYou').classList.remove('hidden');
         scrollElementBelowNav(document.getElementById('surveyAnchor'));
@@ -3085,11 +3221,12 @@
     function resetSurveyForAnother() {
       const form = document.getElementById('aresSurveyForm');
       form.reset();
-      ['q1OtherWrap', 'q4OtherWrap', 'q5OtherWrap', 'qBlock7', 'q8ContactWrap'].forEach(id => {
+      ['q1OtherWrap', 'q4OtherWrap', 'q5OtherWrap', 'q8ContactWrap'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
       });
-      document.getElementById('q6EquivHint').style.display = 'none';
+      document.querySelectorAll('.q2-m2-chip, .q6-rate-chip').forEach(b => b.classList.remove('active'));
       document.getElementById('surveySubmitBtn').textContent = 'Gửi khảo sát';
+      renderQ6ReadyConversions();
       refreshOptionRowHighlights();
       document.getElementById('surveyThankYou').classList.add('hidden');
       document.getElementById('surveyFormContainer').classList.remove('hidden');
@@ -3105,9 +3242,11 @@
         localStorage.setItem(WEBHOOK_KEY, params.get('hook'));
       }
 
+      migrateLegacyLocalSurveys();
       populatePackageOptions();
       initVideoPlayer();
       initSurveyInteractions();
+      renderQ6ReadyConversions();
       selectExamplePreset('80');
       pickCalcAreaPreset(100);
 
