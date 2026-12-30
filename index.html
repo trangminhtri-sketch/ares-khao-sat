@@ -3054,7 +3054,7 @@
     const STORAGE_KEY = 'ares_survey_unified_v4';
     const LEGACY_KEYS = ['ares_web_survey_submissions_v1', 'ares_web_survey_submissions_v2', 'ares_survey_minimal_v3'];
     const WEBHOOK_KEY = 'ares_google_sheet_webhook_url';
-    const DEFAULT_WEBHOOK = '';
+    const DEFAULT_WEBHOOK = 'https://script.google.com/macros/s/AKfycbzUlG6i2PgDjMGqCvuTy8B7hHld--3TRWxjN-KNczV27QKMH8nUhNC2Rf3uJ94iy82ucg/exec';
 
     // Bảo toàn 100% các bài khảo sát trước đó trong trình duyệt, ánh xạ sang bảng mới, dữ kiện thiếu giữ trống ''
     function migrateLegacyLocalSurveys() {
@@ -3171,7 +3171,7 @@
       submitBtn.textContent = 'Đang gửi khảo sát...';
 
       const isLocalServer = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
-      const hookUrl = localStorage.getItem(WEBHOOK_KEY) || DEFAULT_WEBHOOK;
+      const hookUrl = DEFAULT_WEBHOOK || localStorage.getItem(WEBHOOK_KEY) || '';
 
       try {
         if (isLocalServer) {
