@@ -25,8 +25,9 @@
       --teal-soft: rgba(20, 184, 166, 0.14);
       --warn: #F59E0B;
       --warn-soft: rgba(245, 158, 11, 0.14);
-      --danger: #F87171;
-      --danger-soft: rgba(248, 113, 113, 0.14);
+      --danger: #EF4444;
+      --danger-hover: #DC2626;
+      --danger-soft: rgba(239, 68, 68, 0.15);
       --input-bg: #0E1426;
       --nav-bg: rgba(11, 16, 32, 0.92);
     }
@@ -49,6 +50,7 @@
       --warn: #C27803;
       --warn-soft: rgba(194, 120, 3, 0.11);
       --danger: #DC2626;
+      --danger-hover: #B91C1C;
       --danger-soft: rgba(220, 38, 38, 0.10);
       --input-bg: #F8FAFC;
       --nav-bg: rgba(244, 246, 250, 0.94);
@@ -72,7 +74,7 @@
       font-feature-settings: "tnum" 1;
     }
 
-    /* ==================== STICKY NAVIGATION (<= 96px MOBILE) ==================== */
+    /* ==================== STICKY NAVIGATION (<= 100px MOBILE) ==================== */
     .navbar {
       position: sticky;
       top: 0;
@@ -225,6 +227,23 @@
       background: var(--accent-hover);
       border-color: var(--accent-hover);
     }
+    .btn-danger {
+      cursor: pointer;
+      border: 1px solid var(--danger);
+      background: var(--danger);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      min-height: 38px;
+      padding: 6px 13px;
+      border-radius: 10px;
+      transition: background 0.15s ease;
+    }
+    .btn-danger:hover {
+      background: var(--danger-hover);
+      border-color: var(--danger-hover);
+    }
     .btn:disabled {
       opacity: 0.6;
       cursor: not-allowed;
@@ -275,34 +294,6 @@
       height: 100%;
       display: block;
       object-fit: contain;
-    }
-    .video-overlay-play {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(11, 16, 32, 0.28);
-      border: none;
-      cursor: pointer;
-      padding: 0;
-      transition: background 0.16s ease;
-    }
-    .video-overlay-play:hover { background: rgba(11, 16, 32, 0.14); }
-    .video-overlay-play:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
-    .play-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      min-height: 48px;
-      padding: 10px 20px;
-      border-radius: 999px;
-      background: rgba(11, 16, 32, 0.88);
-      border: 1px solid rgba(245, 247, 255, 0.28);
-      color: #F5F7FF;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 700;
     }
     .video-meta {
       display: flex;
@@ -371,7 +362,6 @@
       justify-content: center;
       flex-shrink: 0;
     }
-    body.light .frame-icon { color: var(--accent); }
     .value-frame h2 {
       font-size: 18px;
       line-height: 1.35;
@@ -415,9 +405,7 @@
       .survey-card { padding: 18px 16px; }
     }
 
-    .step-header {
-      margin-bottom: 20px;
-    }
+    .step-header { margin-bottom: 20px; }
     .step-meta {
       display: flex;
       justify-content: space-between;
@@ -428,10 +416,7 @@
       color: var(--text);
       margin-bottom: 10px;
     }
-    .step-pct {
-      color: var(--muted);
-      font-weight: 600;
-    }
+    .step-pct { color: var(--muted); font-weight: 600; }
     .progress-track {
       width: 100%;
       height: 8px;
@@ -464,19 +449,9 @@
       gap: 6px;
       margin-bottom: 12px;
     }
-    .q-title {
-      font-size: 16px;
-      font-weight: 700;
-      margin: 0;
-    }
-    .q-num {
-      color: var(--accent);
-      margin-right: 6px;
-    }
-    .q-hint {
-      font-size: 14px;
-      color: var(--muted);
-    }
+    .q-title { font-size: 16px; font-weight: 700; margin: 0; }
+    .q-num { color: var(--accent); margin-right: 6px; }
+    .q-hint { font-size: 14px; color: var(--muted); }
 
     .opt-grid-short {
       display: grid;
@@ -523,9 +498,7 @@
       cursor: pointer;
     }
 
-    .cond-input-wrap {
-      margin-top: 10px;
-    }
+    .cond-input-wrap { margin-top: 10px; }
 
     .field-error {
       display: none;
@@ -550,7 +523,7 @@
       border-top: 1px solid var(--border);
     }
 
-    /* ==================== INPUT FIELDS WITH UNITS ==================== */
+    /* ==================== INPUTS & AREA PRESET CHIPS ==================== */
     .field-label {
       display: block;
       font-size: 14px;
@@ -568,9 +541,7 @@
       min-height: 46px;
       transition: border-color 0.15s ease;
     }
-    .input-unit-wrap:focus-within {
-      border-color: var(--border-focus);
-    }
+    .input-unit-wrap:focus-within { border-color: var(--border-focus); }
     .input-unit-wrap input {
       flex: 1;
       min-width: 0;
@@ -608,8 +579,32 @@
       font-size: 15px;
       outline: none;
     }
-    input.plain-input:focus, select.plain-select:focus {
-      border-color: var(--border-focus);
+    input.plain-input:focus, select.plain-select:focus { border-color: var(--border-focus); }
+
+    .area-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0 12px;
+    }
+    .area-chip {
+      cursor: pointer;
+      min-height: 40px;
+      padding: 6px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .area-chip:hover { border-color: var(--border-focus); }
+    .area-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
     }
 
     /* ==================== BOTTOM PRELIMINARY SUMMARY ==================== */
@@ -636,19 +631,9 @@
       border-radius: 14px;
       padding: 14px;
     }
-    .teaser-stat-lbl {
-      font-size: 14px;
-      color: var(--muted);
-    }
-    .teaser-stat-val {
-      font-size: 20px;
-      font-weight: 800;
-      margin: 4px 0 2px;
-    }
-    .teaser-stat-sub {
-      font-size: 14px;
-      color: var(--subtle);
-    }
+    .teaser-stat-lbl { font-size: 14px; color: var(--muted); }
+    .teaser-stat-val { font-size: 19px; font-weight: 800; margin: 4px 0 2px; }
+    .teaser-stat-sub { font-size: 14px; color: var(--subtle); }
 
     /* ==================== CALCULATOR (40% / 60%) & EXAMPLE ==================== */
     .calc-layout {
@@ -711,24 +696,6 @@
       margin-bottom: 16px;
       font-size: 14px;
     }
-    .mini-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .link-btn {
-      cursor: pointer;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      min-height: 36px;
-      padding: 4px 11px;
-      border-radius: 10px;
-    }
-    .link-btn:hover { border-color: var(--border-focus); }
 
     .form-group-title {
       font-size: 14px;
@@ -754,15 +721,11 @@
       .grid-2 { grid-template-columns: 1fr; }
     }
 
-    .mobile-jump-results {
-      display: none;
-      margin-top: 14px;
-    }
+    .mobile-jump-results { display: none; margin-top: 14px; }
     @media (max-width: 959px) {
       .mobile-jump-results { display: block; }
     }
 
-    /* 2x2 KPI Cards */
     .kpi-2x2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -794,10 +757,10 @@
       margin-bottom: 6px;
     }
     .kpi-main {
-      font-size: 24px;
+      font-size: 23px;
       line-height: 1.25;
       font-weight: 800;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
       word-break: break-word;
     }
     .kpi-main.teal { color: var(--teal); }
@@ -807,6 +770,17 @@
       color: var(--muted);
     }
     .kpi-note.warn { color: var(--warn); font-weight: 600; }
+    .m2-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
 
     .notice-box {
       padding: 13px 16px;
@@ -823,7 +797,6 @@
       color: var(--text);
     }
 
-    /* Expandable Formula / Ledger */
     details.how-box {
       background: var(--card);
       border: 1px solid var(--border);
@@ -856,21 +829,20 @@
       font-size: 14.5px;
     }
 
-    table.ledger {
+    table.ledger, table.compare-m2-tbl {
       width: 100%;
       border-collapse: collapse;
       margin-top: 10px;
-      font-size: 14.5px;
+      font-size: 14px;
     }
-    table.ledger th,
-    table.ledger td {
-      padding: 10px 6px;
+    table.ledger th, table.ledger td,
+    table.compare-m2-tbl th, table.compare-m2-tbl td {
+      padding: 10px 8px;
       border-bottom: 1px solid var(--border);
       text-align: left;
       vertical-align: top;
     }
-    table.ledger td:last-child,
-    table.ledger th:last-child {
+    table.ledger td:last-child, table.ledger th:last-child {
       text-align: right;
       white-space: nowrap;
       font-weight: 700;
@@ -882,8 +854,10 @@
       font-size: 15.5px;
       padding-top: 12px;
     }
+    table.compare-m2-tbl tr.active-row {
+      background: var(--accent-soft);
+    }
 
-    /* Chart & Mobile Fallback Table */
     .chart-readout {
       min-height: 36px;
       padding: 7px 12px;
@@ -899,27 +873,19 @@
       flex-wrap: wrap;
       gap: 6px;
     }
-    .milestone-table-wrap {
-      margin-top: 12px;
-      overflow-x: auto;
-    }
+    .milestone-table-wrap { margin-top: 12px; overflow-x: auto; }
     table.milestone-tbl {
       width: 100%;
       border-collapse: collapse;
       font-size: 14px;
     }
-    table.milestone-tbl th,
-    table.milestone-tbl td {
+    table.milestone-tbl th, table.milestone-tbl td {
       padding: 8px 8px;
       border-bottom: 1px solid var(--border);
       text-align: right;
     }
-    table.milestone-tbl th:first-child,
-    table.milestone-tbl td:first-child {
-      text-align: left;
-    }
+    table.milestone-tbl th:first-child, table.milestone-tbl td:first-child { text-align: left; }
 
-    /* Example Tab Sections */
     .example-grid-info {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -977,7 +943,7 @@
   <main id="tab-main" class="tab-pane active">
     <div class="container">
 
-      <!-- 1. Màn hình đầu & Video 16:9 -->
+      <!-- 1. Màn hình đầu & Video tự phát -->
       <section class="hero-grid" aria-label="Giới thiệu ARES">
         <div class="hero-copy">
           <h1>Điều chỉnh đèn và máy lạnh theo số người trong phòng</h1>
@@ -1010,7 +976,7 @@
         </div>
       </section>
 
-      <!-- 2. Ba dòng theo từng khung hình (Đã bỏ chữ Cơ chế hoạt động) -->
+      <!-- 2. Ba dòng theo từng khung hình -->
       <section class="frames-3" aria-label="Đặc điểm vận hành chính">
         <article class="value-frame">
           <div class="frame-icon" aria-hidden="true">
@@ -1025,7 +991,7 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
           </div>
           <h2>Bảo vệ quyền riêng tư người dùng</h2>
-          <p>Luồng hình ảnh được xử lý ngay trên thiết bị tại phòng để đếm vị trí người, không ghi hình và không lưu lại.</p>
+          <p>Luồng hình ảnh được xử lý ngay trên trạm tại chỗ để đếm vị trí người, không ghi hình và không lưu lại.</p>
         </article>
 
         <article class="value-frame">
@@ -1040,7 +1006,7 @@
       <!-- 3. Phiếu khảo sát 3 bước (Max 720px) -->
       <section id="surveyAnchor" class="survey-section" aria-label="Phiếu khảo sát nhu cầu">
         <h2 class="section-title">Khảo sát nhanh nhu cầu sử dụng</h2>
-        <p class="section-desc">8 câu ngắn trong 3 bước giúp nhóm dự án hoàn thiện cấu hình và mức chi phí phù hợp thực tế.</p>
+        <p class="section-desc">8 câu ngắn trong 3 bước giúp nhóm dự án hoàn thiện cấu hình và đơn giá theo m² phù hợp thực tế.</p>
 
         <div class="survey-card">
           <div id="surveyFormContainer">
@@ -1058,7 +1024,6 @@
 
               <!-- BƯỚC 1: KHÔNG GIAN SỬ DỤNG -->
               <div id="surveyStep1" class="survey-step">
-                <!-- Câu 01 -->
                 <div class="q-block" id="qBlock1">
                   <div class="q-label-row">
                     <h3 class="q-title"><span class="q-num num">01.</span>Bạn muốn áp dụng ARES ở đâu? *</h3>
@@ -1079,27 +1044,25 @@
                   <div id="errQ1" class="field-error" role="alert"></div>
                 </div>
 
-                <!-- Câu 02 -->
                 <div class="q-block" id="qBlock2">
                   <div class="q-label-row">
-                    <h3 class="q-title"><span class="q-num num">02.</span>Có bao nhiêu phòng đang dùng máy lạnh? *</h3>
+                    <h3 class="q-title"><span class="q-num num">02.</span>Tổng diện tích khu vực có dùng máy lạnh khoảng bao nhiêu m²? *</h3>
                     <span class="q-hint">Chọn 1 đáp án</span>
                   </div>
                   <div class="opt-grid-short">
-                    <label class="opt-row"><input type="radio" name="q2_rooms" value="1 - 2 phòng" /> <span>1 – 2 phòng</span></label>
-                    <label class="opt-row"><input type="radio" name="q2_rooms" value="3 - 5 phòng" /> <span>3 – 5 phòng</span></label>
-                    <label class="opt-row"><input type="radio" name="q2_rooms" value="6 - 10 phòng" /> <span>6 – 10 phòng</span></label>
-                    <label class="opt-row"><input type="radio" name="q2_rooms" value="Trên 10 phòng" /> <span>Trên 10 phòng</span></label>
-                    <label class="opt-row"><input type="radio" name="q2_rooms" value="Chưa có" /> <span>Chưa có</span></label>
+                    <label class="opt-row"><input type="radio" name="q2_rooms" value="Dưới 60 m² (1 - 2 phòng)" /> <span class="num">Dưới 60 m² (1 – 2 phòng nhỏ)</span></label>
+                    <label class="opt-row"><input type="radio" name="q2_rooms" value="60 - 100 m² (2 - 4 phòng / 1 sàn)" /> <span class="num">60 – 100 m² (2 – 4 phòng / 1 sàn)</span></label>
+                    <label class="opt-row"><input type="radio" name="q2_rooms" value="100 - 200 m² (4 - 8 phòng)" /> <span class="num">100 – 200 m² (4 – 8 phòng)</span></label>
+                    <label class="opt-row"><input type="radio" name="q2_rooms" value="Trên 200 m²" /> <span class="num">Trên 200 m²</span></label>
+                    <label class="opt-row"><input type="radio" name="q2_rooms" value="Chưa có máy lạnh" /> <span>Chưa có máy lạnh</span></label>
                     <label class="opt-row"><input type="radio" name="q2_rooms" value="Không rõ" /> <span>Không rõ</span></label>
                   </div>
                   <div id="errQ2" class="field-error" role="alert"></div>
                 </div>
 
-                <!-- Câu 03 -->
                 <div class="q-block" id="qBlock3">
                   <div class="q-label-row">
-                    <h3 class="q-title"><span class="q-num num">03.</span>Trung bình mỗi tháng, các phòng này dùng hết bao nhiêu tiền điện? *</h3>
+                    <h3 class="q-title"><span class="q-num num">03.</span>Trung bình mỗi tháng, khu vực này dùng hết bao nhiêu tiền điện? *</h3>
                     <span class="q-hint">Đơn vị: đồng/tháng</span>
                   </div>
                   <div class="opt-grid-short">
@@ -1120,7 +1083,6 @@
 
               <!-- BƯỚC 2: THÓI QUEN VÀ BĂN KHOĂN -->
               <div id="surveyStep2" class="survey-step hidden">
-                <!-- Câu 04 -->
                 <div class="q-block" id="qBlock4">
                   <div class="q-label-row">
                     <h3 class="q-title"><span class="q-num num">04.</span>Bạn thường gặp tình huống nào? *</h3>
@@ -1141,7 +1103,6 @@
                   <div id="errQ4" class="field-error" role="alert"></div>
                 </div>
 
-                <!-- Câu 05 -->
                 <div class="q-block" id="qBlock5">
                   <div class="q-label-row">
                     <h3 class="q-title"><span class="q-num num">05.</span>Bạn lo ngại điều gì khi dùng ARES? *</h3>
@@ -1151,7 +1112,7 @@
                     <label class="opt-row"><input type="checkbox" name="q5_fear" value="Sợ ngồi yên bị tắt nhầm" data-group="q5" /> <span>Đang ngồi yên bị tắt nhầm đèn hoặc máy lạnh</span></label>
                     <label class="opt-row"><input type="checkbox" name="q5_fear" value="Lo quyền riêng tư hình ảnh" data-group="q5" /> <span>Quyền riêng tư hình ảnh trong phòng</span></label>
                     <label class="opt-row"><input type="checkbox" name="q5_fear" value="Ngại lắp phức tạp / hỏng máy lạnh" data-group="q5" /> <span>Lắp đặt phức tạp hoặc ảnh hưởng bảo hành máy lạnh</span></label>
-                    <label class="opt-row"><input type="checkbox" name="q5_fear" value="Chi phí cao, lâu hoàn vốn" data-group="q5" /> <span>Chi phí đầu tư ban đầu và thời gian hoàn vốn</span></label>
+                    <label class="opt-row"><input type="checkbox" name="q5_fear" value="Chi phí cao, lâu hoàn vốn" data-group="q5" /> <span>Chi phí thiết bị ban đầu và thời gian hoàn vốn</span></label>
                     <label class="opt-row"><input type="checkbox" name="q5_fear" value="Khác" id="q5OtherChk" data-group="q5" /> <span>Khác</span></label>
                     <label class="opt-row"><input type="checkbox" name="q5_fear" value="Chưa có lo ngại" data-group="q5" data-exclusive="true" /> <span>Chưa có lo ngại</span></label>
                   </div>
@@ -1168,19 +1129,20 @@
                 </div>
               </div>
 
-              <!-- BƯỚC 3: NGÂN SÁCH VÀ LIÊN HỆ -->
+              <!-- BƯỚC 3: NGÂN SÁCH THEO M² VÀ LIÊN HỆ -->
               <div id="surveyStep3" class="survey-step hidden">
-                <!-- Câu 06 (Hỏi trước khi hiện bảng giá câu 07) -->
+                <!-- Câu 06: Hỏi đơn giá theo m² hoặc tổng thiết bị trước khi hiện bảng giá câu 07 -->
                 <div class="q-block" id="qBlock6">
                   <div class="q-label-row">
-                    <h3 class="q-title"><span class="q-num num">06.</span>Bạn sẵn sàng chi tối đa bao nhiêu cho một phòng, bao gồm thiết bị và lắp đặt? *</h3>
+                    <h3 class="q-title"><span class="q-num num">06.</span>Bạn sẵn sàng chi tối đa khoảng bao nhiêu trên mỗi m² cho phần thiết bị (chưa tính công lắp đặt)? *</h3>
                   </div>
-                  <div style="margin-bottom:10px;">
-                    <label class="field-label" for="q6BudgetInput">Nhập mức ngân sách tối đa cho 1 phòng</label>
+                  <div style="margin-bottom:8px;">
+                    <label class="field-label" for="q6BudgetInput">Nhập đơn giá thiết bị tối đa theo m² (ví dụ: 50.000 đ/m² ≈ 4.000.000 đ cho sàn 80 m²)</label>
                     <div class="input-unit-wrap">
-                      <input id="q6BudgetInput" type="text" inputmode="numeric" class="num" placeholder="Ví dụ: 2.500.000" oninput="onQ6BudgetTyping(this)" />
-                      <span class="unit-tag">VNĐ / phòng</span>
+                      <input id="q6BudgetInput" type="text" inputmode="numeric" class="num" placeholder="Ví dụ: 50.000" oninput="onQ6BudgetTyping(this)" />
+                      <span class="unit-tag">đ / m²</span>
                     </div>
+                    <p id="q6EquivHint" class="num" style="margin:6px 0 0;font-size:14px;color:var(--teal);display:none;"></p>
                   </div>
                   <label class="opt-row" id="q6UnsureRow">
                     <input type="checkbox" id="q6UnsureChk" onchange="onQ6UnsureToggle(this)" />
@@ -1189,11 +1151,11 @@
                   <div id="errQ6" class="field-error" role="alert"></div>
                 </div>
 
-                <!-- Câu 07 (Chỉ hiện sau khi đã trả lời câu 06, dùng chung nguồn giá với Bảng tính) -->
+                <!-- Câu 07: Hiện sau câu 06, giá trạm dao động theo thị trường & rõ gói tháng bao gồm AI Detect -->
                 <div class="q-block hidden" id="qBlock7">
                   <div class="q-label-row">
-                    <h3 class="q-title"><span class="q-num num">07.</span>Bạn ưu tiên hình thức thanh toán nào? *</h3>
-                    <span class="q-hint">Chọn 1 đáp án</span>
+                    <h3 class="q-title"><span class="q-num num">07.</span>Bạn ưu tiên phương án đầu tư nào? *</h3>
+                    <span class="q-hint">Chưa bao gồm công lắp đặt</span>
                   </div>
                   <div id="q7OptionsContainer" class="opt-grid-long"></div>
                   <div id="errQ7" class="field-error" role="alert"></div>
@@ -1206,8 +1168,8 @@
                     <span class="q-hint">Chọn 1 đáp án</span>
                   </div>
                   <div class="opt-grid-long">
-                    <label class="opt-row"><input type="radio" name="q8_interest" value="Nhận thông tin và ước tính riêng" /> <span>Nhận thông tin và ước tính riêng</span></label>
-                    <label class="opt-row"><input type="radio" name="q8_interest" value="Xem kết quả vận hành trước" /> <span>Xem kết quả vận hành trước</span></label>
+                    <label class="opt-row"><input type="radio" name="q8_interest" value="Nhận thông tin và ước tính riêng" /> <span>Nhận thông tin và ước tính riêng theo diện tích</span></label>
+                    <label class="opt-row"><input type="radio" name="q8_interest" value="Xem kết quả vận hành trước" /> <span>Xem kết quả vận hành thực tế trước</span></label>
                     <label class="opt-row"><input type="radio" name="q8_interest" value="Chỉ góp ý khảo sát" /> <span>Chỉ góp ý khảo sát</span></label>
                   </div>
 
@@ -1215,7 +1177,7 @@
                     <label class="field-label" for="q9ContactInput">Số Zalo hoặc Email nhận thông tin (không bắt buộc)</label>
                     <input id="q9ContactInput" type="text" class="plain-input" placeholder="Nhập số Zalo hoặc địa chỉ Email..." />
                     <p style="margin:6px 0 0;font-size:14px;color:var(--muted);">
-                      Chỉ dùng để gửi thông tin ra mắt hoặc bản ước tính chi phí ARES theo lựa chọn của bạn. Bạn có thể bỏ qua ô này.
+                      Chỉ dùng để gửi thông tin ra mắt hoặc bản ước tính ARES theo lựa chọn của bạn. Bạn có thể bỏ qua ô này.
                     </p>
                   </div>
                   <div id="errQ8" class="field-error" role="alert"></div>
@@ -1231,12 +1193,12 @@
             </form>
           </div>
 
-          <!-- Màn hình cảm ơn sau khi hệ thống xác nhận -->
+          <!-- Màn hình cảm ơn -->
           <div id="surveyThankYou" class="hidden" style="text-align:center;padding:18px 8px;">
             <div style="width:48px;height:48px;border-radius:999px;background:var(--teal-soft);color:var(--teal);display:inline-flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;margin-bottom:12px;">✓</div>
             <h3 style="margin:0 0 8px;font-size:22px;">Cảm ơn bạn đã hoàn thành khảo sát!</h3>
             <p style="margin:0 auto 20px;max-width:500px;color:var(--muted);font-size:15.5px;">
-              Hệ thống đã ghi nhận phản hồi của bạn cho nhóm dự án ARES. Bạn có thể kiểm tra ngay mức tiết kiệm điện dự kiến cho không gian của mình.
+              Hệ thống đã ghi nhận phản hồi của bạn cho nhóm dự án ARES. Bạn có thể kiểm tra ngay đơn giá theo m² và mức tiết kiệm dự kiến cho khu vực của mình.
             </p>
             <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
               <button type="button" class="btn btn-primary" onclick="navigateTab('calc', true)">
@@ -1250,28 +1212,28 @@
         </div>
       </section>
 
-      <!-- 4. Cuối trang chính: Nhẩm sơ về số tiền cần đầu tư và sinh lời (Đúng 1 nút duy nhất) -->
-      <section class="bottom-teaser" aria-label="Nhẩm sơ chi phí và mức tiết kiệm">
+      <!-- 4. Cuối trang chính: Nhẩm sơ theo đơn giá m² & giá trạm thị trường (Đúng 1 nút) -->
+      <section class="bottom-teaser" aria-label="Nhẩm sơ chi phí theo mét vuông">
         <h2 style="margin:0 0 6px;font-size:22px;font-weight:800;">Nhẩm sơ về số tiền cần đầu tư và sinh lời</h2>
         <p style="margin:0;color:var(--muted);font-size:14.5px;">
-          Tham chiếu kịch bản thực tế <strong>Văn phòng 86 m²</strong> (20 người, 2 máy lạnh, 10 đèn 24 W, dùng 8,5 giờ/ngày × 24 ngày/tháng, hóa đơn <span class="num">1.350.000 đ/tháng</span> ở đơn giá <span class="num">4.000 đ/kWh</span>, lắp 1 bộ tiêu chuẩn):
+          Quy đổi theo <strong>m²</strong> cho mặt bằng văn phòng / lớp học từ <span class="num">80 – 200 m²</span> (giá trạm AI tại chỗ theo thị trường linh kiện hiện tại dao động <strong><span class="num">4,5 – 6,5 triệu/trạm</span></strong>, <em>chưa bao gồm chi phí lắp đặt</em>):
         </p>
 
         <div class="teaser-grid">
           <div class="teaser-stat">
-            <div class="teaser-stat-lbl">Chi phí lắp đặt (1 bộ)</div>
-            <div class="teaser-stat-val num" id="teaserCapex">3.300.000 đ</div>
-            <div class="teaser-stat-sub">Thiết bị 2,9 tr + lắp đặt 400k</div>
+            <div class="teaser-stat-lbl">Đơn giá thiết bị / m²</div>
+            <div class="teaser-stat-val num" id="teaserM2Cost">28.500 – 81.000 đ/m²</div>
+            <div class="teaser-stat-sub">Chưa bao gồm công lắp đặt</div>
           </div>
           <div class="teaser-stat">
-            <div class="teaser-stat-lbl">Thời gian hoàn vốn</div>
-            <div class="teaser-stat-val num" id="teaserPayback">17,5 tháng</div>
-            <div class="teaser-stat-sub num" id="teaserNetMonth">Tiết kiệm ròng +189.000 đ/tháng</div>
+            <div class="teaser-stat-lbl">Tiết kiệm ròng / m²</div>
+            <div class="teaser-stat-val num" style="color:var(--teal);" id="teaserM2Save">+2.900 – 3.200 đ/m²</div>
+            <div class="teaser-stat-sub">Mỗi tháng (đã gồm phí AI Detect)</div>
           </div>
           <div class="teaser-stat">
-            <div class="teaser-stat-lbl">Tiết kiệm ròng năm / vốn</div>
-            <div class="teaser-stat-val num" style="color:var(--teal);" id="teaserRoi">68,7% / năm</div>
-            <div class="teaser-stat-sub num" id="teaser36m">Sau 36 tháng còn +3.504.000 đ</div>
+            <div class="teaser-stat-lbl">Hoàn vốn thiết bị (100–200 m²)</div>
+            <div class="teaser-stat-val num" id="teaserPaybackRange">9 – 21 tháng</div>
+            <div class="teaser-stat-sub num">Sinh lời ~57% – 134% / năm</div>
           </div>
         </div>
 
@@ -1286,63 +1248,75 @@
   </main>
 
   <!-- =================================================================== -->
-  <!-- TAB 2: TÍNH CHI PHÍ (40% NHẬP LIỆU / 60% KẾT QUẢ)                   -->
+  <!-- TAB 2: TÍNH CHI PHÍ THEO M² & GIÁ TRẠM THỊ TRƯỜNG                   -->
   <!-- =================================================================== -->
-  <section id="tab-calc" class="tab-pane" aria-label="Bảng tính chi phí và tiền điện tiết kiệm">
+  <section id="tab-calc" class="tab-pane" aria-label="Bảng tính chi phí theo mét vuông và tiền điện tiết kiệm">
     <div class="container">
-      <h2 class="section-title">Ước tính chi phí và tiền điện tiết kiệm</h2>
-      <p class="section-desc">Kiểm tra chi phí lắp đặt, mức tiết kiệm ròng hàng tháng và thời gian hoàn vốn dựa trên hóa đơn điện của khu vực lắp ARES.</p>
+      <h2 class="section-title">Ước tính chi phí theo m² và tiền điện tiết kiệm</h2>
+      <p class="section-desc">Chọn nhanh diện tích (60 – 300 m²) để nhẩm theo đơn giá/m² — giá thiết bị trạm tính theo biên độ thị trường hiện tại, <strong>chưa bao gồm chi phí thi công lắp đặt</strong>.</p>
 
       <div class="calc-layout">
         <!-- CỘT NHẬP LIỆU (40%) -->
         <div class="card-box">
           <div class="mode-switch" role="tablist" aria-label="Chế độ ước tính">
-            <button type="button" id="btnModeQuick" class="active" onclick="setCalcMode('quick')">Ước tính nhanh</button>
-            <button type="button" id="btnModeDetail" onclick="setCalcMode('detail')">Nhập thiết bị</button>
+            <button type="button" id="btnModeQuick" class="active" onclick="setCalcMode('quick')">Tính nhanh theo m²</button>
+            <button type="button" id="btnModeDetail" onclick="setCalcMode('detail')">Nhập thiết bị chi tiết</button>
           </div>
 
           <div class="sample-bar">
-            <span id="sampleStatusBadge" style="color:var(--muted);font-weight:600;">Đang hiển thị dữ liệu mẫu</span>
-            <div class="mini-actions">
-              <button type="button" class="link-btn" onclick="applyOfficeSampleToCalc(false)">Dùng ví dụ văn phòng 86 m²</button>
-              <button type="button" class="link-btn" onclick="clearSampleInputs()">Xóa dữ liệu mẫu</button>
-            </div>
+            <span id="sampleStatusBadge" style="color:var(--warn);font-weight:600;">Đang hiển thị dữ liệu mẫu (100 m²)</span>
+            <button type="button" class="btn-danger" onclick="clearSampleInputs()">Xóa dữ liệu mẫu</button>
           </div>
 
-          <!-- 1. Hóa đơn và phạm vi -->
-          <div class="form-group-title first">1. Hóa đơn điện và phạm vi khu vực</div>
+          <!-- 1. Diện tích m² & Đơn giá điện theo m² -->
+          <div class="form-group-title first">1. Diện tích và tiền điện theo m²</div>
 
-          <div style="margin-bottom:12px;">
-            <label class="field-label" for="cBillFormatted">Tiền điện trung bình hàng tháng *</label>
-            <div class="input-unit-wrap">
-              <input id="cBillFormatted" type="text" inputmode="numeric" class="num" value="4.500.000" oninput="onCalcBillTextInput(this)" />
-              <span class="unit-tag">đ/tháng</span>
+          <label class="field-label" for="cAreaM2">Diện tích khu vực lắp ARES *</label>
+          <div class="input-unit-wrap">
+            <input id="cAreaM2" type="number" min="10" max="10000" step="5" class="num" value="100" oninput="onCalcAreaInput()" />
+            <span class="unit-tag">m²</span>
+          </div>
+
+          <div class="area-presets" aria-label="Chọn nhanh diện tích mẫu">
+            <button type="button" class="area-chip calc-area-chip num" data-area="60" onclick="pickCalcAreaPreset(60)">60 m²</button>
+            <button type="button" class="area-chip calc-area-chip num" data-area="80" onclick="pickCalcAreaPreset(80)">80 m²</button>
+            <button type="button" class="area-chip calc-area-chip active num" data-area="100" onclick="pickCalcAreaPreset(100)">100 m²</button>
+            <button type="button" class="area-chip calc-area-chip num" data-area="200" onclick="pickCalcAreaPreset(200)">200 m²</button>
+            <button type="button" class="area-chip calc-area-chip num" data-area="300" onclick="pickCalcAreaPreset(300)">300 m²</button>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label class="field-label" for="cBillPerM2Formatted">Đơn giá điện / m² *</label>
+              <div class="input-unit-wrap">
+                <input id="cBillPerM2Formatted" type="text" inputmode="numeric" class="num" value="20.000" oninput="onCalcBillPerM2Input(this)" />
+                <span class="unit-tag">đ/m²/th</span>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="cBillFormatted">Tổng tiền điện tháng *</label>
+              <div class="input-unit-wrap">
+                <input id="cBillFormatted" type="text" inputmode="numeric" class="num" value="2.000.000" oninput="onCalcTotalBillInput(this)" />
+                <span class="unit-tag">đ/tháng</span>
+              </div>
             </div>
           </div>
 
           <div class="grid-2">
             <div>
-              <label class="field-label" for="cTariffFormatted">Đơn giá điện *</label>
+              <label class="field-label" for="cTariffFormatted">Giá bán lẻ điện *</label>
               <div class="input-unit-wrap">
                 <input id="cTariffFormatted" type="text" inputmode="numeric" class="num" value="4.000" oninput="onCalcTariffTextInput(this)" />
                 <span class="unit-tag">đ/kWh</span>
               </div>
             </div>
             <div>
-              <label class="field-label" for="cKwhInput">Hoặc sản lượng điện</label>
-              <div class="input-unit-wrap">
-                <input id="cKwhInput" type="number" min="1" step="any" class="num" value="1125" oninput="onCalcKwhDirectInput(this)" />
-                <span class="unit-tag">kWh</span>
-              </div>
+              <label class="field-label" for="cBillScope">Phạm vi công tơ</label>
+              <select id="cBillScope" class="plain-select" onchange="onScopeModeChange()">
+                <option value="only_ares" selected>100% khu vực này</option>
+                <option value="shared_meter">Chung công tơ khác</option>
+              </select>
             </div>
-          </div>
-
-          <div style="margin-bottom:12px;">
-            <label class="field-label" for="cBillScope">Hóa đơn này bao gồm những khu vực nào?</label>
-            <select id="cBillScope" class="plain-select" onchange="onScopeModeChange()">
-              <option value="only_ares" selected>Chỉ khu vực dự kiến lắp ARES (100% hóa đơn)</option>
-              <option value="shared_meter">Dùng chung công tơ với khu vực khác</option>
-            </select>
           </div>
 
           <div id="sharedMeterWrap" class="hidden" style="margin-bottom:12px;">
@@ -1353,8 +1327,8 @@
             </div>
           </div>
 
-          <!-- 2. Thời gian sử dụng & Loại không gian -->
-          <div class="form-group-title">2. Thời gian hoạt động</div>
+          <!-- 2. Thời gian hoạt động & Loại không gian -->
+          <div class="form-group-title">2. Thời gian hoạt động &amp; Mô hình</div>
           <div class="grid-2">
             <div>
               <label class="field-label" for="cHours">Giờ dùng mỗi ngày *</label>
@@ -1373,22 +1347,22 @@
           </div>
 
           <div id="quickSpaceGroup" style="margin-bottom:12px;">
-            <label class="field-label" for="cSpaceKind">Loại không gian lắp ARES</label>
-            <select id="cSpaceKind" class="plain-select" onchange="markCustomAndRecalc()">
-              <option value="office" selected>Văn phòng làm việc (có Laptop/PC cá nhân chiếm ~24% điện)</option>
-              <option value="class">Lớp học / Phòng họp (máy lạnh &amp; đèn chiếm ~92% điện)</option>
-              <option value="shop">Cửa hàng / Dịch vụ (thiết bị phụ trợ chiếm ~18% điện)</option>
+            <label class="field-label" for="cSpaceKind">Loại không gian (gợi ý mức điện / m²)</label>
+            <select id="cSpaceKind" class="plain-select" onchange="onSpaceKindChange()">
+              <option value="office" selected>Văn phòng (~16.000 – 22.000 đ/m²/tháng; có Laptop cá nhân)</option>
+              <option value="class">Lớp học / Trung tâm (~22.000 – 28.000 đ/m²/tháng; chủ yếu Máy lạnh &amp; Đèn)</option>
+              <option value="shop">Cửa hàng / Showroom (~26.000 – 35.000 đ/m²/tháng; mở cả ngày)</option>
             </select>
           </div>
 
-          <!-- 3. Thiết bị chi tiết (Chỉ hiện ở chế độ Nhập thiết bị) -->
+          <!-- 3. Thiết bị chi tiết -->
           <div id="detailEquipGroup" class="hidden">
-            <div class="form-group-title">3. Tổng số thiết bị trong khu vực lắp ARES</div>
+            <div class="form-group-title">3. Tổng số thiết bị trong diện tích trên</div>
             <div class="grid-2">
               <div>
-                <label class="field-label" for="cLights">Tổng số bóng / bộ đèn</label>
+                <label class="field-label" for="cLights">Tổng số đèn</label>
                 <div class="input-unit-wrap">
-                  <input id="cLights" type="number" min="0" max="2000" step="1" class="num" value="24" oninput="markCustomAndRecalc()" />
+                  <input id="cLights" type="number" min="0" max="2000" step="1" class="num" value="12" oninput="markCustomAndRecalc()" />
                   <span class="unit-tag">đèn</span>
                 </div>
               </div>
@@ -1402,46 +1376,46 @@
             </div>
             <div class="grid-2">
               <div>
-                <label class="field-label" for="cAcs">Số máy lạnh trong khu vực</label>
+                <label class="field-label" for="cAcs">Số máy lạnh</label>
                 <div class="input-unit-wrap">
-                  <input id="cAcs" type="number" min="0" max="200" step="1" class="num" value="4" oninput="markCustomAndRecalc()" />
+                  <input id="cAcs" type="number" min="0" max="200" step="1" class="num" value="2" oninput="markCustomAndRecalc()" />
                   <span class="unit-tag">máy</span>
                 </div>
               </div>
               <div>
-                <label class="field-label" for="cPeople">Số người làm việc / học</label>
+                <label class="field-label" for="cPeople">Số người</label>
                 <div class="input-unit-wrap">
-                  <input id="cPeople" type="number" min="0" max="2000" step="1" class="num" value="25" oninput="markCustomAndRecalc()" />
+                  <input id="cPeople" type="number" min="0" max="2000" step="1" class="num" value="22" oninput="markCustomAndRecalc()" />
                   <span class="unit-tag">người</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- 4. Số phòng, số bộ & gói đầu tư -->
-          <div class="form-group-title">4. Cấu hình lắp đặt và gói giá</div>
+          <!-- 4. Số trạm AI & cụm mạch theo thị trường -->
+          <div class="form-group-title">4. Cấu hình trạm &amp; phương án thiết bị</div>
           <div class="grid-2">
             <div>
-              <label class="field-label" for="cRooms">Số phòng có vách ngăn</label>
+              <label class="field-label" for="cStations">Số trạm xử lý AI *</label>
               <div class="input-unit-wrap">
-                <input id="cRooms" type="number" min="1" max="100" step="1" class="num" value="3" oninput="onRoomsInput()" />
-                <span class="unit-tag">phòng</span>
+                <input id="cStations" type="number" min="1" max="50" step="1" class="num" value="1" oninput="onManualStationOrZones()" />
+                <span class="unit-tag">trạm</span>
               </div>
             </div>
             <div>
-              <label class="field-label" for="cUnits">Số bộ ARES lắp đặt *</label>
+              <label class="field-label" for="cZones">Tổng số cụm điều khiển *</label>
               <div class="input-unit-wrap">
-                <input id="cUnits" type="number" min="1" max="100" step="1" class="num" value="3" oninput="onUnitsInput()" />
-                <span class="unit-tag">bộ</span>
+                <input id="cZones" type="number" min="1" max="100" step="1" class="num" value="1" oninput="onManualStationOrZones()" />
+                <span class="unit-tag">cụm</span>
               </div>
             </div>
           </div>
-          <p style="margin:0 0 12px;font-size:14px;color:var(--muted);">
-            Mặt bằng thông sàn (như văn phòng 86 m² có 2 máy lạnh chung một không gian) chỉ cần <strong>1 bộ</strong>; các phòng ngăn vách kín cần <strong>1 bộ/phòng</strong>.
+          <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">
+            01 trạm AI tại chỗ quản lý tốt tới <strong>~200–300 m² (1–3 cụm điều khiển phòng)</strong>. Trạm đã kèm sẵn 1 cụm điều khiển; từ cụm thứ 2 chỉ cần gắn thêm mạch điều khiển mở rộng (<span class="num">1,2 – 1,8 triệu/cụm</span>).
           </p>
 
           <div>
-            <label class="field-label" for="cPkg">Gói đầu tư</label>
+            <label class="field-label" for="cPkg">Phương án phần cứng (chưa gồm chi phí lắp đặt)</label>
             <select id="cPkg" class="plain-select" onchange="markCustomAndRecalc()"></select>
           </div>
 
@@ -1456,72 +1430,72 @@
 
         <!-- CỘT KẾT QUẢ (60%) -->
         <div id="calcResultsAnchor">
-          <!-- Khi dữ liệu nhập chưa hợp lệ hoặc đang trống -->
           <div id="calcEmptyState" class="card-box hidden" style="text-align:center;padding:36px 20px;">
             <h3 style="margin:0 0 8px;font-size:19px;">Chưa đủ thông số hợp lệ để tính</h3>
             <p id="calcEmptyReason" style="margin:0;color:var(--muted);font-size:15px;">
-              Vui lòng nhập tiền điện hàng tháng và đơn giá điện là số dương (giờ dùng từ 0,5–24 giờ/ngày, ngày dùng từ 1–31 ngày/tháng).
+              Vui lòng nhập diện tích (m²), tiền điện và đơn giá điện là số dương hợp lệ.
             </p>
           </div>
 
-          <!-- Khi dữ liệu hợp lệ -->
           <div id="calcValidResults">
             <div id="scopeClarifyBanner" class="notice-box"></div>
             <div id="negativeWarningBanner" class="notice-box warn hidden"></div>
 
-            <!-- 4 Thẻ Kết quả 2 x 2 -->
+            <!-- 4 Thẻ Kết quả 2 x 2 (Tất cả đều quy ra đơn giá theo m²) -->
             <div class="kpi-2x2">
               <div class="kpi-card">
-                <div class="kpi-title">Chi phí lắp đặt</div>
-                <div class="kpi-main num" id="resCapex">9.900.000 đ</div>
-                <div class="kpi-note num" id="resCapexSub">3 bộ × 3.300.000 đ/bộ</div>
+                <div class="kpi-title">Giá thiết bị dự kiến (chưa gồm lắp đặt)</div>
+                <div class="kpi-main num" id="resCapexRange">4,50 – 6,50 triệu đ</div>
+                <div class="kpi-note num" id="resCapexSub">1 trạm AI (theo giá linh kiện thị trường)</div>
+                <div class="m2-pill num" id="resCapexPerM2">Đơn giá: 45.000 – 65.000 đ/m²</div>
               </div>
 
               <div class="kpi-card positive" id="cardNetMonth">
                 <div class="kpi-title">Tiết kiệm ròng mỗi tháng</div>
-                <div class="kpi-main teal num" id="resNetMonth">+668.000 đ/tháng</div>
-                <div class="kpi-note num" id="resNetYear">Tương đương +8.016.000 đ/năm</div>
+                <div class="kpi-main teal num" id="resNetMonth">+309.840 đ/tháng</div>
+                <div class="kpi-note num" id="resNetYear">Đã trừ điện trạm &amp; gói tháng (gồm AI Detect)</div>
+                <div class="m2-pill num" id="resSavePerM2">Tiết kiệm: +3.098 đ/m²/tháng</div>
               </div>
 
               <div class="kpi-card" id="cardPayback">
-                <div class="kpi-title">Thời gian hoàn vốn</div>
-                <div class="kpi-main num" id="resPayback">14,8 tháng</div>
-                <div class="kpi-note" id="resPaybackSub">Khoảng 1,2 năm vận hành</div>
+                <div class="kpi-title">Thời gian hoàn vốn thiết bị</div>
+                <div class="kpi-main num" id="resPaybackRange">14,5 – 21,0 tháng</div>
+                <div class="kpi-note num" id="resPaybackSub">Trung bình ~17,8 tháng (chưa tính công lắp)</div>
               </div>
 
               <div class="kpi-card positive" id="cardAnnualRoi">
-                <div class="kpi-title">Tiết kiệm ròng mỗi năm so với vốn đầu tư</div>
-                <div class="kpi-main teal num" id="resRoiPct">81,0% / năm</div>
-                <div class="kpi-note num" id="resAfter36m">Số tiền còn lại sau 36 tháng, đã trừ vốn lắp đặt: +14.148.000 đ</div>
+                <div class="kpi-title">Tiết kiệm ròng năm / vốn thiết bị</div>
+                <div class="kpi-main teal num" id="resRoiRange">57,2% – 82,6% / năm</div>
+                <div class="kpi-note num" id="resAfter36m">Sau 36 tháng còn lại (theo mức giá giữa): +5.654.240 đ</div>
               </div>
             </div>
 
-            <!-- Mục mở rộng: Xem cách tính -->
+            <!-- Mục mở rộng: Xem cách tính & Chi phí AI Detect -->
             <details class="how-box" id="calcHowDetails">
-              <summary>Xem cách tính chi tiết và giả định</summary>
+              <summary>Xem cách tính theo m², biên độ giá trạm &amp; gói AI Detect hàng tháng</summary>
               <div class="how-body">
                 <p id="howScopeIntro" style="margin:12px 0 8px;color:var(--muted);"></p>
                 <table class="ledger num">
                   <thead>
                     <tr>
                       <th>Khoản mục hàng tháng</th>
-                      <th>Sản lượng / Đơn vị</th>
+                      <th>Chi tiết quy đổi</th>
                       <th>Thành tiền</th>
                     </tr>
                   </thead>
                   <tbody id="calcLedgerBody"></tbody>
                 </table>
                 <p style="margin:12px 0 0;font-size:14px;color:var(--muted);">
-                  <strong>Nguồn giả định &amp; công thức:</strong> Giảm <strong>45%</strong> điện đèn khu vực lắp ARES (tắt/giảm sáng vùng bàn trống &amp; bù sáng cửa sổ theo mô phỏng 4 vùng P101) và giảm <strong>20%</strong> điện máy lạnh (tự tắt khi phòng trống &amp; điều chỉnh nhiệt độ theo số người). Không can thiệp điện Laptop/PC cá nhân (<span class="num">~3,8 kWh/người/tháng</span> ở chế độ chi tiết). Điện năng nuôi hộp xử lý biên ARES tính theo công suất đo thực tế <span class="num">7 W × 24 giờ × 30 ngày = 5,04 kWh/bộ/tháng</span>. Phí bảo trì tính theo từng bộ/phòng (<span class="num">49.000 đ/tháng</span> cho gói có phí).<br />
-                  <em>Tỷ lệ tiết kiệm ròng năm = (Tiết kiệm ròng tháng × 12) / Vốn lắp đặt × 100%. Thời gian hoàn vốn = Vốn lắp đặt / Tiết kiệm ròng tháng (khi tiết kiệm ròng dương).</em>
+                  <strong>1. Vì sao giá trạm ghi theo khoảng dao động &amp; chưa gồm lắp đặt?</strong> Trạm xử lý AI tại chỗ dùng Mini PC N100 hoặc Raspberry Pi 5 8GB (kèm nguồn chuẩn, tản nhiệt, lưu trữ &amp; mạch điều khiển ESP32/PZEM/IR) có giá linh kiện RAM/chip trên thị trường biến động, hiện dao động khoảng <strong><span class="num">4,5 – 6,5 triệu đ/trạm</span></strong> và mạch mở rộng phòng kế tiếp khoảng <strong><span class="num">1,2 – 1,8 triệu đ/cụm</span></strong>. Chi phí dây dẫn và nhân công lắp đặt sẽ báo riêng theo độ cao trần và hiện trạng thực tế từng mặt bằng.<br />
+                  <strong>2. Gói hàng tháng (<span class="num">49.000 đ/cụm/tháng</span>) đã bao gồm chi phí AI Detect chưa?</strong> <strong>Đã bao gồm trọn gói.</strong> Do thuật toán AI nhận diện &amp; đếm người chạy trực tiếp ngay trên trạm tại chỗ (không tốn phí thuê máy chủ Cloud GPU bên ngoài), gói hàng tháng đã bao gồm toàn bộ bản quyền AI Detect 24/7, bảng theo dõi điện năng và cập nhật mô hình định kỳ.
                 </p>
               </div>
             </details>
 
-            <!-- Biểu đồ 36 tháng + Bảng số liệu dự phòng -->
+            <!-- Biểu đồ 36 tháng -->
             <div class="card-box">
               <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-                <strong style="font-size:16px;">Dòng tiền tích lũy trong 36 tháng (đã trừ vốn lắp đặt)</strong>
+                <strong style="font-size:16px;">Dòng tiền tích lũy 36 tháng (tính theo mức giá trạm trung bình, chưa gồm lắp đặt)</strong>
                 <span id="calcChartBadge" class="num" style="font-size:14px;font-weight:700;color:var(--teal);"></span>
               </div>
 
@@ -1545,65 +1519,97 @@
   </section>
 
   <!-- =================================================================== -->
-  <!-- TAB 3: VÍ DỤ VĂN PHÒNG BÌNH THẠNH (CHỈ 1 VÍ DỤ + DÙNG CHUNG HÀM)     -->
+  <!-- TAB 3: VÍ DỤ THEO DIỆN TÍCH (60 - 80 - 100 - 200 - 300 M² + 86 M²)  -->
   <!-- =================================================================== -->
-  <section id="tab-example" class="tab-pane" aria-label="Ví dụ thực tế văn phòng 86 m2 tại Bình Thạnh">
+  <section id="tab-example" class="tab-pane" aria-label="Ví dụ ước tính theo diện tích từ 60 đến 300 mét vuông">
     <div class="container">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:20px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:16px;">
         <div>
-          <h2 class="section-title" style="margin-bottom:4px;">Ví dụ thực tế: Văn phòng 86 m² tại Bình Thạnh</h2>
-          <p class="section-desc" style="margin:0;">Mặt bằng thông sàn khoảng 20 nhân sự, 2 máy lạnh điều khiển bằng remote — chỉ lắp 01 bộ ARES gói tiêu chuẩn.</p>
+          <h2 class="section-title" style="margin-bottom:4px;">Ví dụ đơn giá &amp; mức tiết kiệm theo diện tích (m²)</h2>
+          <p class="section-desc" style="margin:0;">Chọn mốc diện tích mặt bằng của bạn để xem ngay đơn giá thiết bị/m² (chưa gồm chi phí lắp đặt) và biểu đồ hoàn vốn.</p>
         </div>
-        <button type="button" class="btn btn-primary" onclick="applyOfficeSampleToCalc(true)">
+        <button type="button" class="btn btn-primary" onclick="loadCurrentExampleToCalc()">
           Thử với thông số của tôi →
         </button>
       </div>
 
-      <!-- Phần 1: Thông tin văn phòng (Đầu vào thực tế) -->
+      <!-- Các nút chọn nhanh 60 - 80 - 100 - 200 - 300 m² & Hóa đơn thực tế 86 m² -->
       <div class="card-box" style="margin-bottom:18px;">
-        <h3 style="margin:0 0 4px;font-size:18px;">1. Thông tin văn phòng (Hóa đơn &amp; thiết bị đầu vào)</h3>
-        <p style="margin:0;font-size:14.5px;color:var(--muted);">Số liệu ghi nhận từ hóa đơn điện tòa nhà (chưa bao gồm mức tiết kiệm dự báo):</p>
+        <div style="font-size:14px;font-weight:700;color:var(--muted);margin-bottom:8px;">Chọn nhanh quy mô diện tích văn phòng / phòng học:</div>
+        <div class="area-presets" style="margin:0 0 14px;">
+          <button type="button" class="area-chip ex-area-chip num" data-ex="60" onclick="selectExamplePreset('60')">60 m²</button>
+          <button type="button" class="area-chip ex-area-chip active num" data-ex="80" onclick="selectExamplePreset('80')">80 m²</button>
+          <button type="button" class="area-chip ex-area-chip num" data-ex="100" onclick="selectExamplePreset('100')">100 m²</button>
+          <button type="button" class="area-chip ex-area-chip num" data-ex="200" onclick="selectExamplePreset('200')">200 m²</button>
+          <button type="button" class="area-chip ex-area-chip num" data-ex="300" onclick="selectExamplePreset('300')">300 m²</button>
+          <button type="button" class="area-chip ex-area-chip num" data-ex="86_real" onclick="selectExamplePreset('86_real')">Hóa đơn thực tế 86 m² (Bình Thạnh)</button>
+        </div>
+
+        <!-- Bảng so sánh nhanh toàn bộ các mốc m² -->
+        <div style="overflow-x:auto;">
+          <table class="compare-m2-tbl num">
+            <thead>
+              <tr>
+                <th>Quy mô</th>
+                <th>Cấu hình trạm</th>
+                <th>Giá thiết bị thị trường<br /><span style="font-weight:400;color:var(--muted);">(chưa gồm lắp đặt)</span></th>
+                <th>Đơn giá thiết bị / m²</th>
+                <th>Tiết kiệm ròng / m²</th>
+                <th>Hoàn vốn thiết bị</th>
+              </tr>
+            </thead>
+            <tbody id="exCompareTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Chi tiết kịch bản đang chọn -->
+      <div class="card-box" style="margin-bottom:18px;">
+        <h3 id="exDetailHeading" style="margin:0 0 4px;font-size:18px;">1. Thông tin mặt bằng 80 m²</h3>
+        <p id="exDetailSub" style="margin:0;font-size:14.5px;color:var(--muted);"></p>
         <div class="example-grid-info num">
           <div class="info-tile">
-            <div class="info-tile-lbl">Hóa đơn điện đầu vào</div>
-            <div class="info-tile-val">1.350.000 đ/tháng (337,5 kWh)</div>
-            <div style="font-size:14px;color:var(--muted);">Đơn giá gộp tòa nhà: 4.000 đ/kWh</div>
+            <div class="info-tile-lbl">Tiền điện &amp; đơn giá / m²</div>
+            <div class="info-tile-val" id="exTileBill">—</div>
+            <div style="font-size:14px;color:var(--muted);" id="exTileBillSub">—</div>
           </div>
           <div class="info-tile">
-            <div class="info-tile-lbl">Thiết bị trong sàn 86 m²</div>
-            <div class="info-tile-val">2 máy lạnh + 10 đèn LED 24 W</div>
-            <div style="font-size:14px;color:var(--muted);">20 nhân sự dùng Laptop cá nhân</div>
+            <div class="info-tile-lbl">Cấu hình trạm đề xuất</div>
+            <div class="info-tile-val" id="exTileEquip">—</div>
+            <div style="font-size:14px;color:var(--muted);" id="exTileEquipSub">—</div>
           </div>
           <div class="info-tile">
-            <div class="info-tile-lbl">Thời gian &amp; cấu hình lắp</div>
-            <div class="info-tile-val">8,5 giờ/ngày × 24 ngày/tháng</div>
-            <div style="font-size:14px;color:var(--muted);">Lắp 01 bộ ARES tiêu chuẩn</div>
+            <div class="info-tile-lbl">Gói vận hành hàng tháng</div>
+            <div class="info-tile-val" id="exTileMonthly">—</div>
+            <div style="font-size:14px;color:var(--muted);">Đã gồm phần mềm AI Detect 24/7 tại trạm</div>
           </div>
         </div>
       </div>
 
-      <!-- Phần 2: Ước tính tiết kiệm (Dự báo từ cùng hàm tính với Bảng tính) -->
+      <!-- 4 Thẻ Kết quả + Biểu đồ của mốc diện tích đang chọn -->
       <div style="margin-bottom:18px;">
-        <h3 style="margin:0 0 12px;font-size:18px;">2. Ước tính tiết kiệm (Dự báo khi vận hành ARES)</h3>
+        <h3 style="margin:0 0 12px;font-size:18px;">2. Ước tính chi phí theo m² &amp; dòng tiền 36 tháng</h3>
 
         <div class="kpi-2x2">
           <div class="kpi-card">
-            <div class="kpi-title">Chi phí lắp đặt</div>
+            <div class="kpi-title">Giá thiết bị dự kiến (chưa gồm lắp đặt)</div>
             <div class="kpi-main num" id="exCapex">—</div>
             <div class="kpi-note num" id="exCapexSub">—</div>
+            <div class="m2-pill num" id="exCapexPerM2">—</div>
           </div>
           <div class="kpi-card positive">
             <div class="kpi-title">Tiết kiệm ròng mỗi tháng</div>
             <div class="kpi-main teal num" id="exNetMonth">—</div>
             <div class="kpi-note num" id="exNetYear">—</div>
+            <div class="m2-pill num" id="exSavePerM2">—</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-title">Thời gian hoàn vốn</div>
+            <div class="kpi-title">Thời gian hoàn vốn thiết bị</div>
             <div class="kpi-main num" id="exPayback">—</div>
-            <div class="kpi-note" id="exPaybackSub">—</div>
+            <div class="kpi-note num" id="exPaybackSub">—</div>
           </div>
           <div class="kpi-card positive">
-            <div class="kpi-title">Tiết kiệm ròng mỗi năm so với vốn đầu tư</div>
+            <div class="kpi-title">Tiết kiệm ròng năm / vốn thiết bị</div>
             <div class="kpi-main teal num" id="exRoiPct">—</div>
             <div class="kpi-note num" id="exAfter36m">—</div>
           </div>
@@ -1611,7 +1617,7 @@
 
         <div class="card-box">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-            <strong style="font-size:16px;">Biểu đồ dòng tiền tích lũy 36 tháng — Văn phòng 86 m²</strong>
+            <strong id="exChartTitle" style="font-size:16px;">Biểu đồ dòng tiền tích lũy 36 tháng (tính theo mức giá trạm trung bình)</strong>
             <span id="exChartBadge" class="num" style="font-size:14px;font-weight:700;color:var(--teal);"></span>
           </div>
           <div class="chart-readout" id="exChartReadout">
@@ -1622,26 +1628,21 @@
         </div>
       </div>
 
-      <!-- Phần 3: Cách tính chi tiết & Điều kiện mùa nắng nóng -->
+      <!-- Bảng đối chiếu thu chi chi tiết -->
       <div class="card-box">
-        <h3 style="margin:0 0 8px;font-size:18px;">3. Cách tính chi tiết (Đối chiếu đủ từng khoản thu – chi)</h3>
+        <h3 style="margin:0 0 8px;font-size:18px;">3. Bảng đối chiếu thu – chi hàng tháng</h3>
         <table class="ledger num">
           <thead>
             <tr>
               <th>Khoản mục hàng tháng</th>
-              <th>Sản lượng / Đơn vị</th>
+              <th>Chi tiết quy đổi</th>
               <th>Thành tiền</th>
             </tr>
           </thead>
           <tbody id="exLedgerBody"></tbody>
         </table>
-        <p style="margin:14px 0 0;font-size:14.5px;color:var(--muted);">
-          <strong>Giải thích khoản chênh 20.160 đ/tháng &amp; điều kiện mùa nắng nóng:</strong> Tổng tiền điện giảm từ máy lạnh (<span class="num">+170.032 đ</span>) và đèn (<span class="num">+88.128 đ</span>) là <span class="num">+258.160 đ/tháng</span>. Ngoài phí bảo trì phần mềm <span class="num">49.000 đ/tháng</span>, bảng tính trừ minh bạch thêm <strong><span class="num">20.160 đ/tháng</span> tiền điện vận hành chính hộp xử lý ARES</strong> (<span class="num">7 W × 24 giờ × 30 ngày = 5,04 kWh × 4.000 đ/kWh</span>), nên tiết kiệm ròng thực nhận đúng bằng <strong><span class="num">+189.000 đ/tháng</span></strong>.<br />
-          <em>Lưu ý theo mùa:</em> Hóa đơn <span class="num">1.350.000 đ/tháng</span> ở trên được ghi nhận vào giai đoạn cuối năm thời tiết mát (hoàn vốn <span class="num">17,5 tháng</span>). Vào các tháng nắng nóng cao điểm khi hai máy lạnh tăng tải khiến hóa đơn văn phòng lên mức khoảng <span class="num">1.700.000 đ/tháng</span> (ở cùng đơn giá <span class="num">4.000 đ/kWh</span> và giữ nguyên cấu hình thiết bị), mức tiết kiệm ròng tăng lên khoảng <span class="num">+259.000 đ/tháng</span>, tương ứng tốc độ hoàn vốn khoảng <strong><span class="num">12,7 – 13 tháng</span></strong>.
-        </p>
-
         <div style="margin-top:18px;display:flex;justify-content:flex-end;">
-          <button type="button" class="btn btn-primary" onclick="applyOfficeSampleToCalc(true)">
+          <button type="button" class="btn btn-primary" onclick="loadCurrentExampleToCalc()">
             Thử với thông số của tôi →
           </button>
         </div>
@@ -1655,96 +1656,127 @@
 
   <script>
     // =========================================================================
-    // 1. NGUỒN DỮ LIỆU DUY NHẤT CHO BẢNG GIÁ, PHÍ & GIẢ ĐỊNH Ở MỌI TAB
+    // 1. NGUỒN DỮ LIỆU THỐNG NHẤT: ĐƠN GIÁ THEO M² & GIÁ TRẠM THỊ TRƯỜNG 2026
     // =========================================================================
     const ARES_CONFIG = {
       assumptions: {
         lightSaveRate: 0.45,        // Giảm 45% điện đèn vùng lắp ARES
         acSaveRate: 0.20,           // Giảm 20% điện máy lạnh vùng lắp ARES
-        laptopKwhPerPerson: 3.8,    // ~3,8 kWh/người/tháng cho Laptop cá nhân (không can thiệp)
-        otherCapRatioDetail: 0.35,  // Trần tỷ trọng thiết bị khác ở chế độ chi tiết khi có máy lạnh
-        quickLightRatio: 0.15,      // Tỷ trọng đèn mặc định ở chế độ ước tính nhanh
+        laptopKwhPerPerson: 3.8,    // ~3,8 kWh/người/tháng Laptop cá nhân (không can thiệp)
+        otherCapRatioDetail: 0.35,
+        quickLightRatio: 0.15,
         quickOtherBySpace: {
           office: 0.24,
           class: 0.08,
           shop: 0.18
         },
-        boxPowerWatt: 7,            // Công suất đo thực tế 7W (5,04 kWh/bộ/tháng khi chạy 24/7)
-        boxMonthlyKwh: 5.04
+        defaultBillPerM2BySpace: {
+          office: 20000,            // ~20.000 đ/m²/tháng (5 kWh/m² ở đơn giá 4.000 đ/kWh)
+          class: 25000,
+          shop: 30000
+        }
       },
+      // Giá thiết bị theo thị trường linh kiện 2026 (Pi 5 8GB / Mini PC N100 + mạch ESP32/PZEM/IR)
+      // Tất cả đều CHƯA BAO GỒM CHI PHÍ THI CÔNG LẮP ĐẶT.
       packages: {
         standard: {
           id: 'standard',
-          calcLabel: 'Gói tiêu chuẩn: 3.300.000 đ/bộ (thiết bị 2,9 tr + lắp đặt 400k) + phí bảo trì 49.000 đ/bộ/tháng',
-          surveyLabel: 'Gói tiêu chuẩn: 3.300.000 đ/bộ (gồm thiết bị 2,9 triệu + lắp đặt 400.000 đ) + phí bảo trì 49.000 đ/bộ/tháng',
-          surveyValue: 'Gói tiêu chuẩn: 3,3tr/bộ + Phí bảo trì 49k/bộ/tháng',
-          unitCapex: 3300000,
-          hubCapexPer10: 0,
-          monthlyFeePerUnit: 49000,
-          monthlySelfKwhPerUnit: 5.04,
-          hubMonthlyKwhPer10: 0
+          shortName: 'Trạm AI độc lập',
+          calcLabel: 'Trạm AI độc lập: 4,5 – 6,5 triệu/trạm (+1,2 – 1,8 tr/cụm mở rộng, chưa gồm lắp đặt) + 49k/cụm/tháng (đã gồm AI Detect)',
+          surveyLabel: 'Trạm AI độc lập tại chỗ: dao động 4,5 – 6,5 triệu/trạm (quản lý tới ~100–200 m², chưa gồm chi phí lắp đặt) + gói tháng 49.000 đ/cụm/tháng (đã gồm AI Detect 24/7)',
+          surveyValue: 'Trạm AI độc lập (4,5-6,5tr/trạm, chưa gồm lắp đặt) + 49k/tháng (gồm AI Detect)',
+          stationMinVnd: 4500000,   // Đã kèm sẵn 1 cụm điều khiển phòng đầu tiên
+          stationMaxVnd: 6500000,
+          extraZoneMinVnd: 1200000, // Mỗi cụm mạch điều khiển mở rộng thêm từ cụm thứ 2
+          extraZoneMaxVnd: 1800000,
+          monthlyFeePerZone: 49000, // Đã bao gồm phần mềm AI Detect 24/7 tại trạm
+          stationMonthlyKwh: 5.04,  // ~7W chạy 24/7
+          extraZoneMonthlyKwh: 0.90
         },
         byod: {
           id: 'byod',
-          calcLabel: 'Gói dùng PC sẵn có: 1.750.000 đ/phòng (+ 1.000.000 đ cài trạm/cụm 10 phòng) + phí bảo trì 49.000 đ/phòng/tháng',
-          surveyLabel: 'Gói tận dụng PC sẵn có: 1.750.000 đ/phòng (+ 1.000.000 đ cài trạm chung) + phí bảo trì 49.000 đ/phòng/tháng',
-          surveyValue: 'Gói dùng PC sẵn có: 1,75tr/phòng (+1tr trạm) + Phí 49k/phòng/tháng',
-          unitCapex: 1750000,
-          hubCapexPer10: 1000000,
-          monthlyFeePerUnit: 49000,
-          monthlySelfKwhPerUnit: 0.9,
-          hubMonthlyKwhPer10: 6.5
+          shortName: 'Tận dụng PC sẵn có',
+          calcLabel: 'Tận dụng PC sẵn có tại cơ sở: chỉ mua cụm mạch 1,2 – 1,8 triệu/cụm (chưa gồm lắp đặt) + 49k/cụm/tháng (đã gồm AI Detect)',
+          surveyLabel: 'Tận dụng PC sẵn có tại cơ sở: chỉ gắn cụm mạch điều khiển 1,2 – 1,8 triệu/khu vực (chưa gồm chi phí lắp đặt) + gói tháng 49.000 đ/khu vực/tháng (đã gồm AI Detect 24/7)',
+          surveyValue: 'Tận dụng PC sẵn có (1,2-1,8tr/cụm, chưa gồm lắp đặt) + 49k/tháng (gồm AI Detect)',
+          stationMinVnd: 1200000,   // Cụm đầu tiên (PC đã có sẵn)
+          stationMaxVnd: 1800000,
+          extraZoneMinVnd: 1200000,
+          extraZoneMaxVnd: 1800000,
+          monthlyFeePerZone: 49000,
+          stationMonthlyKwh: 5.50,  // Tải tăng thêm trên PC sẵn có + 1 mạch
+          extraZoneMonthlyKwh: 0.90
         },
         buyout: {
           id: 'buyout',
-          calcLabel: 'Gói mua đứt: 3.900.000 đ/bộ trọn gói — 0 đ phí bảo trì hàng tháng',
-          surveyLabel: 'Gói mua đứt trọn gói: 3.900.000 đ/bộ một lần — 0 đ phí hàng tháng',
-          surveyValue: 'Gói mua đứt 1 lần: 3,9tr/bộ, 0đ phí tháng',
-          unitCapex: 3900000,
-          hubCapexPer10: 0,
-          monthlyFeePerUnit: 0,
-          monthlySelfKwhPerUnit: 5.04,
-          hubMonthlyKwhPer10: 0
+          shortName: 'Mua đứt trọn gói phần mềm tại trạm',
+          calcLabel: 'Mua đứt trạm & bản quyền AI tại chỗ: 5,8 – 7,8 triệu/trạm (+1,5 – 2,0 tr/cụm mở rộng, chưa gồm lắp đặt) — 0 đ phí tháng',
+          surveyLabel: 'Mua đứt thiết bị trạm & bản quyền AI Detect tại chỗ: dao động 5,8 – 7,8 triệu/trạm (chưa gồm chi phí lắp đặt) — 0 đ phí hàng tháng',
+          surveyValue: 'Mua đứt trạm & AI tại chỗ (5,8-7,8tr/trạm, chưa gồm lắp đặt), 0đ phí tháng',
+          stationMinVnd: 5800000,
+          stationMaxVnd: 7800000,
+          extraZoneMinVnd: 1500000,
+          extraZoneMaxVnd: 2000000,
+          monthlyFeePerZone: 0,
+          stationMonthlyKwh: 5.04,
+          extraZoneMonthlyKwh: 0.90
         }
       },
-      officeExample: {
-        mode: 'detail',
-        billVnd: 1350000,
-        tariffVnd: 4000,
-        billScope: 'only_ares',
-        sharePct: 100,
-        hoursPerDay: 8.5,
-        daysPerMonth: 24,
-        spaceKind: 'office',
-        lights: 10,
-        wattPerLight: 24,
-        acs: 2,
-        people: 20,
-        rooms: 1,
-        units: 1,
-        pkgId: 'standard'
-      },
-      defaultQuickSample: {
-        mode: 'quick',
-        billVnd: 4500000,
-        tariffVnd: 4000,
-        billScope: 'only_ares',
-        sharePct: 100,
-        hoursPerDay: 9,
-        daysPerMonth: 25,
-        spaceKind: 'office',
-        lights: 24,
-        wattPerLight: 24,
-        acs: 4,
-        people: 25,
-        rooms: 3,
-        units: 3,
-        pkgId: 'standard'
+      examplePresets: {
+        '60': {
+          key: '60', title: 'Mặt bằng 60 m² (Phòng học / Văn phòng nhỏ)',
+          desc: 'Ước tính chuẩn theo đơn giá điện văn phòng 20.000 đ/m²/tháng — lắp 01 trạm AI độc lập (với diện tích nhỏ 60 m², nếu có sẵn máy tính tại chỗ có thể chọn gói Tận dụng PC để hoàn vốn chỉ trong ~8–11 tháng).',
+          mode: 'quick', areaM2: 60, billVnd: 1200000, tariffVnd: 4000, billScope: 'only_ares', sharePct: 100,
+          hoursPerDay: 9, daysPerMonth: 25, spaceKind: 'office', lights: 8, wattPerLight: 24, acs: 2, people: 14,
+          stations: 1, zones: 1, pkgId: 'standard'
+        },
+        '80': {
+          key: '80', title: 'Mặt bằng 80 m² (Văn phòng tiêu chuẩn ~18–20 người)',
+          desc: 'Quy mô văn phòng phổ biến ~80 m², tiền điện trung bình năm ~20.000 đ/m²/tháng (1.600.000 đ/tháng) — chỉ cần 01 trạm AI điều khiển chung toàn sàn.',
+          mode: 'quick', areaM2: 80, billVnd: 1600000, tariffVnd: 4000, billScope: 'only_ares', sharePct: 100,
+          hoursPerDay: 9, daysPerMonth: 25, spaceKind: 'office', lights: 10, wattPerLight: 24, acs: 2, people: 18,
+          stations: 1, zones: 1, pkgId: 'standard'
+        },
+        '100': {
+          key: '100', title: 'Mặt bằng 100 m² (Sàn văn phòng / 2 phòng học)',
+          desc: 'Mặt bằng 100 m² tận dụng tối đa công suất của 01 trạm AI độc lập, kéo đơn giá thiết bị xuống chỉ còn 45.000 – 65.000 đ/m² (chưa gồm chi phí lắp đặt).',
+          mode: 'quick', areaM2: 100, billVnd: 2000000, tariffVnd: 4000, billScope: 'only_ares', sharePct: 100,
+          hoursPerDay: 9, daysPerMonth: 25, spaceKind: 'office', lights: 14, wattPerLight: 24, acs: 3, people: 24,
+          stations: 1, zones: 1, pkgId: 'standard'
+        },
+        '200': {
+          key: '200', title: 'Mặt bằng 200 m² (Văn phòng lớn / Trung tâm 3–4 phòng)',
+          desc: 'Dùng chung 01 trạm AI trung tâm kết hợp 02 cụm mạch điều khiển (1 cụm kèm trạm + 1 cụm mở rộng), giúp đơn giá thiết bị giảm mạnh còn 28.500 – 41.500 đ/m².',
+          mode: 'quick', areaM2: 200, billVnd: 4000000, tariffVnd: 4000, billScope: 'only_ares', sharePct: 100,
+          hoursPerDay: 9, daysPerMonth: 25, spaceKind: 'office', lights: 28, wattPerLight: 24, acs: 5, people: 45,
+          stations: 1, zones: 2, pkgId: 'standard'
+        },
+        '300': {
+          key: '300', title: 'Mặt bằng 300 m² (Sàn doanh nghiệp / Cụm nhiều phòng học)',
+          desc: '01 trạm AI trung tâm quản lý chung 03 cụm mạch điều khiển khu vực — đơn giá thiết bị chỉ còn 23.000 – 33.700 đ/m², hoàn vốn trong khoảng 7 – 11 tháng.',
+          mode: 'quick', areaM2: 300, billVnd: 6000000, tariffVnd: 4000, billScope: 'only_ares', sharePct: 100,
+          hoursPerDay: 9, daysPerMonth: 25, spaceKind: 'office', lights: 42, wattPerLight: 24, acs: 8, people: 65,
+          stations: 1, zones: 3, pkgId: 'standard'
+        },
+        '86_real': {
+          key: '86_real', title: 'Hóa đơn thực tế: Văn phòng 86 m² tại Bình Thạnh (Mùa mát)',
+          desc: 'Số liệu từ hóa đơn thực tế tháng mát: 86 m², 20 người, 2 máy lạnh, 10 đèn 24 W, chạy 8,5h/ngày × 24 ngày, tiền điện 1.350.000 đ/tháng (~15.698 đ/m²/tháng ở đơn giá 4.000 đ/kWh).',
+          mode: 'detail', areaM2: 86, billVnd: 1350000, tariffVnd: 4000, billScope: 'only_ares', sharePct: 100,
+          hoursPerDay: 8.5, daysPerMonth: 24, spaceKind: 'office', lights: 10, wattPerLight: 24, acs: 2, people: 20,
+          stations: 1, zones: 1, pkgId: 'standard'
+        }
       }
     };
 
+    // Tự động gợi ý số trạm AI & số cụm điều khiển theo diện tích m²
+    function recommendHardwareByArea(areaM2) {
+      const zones = Math.max(1, Math.ceil(areaM2 / 100));
+      const stations = Math.max(1, Math.ceil(zones / 3)); // 1 trạm AI gánh tốt 3 cụm (~300 m²)
+      return { stations, zones };
+    }
+
     // =========================================================================
-    // 2. ĐỊNH DẠNG SỐ TIỀN & ĐỘNG CƠ TÍNH TOÁN CHUNG (KHÔNG LÀM TRÒN TRUNG GIAN)
+    // 2. HÀM ĐỊNH DẠNG & ĐỘNG CƠ TÍNH TOÁN THEO M² & BIÊN ĐỘ GIÁ THỊ TRƯỜNG
     // =========================================================================
     function fmtInt(n) {
       return Math.round(n).toLocaleString('vi-VN');
@@ -1760,11 +1792,17 @@
       return (n > 0 ? '+' : '-') + Math.round(Math.abs(n)).toLocaleString('vi-VN') + ' đ';
     }
 
+    function fmtMillionRange(minVnd, maxVnd) {
+      const f = v => (v / 1e6).toFixed(2).replace(/\.?0+$/, '').replace('.', ',');
+      if (Math.abs(maxVnd - minVnd) < 1000) return fmtVnd(minVnd);
+      return `${(minVnd / 1e6).toFixed(1).replace('.', ',')} – ${(maxVnd / 1e6).toFixed(1).replace('.', ',')} triệu đ`;
+    }
+
     function parseFormattedDigits(str) {
       if (typeof str !== 'string') return NaN;
       const trimmed = str.trim();
       if (!trimmed) return NaN;
-      if (trimmed.includes('-')) return -1;
+      if (trimmed.startsWith('-')) return -1;
       const digitsOnly = trimmed.replace(/[^\d]/g, '');
       if (!digitsOnly) return NaN;
       return Number(digitsOnly);
@@ -1772,9 +1810,7 @@
 
     function formatDigitsLive(inputEl) {
       const raw = inputEl.value;
-      if (raw.trim().startsWith('-')) {
-        return -1;
-      }
+      if (raw.trim().startsWith('-')) return -1;
       const digits = raw.replace(/[^\d]/g, '');
       if (!digits) {
         inputEl.value = '';
@@ -1791,12 +1827,10 @@
 
       const shareRatio = inp.billScope === 'shared_meter' ? (inp.sharePct / 100) : 1;
       const scopedBillVnd = inp.billVnd * shareRatio;
+      const billPerM2Vnd = scopedBillVnd / inp.areaM2;
       const totalKwh = scopedBillVnd / inp.tariffVnd;
 
-      let lightKwh = 0;
-      let acKwh = 0;
-      let otherKwh = 0;
-      let totalLightWatt = 0;
+      let lightKwh = 0, acKwh = 0, otherKwh = 0, totalLightWatt = 0;
 
       if (inp.mode === 'detail') {
         totalLightWatt = inp.lights * inp.wattPerLight;
@@ -1824,22 +1858,43 @@
       const savedAcVnd = savedAcKwh * inp.tariffVnd;
       const grossSaveVnd = savedLightVnd + savedAcVnd;
 
-      const hubCount = pkg.hubCapexPer10 > 0 ? Math.ceil(inp.units / 10) : 0;
-      const capexVnd = inp.units * pkg.unitCapex + hubCount * pkg.hubCapexPer10;
+      // Mỗi trạm đã kèm sẵn 1 cụm điều khiển; số cụm mở rộng = max(0, zones - stations)
+      const effZones = Math.max(inp.stations, inp.zones);
+      const extraZones = Math.max(0, effZones - inp.stations);
 
-      const selfOperateKwh = inp.units * pkg.monthlySelfKwhPerUnit + hubCount * pkg.hubMonthlyKwhPer10;
+      const capexMinVnd = inp.stations * pkg.stationMinVnd + extraZones * pkg.extraZoneMinVnd;
+      const capexMaxVnd = inp.stations * pkg.stationMaxVnd + extraZones * pkg.extraZoneMaxVnd;
+      const capexMidVnd = (capexMinVnd + capexMaxVnd) / 2;
+
+      const capexPerM2Min = capexMinVnd / inp.areaM2;
+      const capexPerM2Max = capexMaxVnd / inp.areaM2;
+
+      const selfOperateKwh = inp.stations * pkg.stationMonthlyKwh + extraZones * pkg.extraZoneMonthlyKwh;
       const selfOperateVnd = selfOperateKwh * inp.tariffVnd;
-      const maintFeeVnd = inp.units * pkg.monthlyFeePerUnit;
+      const maintFeeVnd = effZones * pkg.monthlyFeePerZone; // Đã bao gồm AI Detect 24/7 tại trạm
 
       const netMonthVnd = grossSaveVnd - selfOperateVnd - maintFeeVnd;
+      const netMonthPerM2Vnd = netMonthVnd / inp.areaM2;
       const netYearVnd = netMonthVnd * 12;
-      const paybackMonths = netMonthVnd > 0 ? (capexVnd / netMonthVnd) : null;
-      const annualReturnPct = capexVnd > 0 ? ((netYearVnd / capexVnd) * 100) : 0;
-      const netAfter36mVnd = netMonthVnd * 36 - capexVnd;
+
+      const paybackMinMonths = netMonthVnd > 0 ? (capexMinVnd / netMonthVnd) : null;
+      const paybackMaxMonths = netMonthVnd > 0 ? (capexMaxVnd / netMonthVnd) : null;
+      const paybackMidMonths = netMonthVnd > 0 ? (capexMidVnd / netMonthVnd) : null;
+
+      const roiMinPct = capexMaxVnd > 0 ? ((netYearVnd / capexMaxVnd) * 100) : 0;
+      const roiMaxPct = capexMinVnd > 0 ? ((netYearVnd / capexMinVnd) * 100) : 0;
+      const roiMidPct = capexMidVnd > 0 ? ((netYearVnd / capexMidVnd) * 100) : 0;
+
+      const netAfter36mMidVnd = netMonthVnd * 36 - capexMidVnd;
 
       return {
         pkg,
+        areaM2: inp.areaM2,
+        stations: inp.stations,
+        effZones,
+        extraZones,
         scopedBillVnd,
+        billPerM2Vnd,
         totalKwh,
         lightKwh,
         acKwh,
@@ -1850,47 +1905,54 @@
         savedLightVnd,
         savedAcVnd,
         grossSaveVnd,
-        hubCount,
-        capexVnd,
+        capexMinVnd,
+        capexMaxVnd,
+        capexMidVnd,
+        capexPerM2Min,
+        capexPerM2Max,
         selfOperateKwh,
         selfOperateVnd,
         maintFeeVnd,
         netMonthVnd,
+        netMonthPerM2Vnd,
         netYearVnd,
-        paybackMonths,
-        annualReturnPct,
-        netAfter36mVnd
+        paybackMinMonths,
+        paybackMaxMonths,
+        paybackMidMonths,
+        roiMinPct,
+        roiMaxPct,
+        roiMidPct,
+        netAfter36mMidVnd
       };
     }
 
     // =========================================================================
-    // 3. BIỂU ĐỒ SVG TƯƠNG TÁC + BẢNG SỐ LIỆU DỰ PHÒNG TRÊN ĐIỆN THOẠI
+    // 3. BIỂU ĐỒ SVG 36 THÁNG + BẢNG ĐỐI CHIẾU
     // =========================================================================
     function renderCashflowChartAndTable(res, svgWrapId, tableWrapId, readoutId, badgeId) {
       const milestones = [0, 6, 12, 18, 24, 30, 36];
       const points = milestones.map(m => ({
         month: m,
-        cashVnd: -res.capexVnd + res.netMonthVnd * m
+        cashVnd: -res.capexMidVnd + res.netMonthVnd * m
       }));
 
-      // Badge trạng thái hoàn vốn
       const badgeEl = document.getElementById(badgeId);
-      if (res.paybackMonths === null) {
+      if (res.paybackMidMonths === null) {
         badgeEl.style.color = 'var(--warn)';
         badgeEl.textContent = 'Chưa thể hoàn vốn với thông số này';
-      } else if (res.paybackMonths > 36) {
+      } else if (res.paybackMinMonths > 36) {
         badgeEl.style.color = 'var(--warn)';
-        badgeEl.textContent = 'Hoàn vốn: ' + res.paybackMonths.toFixed(1).replace('.', ',') + ' tháng (ngoài phạm vi 36 tháng)';
+        badgeEl.textContent = `Hoàn vốn: ${res.paybackMinMonths.toFixed(1).replace('.', ',')} – ${res.paybackMaxMonths.toFixed(1).replace('.', ',')} tháng (ngoài 36 tháng)`;
       } else {
         badgeEl.style.color = 'var(--teal)';
-        badgeEl.textContent = 'Điểm hòa vốn: khoảng tháng ' + res.paybackMonths.toFixed(1).replace('.', ',');
+        badgeEl.textContent = `Hòa vốn thiết bị: tháng ${res.paybackMinMonths.toFixed(1).replace('.', ',')} – ${res.paybackMaxMonths.toFixed(1).replace('.', ',')}`;
       }
 
       const W = 640, H = 236, L = 62, R = 20, T = 30, B = 36;
       const pw = W - L - R, ph = H - T - B;
       const vals = points.map(p => p.cashVnd);
-      const minV = Math.min(...vals, -res.capexVnd, 0);
-      const maxV = Math.max(...vals, res.capexVnd * 0.25, 500000);
+      const minV = Math.min(...vals, -res.capexMidVnd, 0);
+      const maxV = Math.max(...vals, res.capexMidVnd * 0.25, 500000);
       const span = (maxV - minV) || 1;
       const yOf = v => T + ph * (1 - (v - minV) / span);
       const y0 = yOf(0);
@@ -1912,7 +1974,8 @@
         const rh = Math.max(4, Math.abs(yVal - y0));
         const fill = pt.cashVnd >= 0 ? 'var(--teal)' : 'var(--accent)';
         const lblY = pt.cashVnd >= 0 ? Math.max(15, ry - 7) : Math.min(H - B - 4, ry + rh + 14);
-        const detailLabel = `Tháng ${pt.month}: Dòng tiền tích lũy ${fmtSignedVnd(pt.cashVnd)}`;
+        const perM2AtMonth = pt.cashVnd / res.areaM2;
+        const detailLabel = `Tháng ${pt.month}: ${fmtSignedVnd(pt.cashVnd)} (tương đương ${fmtSignedVnd(perM2AtMonth)}/m²)`;
 
         barsSvg += `
           <g class="chart-bar-group" tabindex="0" role="button" aria-label="${detailLabel}"
@@ -1936,12 +1999,12 @@
       const rowsHtml = points.map(pt => {
         const cls = pt.cashVnd >= 0 ? 'color:var(--teal);font-weight:700;' : 'color:var(--warn);font-weight:600;';
         const status = pt.month === 0
-          ? 'Vốn lắp đặt ban đầu'
-          : (pt.cashVnd >= 0 ? 'Đã thu hồi vốn & có dư' : 'Đang thu hồi vốn');
+          ? 'Vốn thiết bị ban đầu (mức giá giữa, chưa gồm lắp đặt)'
+          : (pt.cashVnd >= 0 ? 'Đã thu hồi vốn thiết bị & có dư' : 'Đang thu hồi vốn thiết bị');
         return `
           <tr>
             <td>Tháng ${pt.month}</td>
-            <td>${status}</td>
+            <td style="text-align:left;">${status}</td>
             <td class="num" style="${cls}">${fmtSignedVnd(pt.cashVnd)}</td>
           </tr>`;
       }).join('');
@@ -1952,7 +2015,7 @@
             <tr>
               <th>Thời điểm</th>
               <th style="text-align:left;">Trạng thái</th>
-              <th>Số tiền còn lại (đã trừ vốn)</th>
+              <th>Dòng tiền tích lũy</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
@@ -1968,48 +2031,52 @@
       }
     }
 
-    function buildLedgerRowsHtml(res, tariffVnd, mode) {
-      const lightNote = `${res.savedLightKwh.toFixed(1).replace('.', ',')} kWh (giảm 45% của ${res.lightKwh.toFixed(1).replace('.', ',')} kWh đèn)`;
-      const acNote = `${res.savedAcKwh.toFixed(1).replace('.', ',')} kWh (giảm 20% của ${res.acKwh.toFixed(1).replace('.', ',')} kWh máy lạnh)`;
+    function buildLedgerRowsHtml(res, tariffVnd) {
+      const acPerM2 = res.savedAcVnd / res.areaM2;
+      const lightPerM2 = res.savedLightVnd / res.areaM2;
+      const acNote = `Giảm ${res.savedAcKwh.toFixed(1).replace('.', ',')} kWh (+${fmtInt(acPerM2)} đ/m²/tháng)`;
+      const lightNote = `Giảm ${res.savedLightKwh.toFixed(1).replace('.', ',')} kWh (+${fmtInt(lightPerM2)} đ/m²/tháng)`;
       const otherNote = `${res.otherKwh.toFixed(1).replace('.', ',')} kWh (${fmtVnd(res.otherKwh * tariffVnd)}) — giữ nguyên 100%`;
       const selfNote = `${res.selfOperateKwh.toFixed(2).replace('.', ',')} kWh × ${fmtInt(tariffVnd)} đ/kWh`;
-      const maintNote = res.maintFeeVnd > 0 ? `Phí bảo trì & phần mềm định kỳ` : `Gói mua đứt (0 đ/tháng)`;
+      const maintNote = res.maintFeeVnd > 0
+        ? `${res.effZones} cụm × 49.000 đ (đã bao gồm AI Detect 24/7 tại trạm)`
+        : `Gói mua đứt phần mềm tại trạm (0 đ/tháng)`;
       const netColor = res.netMonthVnd > 0 ? 'color:var(--teal);' : 'color:var(--warn);';
 
       return `
         <tr>
-          <td>1. Tiền điện giảm từ máy lạnh</td>
+          <td>1. Tiền điện giảm từ máy lạnh (20%)</td>
           <td>${acNote}</td>
           <td style="color:var(--teal);">+${fmtVnd(res.savedAcVnd)}</td>
         </tr>
         <tr>
-          <td>2. Tiền điện giảm từ đèn chiếu sáng</td>
+          <td>2. Tiền điện giảm từ đèn chiếu sáng (45%)</td>
           <td>${lightNote}</td>
           <td style="color:var(--teal);">+${fmtVnd(res.savedLightVnd)}</td>
         </tr>
         <tr>
           <td>3. Thiết bị khác (Laptop, PC, Wi-Fi...)</td>
           <td>${otherNote}</td>
-          <td style="color:var(--muted);">0 đ (không can thiệp)</td>
+          <td style="color:var(--muted);">0 đ</td>
         </tr>
         <tr>
-          <td>4. Trừ điện năng vận hành thiết bị ARES</td>
+          <td>4. Trừ điện năng nuôi trạm &amp; mạch ARES</td>
           <td>${selfNote}</td>
           <td style="color:var(--warn);">-${fmtVnd(res.selfOperateVnd)}</td>
         </tr>
         <tr>
-          <td>5. Trừ phí bảo trì &amp; cập nhật hệ thống</td>
+          <td>5. Trừ gói phần mềm &amp; AI Detect hàng tháng</td>
           <td>${maintNote}</td>
           <td style="color:var(--warn);">${res.maintFeeVnd > 0 ? '-' + fmtVnd(res.maintFeeVnd) : '0 đ'}</td>
         </tr>
         <tr class="total-row">
-          <td colspan="2">Tiết kiệm ròng mỗi tháng (= 1 + 2 − 4 − 5)</td>
+          <td colspan="2">Tiết kiệm ròng mỗi tháng (= ${fmtSignedVnd(res.netMonthPerM2Vnd)}/m²/tháng)</td>
           <td style="${netColor}">${fmtSignedVnd(res.netMonthVnd)}/tháng</td>
         </tr>`;
     }
 
     // =========================================================================
-    // 4. ĐIỀU HƯỚNG TAB, HASH URL, BACK/FORWARD & CUỘN ĐÚNG CHIỀU CAO NAVBAR
+    // 4. ĐIỀU HƯỚNG TAB, URL HASH & THEME
     // =========================================================================
     const TAB_TO_HASH = {
       main: '#khao-sat',
@@ -2055,21 +2122,16 @@
     }
 
     window.addEventListener('popstate', function () {
-      const tab = resolveHashToTab(window.location.hash);
-      navigateTab(tab, false);
+      navigateTab(resolveHashToTab(window.location.hash), false);
     });
 
     function scrollToSurveyFirstQuestion() {
       navigateTab('main', false);
-      setTimeout(() => {
-        const anchor = document.getElementById('surveyAnchor');
-        scrollElementBelowNav(anchor);
-      }, 30);
+      setTimeout(() => scrollElementBelowNav(document.getElementById('surveyAnchor')), 30);
     }
 
     function scrollToCalcResults() {
-      const anchor = document.getElementById('calcResultsAnchor');
-      scrollElementBelowNav(anchor);
+      scrollElementBelowNav(document.getElementById('calcResultsAnchor'));
     }
 
     function toggleTheme() {
@@ -2080,7 +2142,7 @@
     }
 
     // =========================================================================
-    // 5. VIDEO MINH HỌA (TỰ ĐỘNG PHÁT NGAY + NÚT BẬT TIẾNG + PHỤ ĐỀ WEBVTT)
+    // 5. VIDEO MINH HỌA TỰ ĐỘNG PHÁT NGAY
     // =========================================================================
     function syncMuteButtonLabel() {
       const video = document.getElementById('aresVideoPlayer');
@@ -2135,14 +2197,15 @@
     }
 
     // =========================================================================
-    // 6. LOGIC BẢNG TÍNH CHI PHÍ & VÍ DỤ VĂN PHÒNG 86 M2
+    // 6. BẢNG TÍNH THEO M² & CÁC MỐC VÍ DỤ 60 - 80 - 100 - 200 - 300 M²
     // =========================================================================
     let calcMode = 'quick';
-    let rawBillExact = ARES_CONFIG.defaultQuickSample.billVnd;
-    let rawTariffExact = ARES_CONFIG.defaultQuickSample.tariffVnd;
+    let rawBillExact = 2000000;
+    let rawBillPerM2Exact = 20000;
+    let rawTariffExact = 4000;
     let isSampleData = true;
-    let lastUnitsNotified = ARES_CONFIG.defaultQuickSample.units;
-    let unitChangedNoticeActive = false;
+    let manualHardwareOverride = false;
+    let currentExampleKey = '80';
     let lastValidCalcSnapshot = {};
 
     function populatePackageOptions() {
@@ -2169,15 +2232,139 @@
         </label>`;
     }
 
-    function updateSampleBadge() {
+    function updateSampleBadge(customText) {
       const badge = document.getElementById('sampleStatusBadge');
       if (isSampleData) {
-        badge.textContent = 'Đang hiển thị dữ liệu mẫu';
+        badge.textContent = customText || 'Đang hiển thị dữ liệu mẫu';
         badge.style.color = 'var(--warn)';
       } else {
         badge.textContent = 'Đang tính theo dữ liệu bạn nhập';
         badge.style.color = 'var(--teal)';
       }
+    }
+
+    function syncCalcAreaChipHighlight(areaVal) {
+      document.querySelectorAll('.calc-area-chip').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.area) === Number(areaVal));
+      });
+    }
+
+    function pickCalcAreaPreset(areaM2) {
+      isSampleData = true;
+      manualHardwareOverride = false;
+      updateSampleBadge(`Đang dùng mốc mẫu ${areaM2} m²`);
+      document.getElementById('cAreaM2').value = areaM2;
+      syncCalcAreaChipHighlight(areaM2);
+
+      const space = document.getElementById('cSpaceKind').value;
+      const defaultRate = ARES_CONFIG.assumptions.defaultBillPerM2BySpace[space] || 20000;
+      if (!Number.isFinite(rawBillPerM2Exact) || rawBillPerM2Exact <= 0) {
+        rawBillPerM2Exact = defaultRate;
+        document.getElementById('cBillPerM2Formatted').value = fmtInt(rawBillPerM2Exact);
+      }
+      if (!Number.isFinite(rawTariffExact) || rawTariffExact <= 0) {
+        rawTariffExact = 4000;
+        document.getElementById('cTariffFormatted').value = '4.000';
+      }
+
+      rawBillExact = areaM2 * rawBillPerM2Exact;
+      document.getElementById('cBillFormatted').value = fmtInt(rawBillExact);
+
+      const hw = recommendHardwareByArea(areaM2);
+      document.getElementById('cStations').value = hw.stations;
+      document.getElementById('cZones').value = hw.zones;
+
+      // Đồng bộ ước lượng thiết bị gợi ý nếu chuyển sang tab chi tiết
+      document.getElementById('cLights').value = Math.max(4, Math.round(areaM2 * 0.14));
+      document.getElementById('cAcs').value = Math.max(1, Math.round(areaM2 / 40));
+      document.getElementById('cPeople').value = Math.max(4, Math.round(areaM2 * 0.22));
+
+      recalc();
+    }
+
+    function onCalcAreaInput() {
+      isSampleData = false;
+      updateSampleBadge();
+      const areaStr = document.getElementById('cAreaM2').value.trim();
+      const area = areaStr === '' ? NaN : Number(areaStr);
+      syncCalcAreaChipHighlight(area);
+
+      if (Number.isFinite(area) && area > 0) {
+        if (Number.isFinite(rawBillPerM2Exact) && rawBillPerM2Exact > 0) {
+          rawBillExact = area * rawBillPerM2Exact;
+          document.getElementById('cBillFormatted').value = fmtInt(rawBillExact);
+        } else if (Number.isFinite(rawBillExact) && rawBillExact > 0) {
+          rawBillPerM2Exact = rawBillExact / area;
+          document.getElementById('cBillPerM2Formatted').value = fmtInt(rawBillPerM2Exact);
+        }
+        if (!manualHardwareOverride) {
+          const hw = recommendHardwareByArea(area);
+          document.getElementById('cStations').value = hw.stations;
+          document.getElementById('cZones').value = hw.zones;
+        }
+      }
+      recalc();
+    }
+
+    function onCalcBillPerM2Input(el) {
+      isSampleData = false;
+      updateSampleBadge();
+      const perM2 = formatDigitsLive(el);
+      rawBillPerM2Exact = perM2;
+      const area = Number(document.getElementById('cAreaM2').value);
+      if (Number.isFinite(perM2) && perM2 > 0 && Number.isFinite(area) && area > 0) {
+        rawBillExact = perM2 * area;
+        document.getElementById('cBillFormatted').value = fmtInt(rawBillExact);
+      } else {
+        rawBillExact = perM2;
+        document.getElementById('cBillFormatted').value = '';
+      }
+      recalc();
+    }
+
+    function onCalcTotalBillInput(el) {
+      isSampleData = false;
+      updateSampleBadge();
+      const total = formatDigitsLive(el);
+      rawBillExact = total;
+      const area = Number(document.getElementById('cAreaM2').value);
+      if (Number.isFinite(total) && total > 0 && Number.isFinite(area) && area > 0) {
+        rawBillPerM2Exact = total / area;
+        document.getElementById('cBillPerM2Formatted').value = fmtInt(rawBillPerM2Exact);
+      } else {
+        rawBillPerM2Exact = total;
+        document.getElementById('cBillPerM2Formatted').value = '';
+      }
+      recalc();
+    }
+
+    function onCalcTariffTextInput(el) {
+      isSampleData = false;
+      updateSampleBadge();
+      rawTariffExact = formatDigitsLive(el);
+      recalc();
+    }
+
+    function onSpaceKindChange() {
+      isSampleData = false;
+      updateSampleBadge();
+      const space = document.getElementById('cSpaceKind').value;
+      const suggestedPerM2 = ARES_CONFIG.assumptions.defaultBillPerM2BySpace[space] || 20000;
+      const area = Number(document.getElementById('cAreaM2').value);
+      rawBillPerM2Exact = suggestedPerM2;
+      document.getElementById('cBillPerM2Formatted').value = fmtInt(suggestedPerM2);
+      if (Number.isFinite(area) && area > 0) {
+        rawBillExact = area * suggestedPerM2;
+        document.getElementById('cBillFormatted').value = fmtInt(rawBillExact);
+      }
+      recalc();
+    }
+
+    function onManualStationOrZones() {
+      isSampleData = false;
+      manualHardwareOverride = true;
+      updateSampleBadge();
+      recalc();
     }
 
     function setCalcMode(m) {
@@ -2195,70 +2382,30 @@
       markCustomAndRecalc();
     }
 
-    function onCalcBillTextInput(el) {
-      isSampleData = false;
-      updateSampleBadge();
-      const val = formatDigitsLive(el);
-      rawBillExact = val;
-      if (Number.isFinite(val) && val > 0 && Number.isFinite(rawTariffExact) && rawTariffExact > 0) {
-        const kwh = val / rawTariffExact;
-        document.getElementById('cKwhInput').value = Number.isInteger(kwh) ? String(kwh) : kwh.toFixed(1);
-      } else {
-        document.getElementById('cKwhInput').value = '';
-      }
-      recalc();
-    }
-
-    function onCalcTariffTextInput(el) {
-      isSampleData = false;
-      updateSampleBadge();
-      const val = formatDigitsLive(el);
-      rawTariffExact = val;
-      if (Number.isFinite(rawBillExact) && rawBillExact > 0 && Number.isFinite(val) && val > 0) {
-        const kwh = rawBillExact / val;
-        document.getElementById('cKwhInput').value = Number.isInteger(kwh) ? String(kwh) : kwh.toFixed(1);
-      }
-      recalc();
-    }
-
-    function onCalcKwhDirectInput(el) {
-      isSampleData = false;
-      updateSampleBadge();
-      const rawStr = el.value.trim();
-      const kwh = rawStr === '' ? NaN : Number(rawStr);
-      if (Number.isFinite(kwh) && kwh > 0 && Number.isFinite(rawTariffExact) && rawTariffExact > 0) {
-        rawBillExact = kwh * rawTariffExact;
-        document.getElementById('cBillFormatted').value = Math.round(rawBillExact).toLocaleString('vi-VN');
-      } else if (!Number.isFinite(kwh) || kwh <= 0) {
-        rawBillExact = kwh;
-        document.getElementById('cBillFormatted').value = '';
-      }
-      recalc();
-    }
-
-    function onRoomsInput() {
-      isSampleData = false;
-      updateSampleBadge();
-      recalc();
-    }
-
-    function onUnitsInput() {
-      isSampleData = false;
-      updateSampleBadge();
-      unitChangedNoticeActive = true;
-      recalc();
-    }
-
     function markCustomAndRecalc() {
       isSampleData = false;
       updateSampleBadge();
       recalc();
     }
 
-    function loadDatasetIntoCalculator(ds, asSampleLabel) {
-      isSampleData = Boolean(asSampleLabel);
-      unitChangedNoticeActive = false;
+    function clearSampleInputs() {
+      isSampleData = false;
+      manualHardwareOverride = false;
       updateSampleBadge();
+      rawBillExact = NaN;
+      rawBillPerM2Exact = NaN;
+      document.getElementById('cAreaM2').value = '';
+      document.getElementById('cBillPerM2Formatted').value = '';
+      document.getElementById('cBillFormatted').value = '';
+      syncCalcAreaChipHighlight(-1);
+      recalc();
+      document.getElementById('cAreaM2').focus();
+    }
+
+    function loadPresetObjectIntoCalc(ds, switchNow) {
+      isSampleData = true;
+      manualHardwareOverride = true;
+      updateSampleBadge(`Đang dùng dữ liệu mẫu (${ds.areaM2} m²)`);
 
       calcMode = ds.mode;
       document.getElementById('btnModeQuick').classList.toggle('active', calcMode === 'quick');
@@ -2266,12 +2413,16 @@
       document.getElementById('detailEquipGroup').classList.toggle('hidden', calcMode === 'quick');
       document.getElementById('quickSpaceGroup').classList.toggle('hidden', calcMode === 'detail');
 
+      document.getElementById('cAreaM2').value = ds.areaM2;
+      syncCalcAreaChipHighlight(ds.areaM2);
+
       rawBillExact = ds.billVnd;
+      rawBillPerM2Exact = ds.billVnd / ds.areaM2;
       rawTariffExact = ds.tariffVnd;
-      document.getElementById('cBillFormatted').value = ds.billVnd.toLocaleString('vi-VN');
-      document.getElementById('cTariffFormatted').value = ds.tariffVnd.toLocaleString('vi-VN');
-      const kwh = ds.billVnd / ds.tariffVnd;
-      document.getElementById('cKwhInput').value = Number.isInteger(kwh) ? String(kwh) : kwh.toFixed(1);
+
+      document.getElementById('cBillFormatted').value = fmtInt(ds.billVnd);
+      document.getElementById('cBillPerM2Formatted').value = fmtInt(rawBillPerM2Exact);
+      document.getElementById('cTariffFormatted').value = fmtInt(ds.tariffVnd);
 
       document.getElementById('cBillScope').value = ds.billScope;
       document.getElementById('sharedMeterWrap').classList.toggle('hidden', ds.billScope !== 'shared_meter');
@@ -2284,54 +2435,38 @@
       document.getElementById('cWatt').value = ds.wattPerLight;
       document.getElementById('cAcs').value = ds.acs;
       document.getElementById('cPeople').value = ds.people;
-      document.getElementById('cRooms').value = ds.rooms;
-      document.getElementById('cUnits').value = ds.units;
+      document.getElementById('cStations').value = ds.stations;
+      document.getElementById('cZones').value = ds.zones;
       document.getElementById('cPkg').value = ds.pkgId;
-      lastUnitsNotified = ds.units;
 
       recalc();
-    }
-
-    function applyOfficeSampleToCalc(switchNow) {
-      loadDatasetIntoCalculator(ARES_CONFIG.officeExample, true);
-      document.getElementById('sampleStatusBadge').textContent = 'Đang dùng dữ liệu Ví dụ văn phòng 86 m²';
-      if (switchNow) {
-        navigateTab('calc', true);
-      }
-    }
-
-    function clearSampleInputs() {
-      isSampleData = false;
-      unitChangedNoticeActive = false;
-      updateSampleBadge();
-      rawBillExact = NaN;
-      document.getElementById('cBillFormatted').value = '';
-      document.getElementById('cKwhInput').value = '';
-      recalc();
-      document.getElementById('cBillFormatted').focus();
+      if (switchNow) navigateTab('calc', true);
     }
 
     function readAndValidateCalcInputs() {
-      const billText = document.getElementById('cBillFormatted').value;
-      const tariffText = document.getElementById('cTariffFormatted').value;
-      const parsedBill = parseFormattedDigits(billText);
-      const parsedTariff = parseFormattedDigits(tariffText);
+      const areaStr = document.getElementById('cAreaM2').value.trim();
+      const areaM2 = areaStr === '' ? NaN : Number(areaStr);
+      if (!Number.isFinite(areaM2) || areaM2 <= 0) {
+        return { error: 'Vui lòng nhập diện tích khu vực (m²) là số dương lớn hơn 0.' };
+      }
 
+      const parsedBill = parseFormattedDigits(document.getElementById('cBillFormatted').value);
+      const parsedTariff = parseFormattedDigits(document.getElementById('cTariffFormatted').value);
       const billVnd = Number.isFinite(rawBillExact) && Math.round(rawBillExact) === parsedBill ? rawBillExact : parsedBill;
       const tariffVnd = parsedTariff;
 
       if (!Number.isFinite(billVnd) || billVnd <= 0) {
-        return { error: 'Vui lòng nhập tiền điện hàng tháng là số dương lớn hơn 0 đ.' };
+        return { error: 'Vui lòng nhập tiền điện hàng tháng (hoặc đơn giá điện/m²) lớn hơn 0 đ.' };
       }
       if (!Number.isFinite(tariffVnd) || tariffVnd <= 0) {
-        return { error: 'Vui lòng nhập đơn giá điện là số dương lớn hơn 0 đ/kWh.' };
+        return { error: 'Vui lòng nhập giá bán lẻ điện lớn hơn 0 đ/kWh.' };
       }
 
       const billScope = document.getElementById('cBillScope').value;
       const shareStr = document.getElementById('cSharePct').value.trim();
       const sharePct = shareStr === '' ? NaN : Number(shareStr);
       if (billScope === 'shared_meter' && (!Number.isFinite(sharePct) || sharePct <= 0 || sharePct > 100)) {
-        return { error: 'Tỷ lệ tiền điện thuộc khu vực lắp ARES phải nằm trong khoảng từ 1% đến 100%.' };
+        return { error: 'Tỷ lệ tiền điện thuộc khu vực lắp ARES phải từ 1% đến 100%.' };
       }
 
       const hoursStr = document.getElementById('cHours').value.trim();
@@ -2346,16 +2481,16 @@
         return { error: 'Số ngày dùng mỗi tháng phải từ 1 đến tối đa 31 ngày.' };
       }
 
-      const roomsStr = document.getElementById('cRooms').value.trim();
-      const unitsStr = document.getElementById('cUnits').value.trim();
-      const rooms = roomsStr === '' ? NaN : Number(roomsStr);
-      const units = unitsStr === '' ? NaN : Number(unitsStr);
+      const stStr = document.getElementById('cStations').value.trim();
+      const znStr = document.getElementById('cZones').value.trim();
+      const stations = stStr === '' ? NaN : Number(stStr);
+      const zones = znStr === '' ? NaN : Number(znStr);
 
-      if (!Number.isFinite(rooms) || rooms < 1 || !Number.isInteger(rooms)) {
-        return { error: 'Số phòng phải là số nguyên từ 1 trở lên.' };
+      if (!Number.isFinite(stations) || stations < 1 || !Number.isInteger(stations)) {
+        return { error: 'Số trạm xử lý AI phải là số nguyên từ 1 trở lên.' };
       }
-      if (!Number.isFinite(units) || units < 1 || !Number.isInteger(units)) {
-        return { error: 'Số bộ ARES lắp đặt phải là số nguyên từ 1 trở lên.' };
+      if (!Number.isFinite(zones) || zones < 1 || !Number.isInteger(zones)) {
+        return { error: 'Tổng số cụm điều khiển phải là số nguyên từ 1 trở lên.' };
       }
 
       let lights = 0, wattPerLight = 24, acs = 0, people = 0;
@@ -2364,29 +2499,23 @@
         const wStr = document.getElementById('cWatt').value.trim();
         const aStr = document.getElementById('cAcs').value.trim();
         const pStr = document.getElementById('cPeople').value.trim();
-
         lights = lStr === '' ? NaN : Number(lStr);
         wattPerLight = wStr === '' ? NaN : Number(wStr);
         acs = aStr === '' ? NaN : Number(aStr);
         people = pStr === '' ? NaN : Number(pStr);
 
-        if (!Number.isFinite(lights) || lights < 0) {
-          return { error: 'Số lượng đèn không được là số âm.' };
-        }
+        if (!Number.isFinite(lights) || lights < 0) return { error: 'Số lượng đèn không được là số âm.' };
         if (lights > 0 && (!Number.isFinite(wattPerLight) || wattPerLight <= 0 || wattPerLight > 1000)) {
           return { error: 'Công suất mỗi đèn phải lớn hơn 0 W.' };
         }
-        if (!Number.isFinite(acs) || acs < 0) {
-          return { error: 'Số lượng máy lạnh không được là số âm.' };
-        }
-        if (!Number.isFinite(people) || people < 0) {
-          return { error: 'Số người trong khu vực không được là số âm.' };
-        }
+        if (!Number.isFinite(acs) || acs < 0) return { error: 'Số lượng máy lạnh không được là số âm.' };
+        if (!Number.isFinite(people) || people < 0) return { error: 'Số người không được là số âm.' };
       }
 
       return {
         data: {
           mode: calcMode,
+          areaM2,
           billVnd,
           tariffVnd,
           billScope,
@@ -2398,8 +2527,8 @@
           wattPerLight: lights === 0 ? 0 : wattPerLight,
           acs,
           people,
-          rooms,
-          units,
+          stations,
+          zones,
           pkgId: document.getElementById('cPkg').value
         }
       };
@@ -2431,48 +2560,47 @@
       lastValidCalcSnapshot = {
         billVnd: Math.round(res.scopedBillVnd),
         tariff: Math.round(inp.tariffVnd),
-        rooms: inp.units,
+        rooms: `${inp.areaM2}m2 (${res.stations} tram / ${res.effZones} cum)`,
         hoursPerDay: inp.hoursPerDay,
-        paybackMonths: res.paybackMonths !== null ? Number(res.paybackMonths.toFixed(1)) : -1,
-        roiAnnualPct: Number(res.annualReturnPct.toFixed(1))
+        paybackMonths: res.paybackMidMonths !== null ? Number(res.paybackMidMonths.toFixed(1)) : -1,
+        roiAnnualPct: Number(res.roiMidPct.toFixed(1))
       };
 
-      // Thông báo làm rõ phạm vi điện khi thay đổi số bộ
-      const scopeBanner = document.getElementById('scopeClarifyBanner');
-      const pctTxt = inp.billScope === 'shared_meter' ? `${inp.sharePct}% tổng hóa đơn (${fmtVnd(res.scopedBillVnd)}/tháng)` : `100% hóa đơn đã nhập (${fmtVnd(res.scopedBillVnd)}/tháng)`;
-      if (unitChangedNoticeActive && inp.units < inp.rooms) {
-        scopeBanner.innerHTML = `<strong style="color:var(--text);">Phạm vi điện đang tính không đổi (${pctTxt}):</strong> Bạn đang đặt <strong>${inp.units} bộ ARES</strong> cho <strong>${inp.rooms} phòng</strong>. Cách này chỉ đúng khi các khu vực thông sàn dùng chung bộ điều khiển. Nếu bạn giảm số bộ vì <em>chỉ lắp cho một phần số phòng</em>, hãy chọn "Dùng chung công tơ" và giảm tỷ lệ % tiền điện tương ứng.`;
-      } else {
-        scopeBanner.innerHTML = `Đang tính trên phần điện thuộc khu vực lắp ARES: <strong class="num" style="color:var(--text);">${pctTxt}</strong> (<span class="num">${res.totalKwh.toFixed(1).replace('.', ',')} kWh/tháng</span>) với <strong class="num" style="color:var(--text);">${inp.units} bộ</strong> (${res.pkg.id === 'byod' ? 'gói dùng PC sẵn có' : (res.pkg.id === 'buyout' ? 'gói mua đứt' : 'gói tiêu chuẩn')}). Khi đổi số bộ ARES, chi phí thiết bị thay đổi nhưng phạm vi tiền điện khu vực đang tính giữ nguyên trừ khi bạn chỉnh lại tỷ lệ hóa đơn.`;
-      }
+      const hwText = res.pkg.id === 'byod'
+        ? `${res.effZones} cụm mạch trên PC sẵn có`
+        : (res.extraZones > 0 ? `${res.stations} trạm AI + ${res.extraZones} cụm mạch mở rộng` : `${res.stations} trạm AI độc lập`);
 
-      // 1. Chi phí lắp đặt
-      document.getElementById('resCapex').textContent = fmtVnd(res.capexVnd);
-      if (res.pkg.id === 'byod') {
-        document.getElementById('resCapexSub').textContent = `${inp.units} phòng × 1.750.000 đ + ${res.hubCount} trạm PC (1.000.000 đ)`;
-      } else {
-        document.getElementById('resCapexSub').textContent = `${inp.units} bộ × ${fmtVnd(res.pkg.unitCapex)}/bộ`;
-      }
+      document.getElementById('scopeClarifyBanner').innerHTML =
+        `Đang tính cho diện tích <strong class="num" style="color:var(--text);">${fmtInt(res.areaM2)} m²</strong> — mật độ điện hiện tại <strong class="num" style="color:var(--text);">${fmtInt(res.billPerM2Vnd)} đ/m²/tháng</strong> (tổng <span class="num">${fmtVnd(res.scopedBillVnd)}/tháng ≈ ${res.totalKwh.toFixed(1).replace('.', ',')} kWh</span>) với cấu hình <strong style="color:var(--text);">${hwText}</strong>. Giá thiết bị tính theo biên độ linh kiện thị trường và <strong>chưa bao gồm chi phí thi công lắp đặt</strong>.`;
 
-      // 2. Tiết kiệm ròng mỗi tháng
+      // 1. Giá thiết bị dự kiến & Đơn giá / m²
+      document.getElementById('resCapexRange').textContent = fmtMillionRange(res.capexMinVnd, res.capexMaxVnd);
+      document.getElementById('resCapexSub').textContent = `${hwText} (chưa gồm chi phí lắp đặt)`;
+      document.getElementById('resCapexPerM2').textContent =
+        `Đơn giá thiết bị: ${fmtInt(res.capexPerM2Min)} – ${fmtInt(res.capexPerM2Max)} đ/m²`;
+
+      // 2. Tiết kiệm ròng mỗi tháng & Tiết kiệm / m²
       const cardNet = document.getElementById('cardNetMonth');
       const elNetM = document.getElementById('resNetMonth');
       const elNetY = document.getElementById('resNetYear');
+      const elSaveM2 = document.getElementById('resSavePerM2');
+
       elNetM.textContent = fmtSignedVnd(res.netMonthVnd) + '/tháng';
+      elSaveM2.textContent = `Theo m²: ${fmtSignedVnd(res.netMonthPerM2Vnd)}/m²/tháng`;
 
       if (res.netMonthVnd > 0) {
         cardNet.className = 'kpi-card positive';
         elNetM.className = 'kpi-main teal num';
-        elNetY.textContent = `Tương đương ${fmtSignedVnd(res.netYearVnd)}/năm`;
+        elNetY.textContent = `Tương đương ${fmtSignedVnd(res.netYearVnd)}/năm (đã gồm phí AI Detect)`;
       } else {
         cardNet.className = 'kpi-card warning';
         elNetM.className = 'kpi-main warn num';
-        elNetY.textContent = `Chi phí duy trì cao hơn điện giảm (${fmtSignedVnd(res.netYearVnd)}/năm)`;
+        elNetY.textContent = `Chi phí duy trì cao hơn mức điện giảm (${fmtSignedVnd(res.netYearVnd)}/năm)`;
       }
 
-      // 3. Thời gian hoàn vốn & Cảnh báo âm / >36 tháng
+      // 3. Thời gian hoàn vốn thiết bị
       const cardPb = document.getElementById('cardPayback');
-      const elPb = document.getElementById('resPayback');
+      const elPb = document.getElementById('resPaybackRange');
       const elPbSub = document.getElementById('resPaybackSub');
       const negWarn = document.getElementById('negativeWarningBanner');
 
@@ -2480,79 +2608,136 @@
         cardPb.className = 'kpi-card warning';
         elPb.className = 'kpi-main warn';
         elPb.textContent = 'Chưa thể hoàn vốn với thông số này';
-        elPbSub.textContent = 'Tiết kiệm điện thấp hơn chi phí vận hành & bảo trì';
+        elPbSub.textContent = 'Mức giảm điện thấp hơn điện nuôi trạm & gói tháng';
         negWarn.classList.remove('hidden');
-        negWarn.innerHTML = `<strong>Giải thích:</strong> Với phần hóa đơn <span class="num">${fmtVnd(res.scopedBillVnd)}/tháng</span>, tiền điện giảm được từ đèn và máy lạnh (<span class="num">+${fmtVnd(res.grossSaveVnd)}/tháng</span>) đang thấp hơn tổng điện năng nuôi ${inp.units} bộ thiết bị (<span class="num">-${fmtVnd(res.selfOperateVnd)}</span>) và phí bảo trì (<span class="num">-${fmtVnd(res.maintFeeVnd)}</span>). Bạn nên giảm số bộ lắp đặt hoặc chưa cần trang bị ARES cho mức tiêu thụ nhỏ này.`;
+        negWarn.innerHTML = `<strong>Giải thích:</strong> Với hóa đơn <span class="num">${fmtVnd(res.scopedBillVnd)}/tháng</span> (<span class="num">${fmtInt(res.billPerM2Vnd)} đ/m²/tháng</span>), tiền điện giảm được (<span class="num">+${fmtVnd(res.grossSaveVnd)}/tháng</span>) đang thấp hơn điện nuôi thiết bị (<span class="num">-${fmtVnd(res.selfOperateVnd)}</span>) và gói phần mềm AI Detect (<span class="num">-${fmtVnd(res.maintFeeVnd)}</span>). Bạn nên giảm số trạm/cụm hoặc chọn phương án tận dụng PC sẵn có.`;
       } else {
         negWarn.classList.add('hidden');
-        elPb.textContent = res.paybackMonths.toFixed(1).replace('.', ',') + ' tháng';
-        if (res.paybackMonths > 36) {
+        elPb.textContent = `${res.paybackMinMonths.toFixed(1).replace('.', ',')} – ${res.paybackMaxMonths.toFixed(1).replace('.', ',')} tháng`;
+        if (res.paybackMinMonths > 36) {
           cardPb.className = 'kpi-card warning';
           elPb.className = 'kpi-main warn num';
-          elPbSub.textContent = 'Hoàn vốn ngoài phạm vi biểu đồ 36 tháng (~' + (res.paybackMonths / 12).toFixed(1).replace('.', ',') + ' năm)';
+          elPbSub.textContent = `Ngoài phạm vi biểu đồ 36 tháng (gợi ý: chọn gói Tận dụng PC sẵn có nếu diện tích nhỏ)`;
         } else {
           cardPb.className = 'kpi-card';
           elPb.className = 'kpi-main num';
-          elPbSub.textContent = 'Khoảng ' + (res.paybackMonths / 12).toFixed(1).replace('.', ',') + ' năm vận hành';
+          elPbSub.textContent = `Trung bình ~${res.paybackMidMonths.toFixed(1).replace('.', ',')} tháng (chưa gồm chi phí lắp đặt)`;
         }
       }
 
-      // 4. Tiết kiệm ròng mỗi năm so với vốn đầu tư & Số tiền còn lại sau 36 tháng
+      // 4. Tỷ lệ tiết kiệm năm / vốn thiết bị
       const cardRoi = document.getElementById('cardAnnualRoi');
-      const elRoi = document.getElementById('resRoiPct');
+      const elRoi = document.getElementById('resRoiRange');
       const elAfter36 = document.getElementById('resAfter36m');
 
-      const roiSign = res.annualReturnPct < -0.05 ? '-' : '';
-      elRoi.textContent = roiSign + Math.abs(res.annualReturnPct).toFixed(1).replace('.', ',') + '% / năm';
-      elAfter36.textContent = `Số tiền còn lại sau 36 tháng, đã trừ vốn lắp đặt: ${fmtSignedVnd(res.netAfter36mVnd)}`;
+      if (res.netMonthVnd > 0) {
+        elRoi.textContent = `${res.roiMinPct.toFixed(1).replace('.', ',')} – ${res.roiMaxPct.toFixed(1).replace('.', ',')}% / năm`;
+      } else {
+        elRoi.textContent = `${res.roiMidPct.toFixed(1).replace('.', ',')}% / năm`;
+      }
+      elAfter36.textContent = `Số tiền còn lại sau 36 tháng (theo giá trạm trung bình, chưa gồm lắp đặt): ${fmtSignedVnd(res.netAfter36mMidVnd)}`;
 
-      if (res.netAfter36mVnd >= 0 && res.annualReturnPct > 0) {
+      if (res.netAfter36mMidVnd >= 0 && res.netMonthVnd > 0) {
         cardRoi.className = 'kpi-card positive';
         elRoi.className = 'kpi-main teal num';
         elAfter36.className = 'kpi-note num';
       } else {
-        cardRoi.className = res.annualReturnPct <= 0 ? 'kpi-card warning' : 'kpi-card';
-        elRoi.className = res.annualReturnPct <= 0 ? 'kpi-main warn num' : 'kpi-main num';
-        elAfter36.className = res.netAfter36mVnd < 0 ? 'kpi-note warn num' : 'kpi-note num';
+        cardRoi.className = res.netMonthVnd <= 0 ? 'kpi-card warning' : 'kpi-card';
+        elRoi.className = res.netMonthVnd <= 0 ? 'kpi-main warn num' : 'kpi-main num';
+        elAfter36.className = res.netAfter36mMidVnd < 0 ? 'kpi-note warn num' : 'kpi-note num';
       }
 
-      // 5. Bảng chi tiết cách tính
       document.getElementById('howScopeIntro').innerHTML =
-        `Phân bổ trên hóa đơn khu vực lắp ARES <strong class="num">${fmtVnd(res.scopedBillVnd)}/tháng</strong> (<span class="num">${res.totalKwh.toFixed(1).replace('.', ',')} kWh</span> ở đơn giá <span class="num">${fmtInt(inp.tariffVnd)} đ/kWh</span>, vận hành <span class="num">${inp.hoursPerDay} giờ/ngày × ${inp.daysPerMonth} ngày/tháng</span>):`;
-      document.getElementById('calcLedgerBody').innerHTML = buildLedgerRowsHtml(res, inp.tariffVnd, inp.mode);
+        `Mặt bằng <strong class="num">${fmtInt(res.areaM2)} m²</strong> • Đơn giá điện đầu vào <strong class="num">${fmtInt(res.billPerM2Vnd)} đ/m²/tháng</strong> (tổng <span class="num">${fmtVnd(res.scopedBillVnd)}/tháng</span> ở giá <span class="num">${fmtInt(inp.tariffVnd)} đ/kWh</span>):`;
+      document.getElementById('calcLedgerBody').innerHTML = buildLedgerRowsHtml(res, inp.tariffVnd);
 
-      // 6. Biểu đồ & Bảng mốc 36 tháng
       renderCashflowChartAndTable(res, 'calcChartSvgWrap', 'calcMilestoneTableWrap', 'calcChartReadout', 'calcChartBadge');
     }
 
-    function renderStaticOfficeExampleAndTeaser() {
-      const exInp = ARES_CONFIG.officeExample;
-      const res = computeAresEstimate(exInp);
+    // =========================================================================
+    // 7. TAB VÍ DỤ: BẢNG SO SÁNH & CHI TIẾT CÁC MỐC 60 - 80 - 100 - 200 - 300 M²
+    // =========================================================================
+    function renderExampleComparisonTable() {
+      const order = ['60', '80', '100', '200', '300', '86_real'];
+      const tbody = document.getElementById('exCompareTableBody');
+      tbody.innerHTML = order.map(k => {
+        const ds = ARES_CONFIG.examplePresets[k];
+        const r = computeAresEstimate(ds);
+        const hwLabel = r.extraZones > 0 ? `${r.stations} trạm + ${r.extraZones} mạch` : `${r.stations} trạm AI`;
+        const rowCls = k === currentExampleKey ? 'class="active-row"' : '';
+        const areaBadge = k === '86_real' ? `86 m² (HĐ thật)` : `${ds.areaM2} m²`;
+        return `
+          <tr ${rowCls} style="cursor:pointer;" onclick="selectExamplePreset('${k}')">
+            <td><strong>${areaBadge}</strong></td>
+            <td>${hwLabel}</td>
+            <td>${fmtMillionRange(r.capexMinVnd, r.capexMaxVnd)}</td>
+            <td><strong>${fmtInt(r.capexPerM2Min)} – ${fmtInt(r.capexPerM2Max)} đ/m²</strong></td>
+            <td style="color:var(--teal);font-weight:700;">${fmtSignedVnd(r.netMonthPerM2Vnd)}/m²/th</td>
+            <td>${r.paybackMinMonths.toFixed(1).replace('.', ',')} – ${r.paybackMaxMonths.toFixed(1).replace('.', ',')} tháng</td>
+          </tr>`;
+      }).join('');
+    }
 
-      // Cập nhật Tab 3 (Ví dụ văn phòng Bình Thạnh) từ CÙNG hàm tính
-      document.getElementById('exCapex').textContent = fmtVnd(res.capexVnd);
-      document.getElementById('exCapexSub').textContent = '1 bộ tiêu chuẩn (2.900.000 đ thiết bị + 400.000 đ lắp đặt)';
+    function selectExamplePreset(key) {
+      currentExampleKey = key;
+      document.querySelectorAll('.ex-area-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.ex === key);
+      });
+
+      const ds = ARES_CONFIG.examplePresets[key];
+      const res = computeAresEstimate(ds);
+      const hwText = res.extraZones > 0
+        ? `${res.stations} trạm AI + ${res.extraZones} cụm mạch mở rộng`
+        : `${res.stations} trạm AI độc lập`;
+
+      document.getElementById('exDetailHeading').textContent = `1. Thông tin kịch bản: ${ds.title}`;
+      document.getElementById('exDetailSub').textContent = ds.desc;
+
+      document.getElementById('exTileBill').textContent = `${fmtInt(res.billPerM2Vnd)} đ/m²/tháng`;
+      document.getElementById('exTileBillSub').textContent =
+        `Tổng hóa đơn: ${fmtVnd(res.scopedBillVnd)}/tháng (${res.totalKwh.toFixed(1).replace('.', ',')} kWh)`;
+
+      document.getElementById('exTileEquip').textContent = hwText;
+      document.getElementById('exTileEquipSub').textContent =
+        `Giá thị trường: ${fmtMillionRange(res.capexMinVnd, res.capexMaxVnd)} (chưa gồm lắp đặt)`;
+
+      document.getElementById('exTileMonthly').textContent =
+        `${fmtVnd(res.maintFeeVnd)}/tháng (${fmtInt(res.maintFeeVnd / res.areaM2)} đ/m²)`;
+
+      document.getElementById('exCapex').textContent = fmtMillionRange(res.capexMinVnd, res.capexMaxVnd);
+      document.getElementById('exCapexSub').textContent = `${hwText} — chưa bao gồm chi phí lắp đặt`;
+      document.getElementById('exCapexPerM2').textContent =
+        `Đơn giá thiết bị: ${fmtInt(res.capexPerM2Min)} – ${fmtInt(res.capexPerM2Max)} đ/m²`;
+
       document.getElementById('exNetMonth').textContent = fmtSignedVnd(res.netMonthVnd) + '/tháng';
       document.getElementById('exNetYear').textContent = `Tương đương ${fmtSignedVnd(res.netYearVnd)}/năm`;
-      document.getElementById('exPayback').textContent = res.paybackMonths.toFixed(1).replace('.', ',') + ' tháng';
-      document.getElementById('exPaybackSub').textContent = 'Giai đoạn mùa mát (mùa nắng nóng ~13 tháng)';
-      document.getElementById('exRoiPct').textContent = res.annualReturnPct.toFixed(1).replace('.', ',') + '% / năm';
+      document.getElementById('exSavePerM2').textContent =
+        `Tiết kiệm ròng: ${fmtSignedVnd(res.netMonthPerM2Vnd)}/m²/tháng`;
+
+      document.getElementById('exPayback').textContent =
+        `${res.paybackMinMonths.toFixed(1).replace('.', ',')} – ${res.paybackMaxMonths.toFixed(1).replace('.', ',')} tháng`;
+      document.getElementById('exPaybackSub').textContent =
+        `Trung bình ~${res.paybackMidMonths.toFixed(1).replace('.', ',')} tháng (theo mức giá giữa ${fmtVnd(res.capexMidVnd)})`;
+
+      document.getElementById('exRoiPct').textContent =
+        `${res.roiMinPct.toFixed(1).replace('.', ',')} – ${res.roiMaxPct.toFixed(1).replace('.', ',')}% / năm`;
       document.getElementById('exAfter36m').textContent =
-        `Số tiền còn lại sau 36 tháng, đã trừ vốn lắp đặt: ${fmtSignedVnd(res.netAfter36mVnd)}`;
+        `Số tiền còn lại sau 36 tháng (theo giá trạm trung bình): ${fmtSignedVnd(res.netAfter36mMidVnd)}`;
 
-      document.getElementById('exLedgerBody').innerHTML = buildLedgerRowsHtml(res, exInp.tariffVnd, exInp.mode);
+      document.getElementById('exChartTitle').textContent =
+        `Biểu đồ dòng tiền tích lũy 36 tháng — Mặt bằng ${ds.areaM2} m² (tính theo giá trạm trung bình ${fmtVnd(res.capexMidVnd)})`;
+      document.getElementById('exLedgerBody').innerHTML = buildLedgerRowsHtml(res, ds.tariffVnd);
       renderCashflowChartAndTable(res, 'exChartSvgWrap', 'exMilestoneTableWrap', 'exChartReadout', 'exChartBadge');
+      renderExampleComparisonTable();
+    }
 
-      // Cập nhật khối Nhẩm sơ ở cuối Tab 1 đồng bộ 100% với kịch bản văn phòng 86 m2
-      document.getElementById('teaserCapex').textContent = fmtVnd(res.capexVnd);
-      document.getElementById('teaserPayback').textContent = res.paybackMonths.toFixed(1).replace('.', ',') + ' tháng';
-      document.getElementById('teaserNetMonth').textContent = `Tiết kiệm ròng ${fmtSignedVnd(res.netMonthVnd)}/tháng`;
-      document.getElementById('teaserRoi').textContent = res.annualReturnPct.toFixed(1).replace('.', ',') + '% / năm';
-      document.getElementById('teaser36m').textContent = `Sau 36 tháng còn ${fmtSignedVnd(res.netAfter36mVnd)}`;
+    function loadCurrentExampleToCalc() {
+      const ds = ARES_CONFIG.examplePresets[currentExampleKey] || ARES_CONFIG.examplePresets['80'];
+      loadPresetObjectIntoCalc(ds, true);
     }
 
     // =========================================================================
-    // 7. PHIẾU KHẢO SÁT 3 BƯỚC, RÀNG BUỘC LOGIC & GỬI DỮ LIỆU AN TOÀN
+    // 8. PHIẾU KHẢO SÁT 3 BƯỚC & LƯU DỮ LIỆU TƯƠNG THÍCH NGƯỢC
     // =========================================================================
     let currentSurveyStep = 1;
     let isSubmittingSurvey = false;
@@ -2560,7 +2745,7 @@
     const STEP_TITLES = {
       1: 'Bước 1/3 · Không gian sử dụng',
       2: 'Bước 2/3 · Thói quen và băn khoăn',
-      3: 'Bước 3/3 · Ngân sách và liên hệ'
+      3: 'Bước 3/3 · Ngân sách theo m² và liên hệ'
     };
 
     function refreshOptionRowHighlights() {
@@ -2595,7 +2780,6 @@
       form.addEventListener('change', function (e) {
         const t = e.target;
 
-        // Câu 01: Hiện ô Khác
         if (t.name === 'q1_model') {
           const isOther = t.value === 'Khác' && t.checked;
           document.getElementById('q1OtherWrap').classList.toggle('hidden', !isOther);
@@ -2605,7 +2789,6 @@
         if (t.name === 'q2_rooms') setFieldError('errQ2', '');
         if (t.name === 'q3_bill') setFieldError('errQ3', '');
 
-        // Câu 04 & 05: Lựa chọn phủ định loại trừ các lựa chọn còn lại
         if (t.dataset.group === 'q4' || t.dataset.group === 'q5') {
           const groupBoxes = Array.from(form.querySelectorAll(`input[data-group="${t.dataset.group}"]`));
           const isExcl = t.dataset.exclusive === 'true';
@@ -2617,26 +2800,20 @@
             }
           }
           if (t.dataset.group === 'q4') {
-            const otherChecked = document.getElementById('q4OtherChk').checked;
-            document.getElementById('q4OtherWrap').classList.toggle('hidden', !otherChecked);
+            document.getElementById('q4OtherWrap').classList.toggle('hidden', !document.getElementById('q4OtherChk').checked);
             setFieldError('errQ4', '');
           } else {
-            const otherChecked = document.getElementById('q5OtherChk').checked;
-            document.getElementById('q5OtherWrap').classList.toggle('hidden', !otherChecked);
+            document.getElementById('q5OtherWrap').classList.toggle('hidden', !document.getElementById('q5OtherChk').checked);
             setFieldError('errQ5', '');
           }
         }
 
         if (t.name === 'q7_payment') setFieldError('errQ7', '');
 
-        // Câu 08: Chỉ hiện ô Zalo/Email khi muốn nhận thông tin; ẩn khi chỉ góp ý
         if (t.name === 'q8_interest') {
           const wantContact = t.value !== 'Chỉ góp ý khảo sát';
-          const wrap = document.getElementById('q8ContactWrap');
-          wrap.classList.toggle('hidden', !wantContact);
-          if (!wantContact) {
-            document.getElementById('q9ContactInput').value = '';
-          }
+          document.getElementById('q8ContactWrap').classList.toggle('hidden', !wantContact);
+          if (!wantContact) document.getElementById('q9ContactInput').value = '';
           setFieldError('errQ8', '');
         }
 
@@ -2646,19 +2823,25 @@
 
     function onQ6BudgetTyping(el) {
       const val = formatDigitsLive(el);
+      const hint = document.getElementById('q6EquivHint');
       if (Number.isFinite(val) && val > 0) {
         document.getElementById('q6UnsureChk').checked = false;
         setFieldError('errQ6', '');
+        hint.style.display = 'block';
+        hint.textContent = `Quy đổi tham khảo: ~${fmtVnd(val * 80)} cho mặt bằng 80 m² ( hoặc ~${fmtVnd(val * 100)} cho 100 m², chưa tính công lắp đặt )`;
         revealQuestion7();
       } else {
+        hint.style.display = 'none';
         maybeHideQuestion7();
       }
       refreshOptionRowHighlights();
     }
 
     function onQ6UnsureToggle(chk) {
+      const hint = document.getElementById('q6EquivHint');
       if (chk.checked) {
         document.getElementById('q6BudgetInput').value = '';
+        hint.style.display = 'none';
         setFieldError('errQ6', '');
         revealQuestion7();
       } else {
@@ -2669,8 +2852,8 @@
 
     function hasValidQ6Answer() {
       const unsure = document.getElementById('q6UnsureChk').checked;
-      const vnd = parseFormattedDigits(document.getElementById('q6BudgetInput').value);
-      return unsure || (Number.isFinite(vnd) && vnd > 0);
+      const vndPerM2 = parseFormattedDigits(document.getElementById('q6BudgetInput').value);
+      return unsure || (Number.isFinite(vndPerM2) && vndPerM2 > 0);
     }
 
     function revealQuestion7() {
@@ -2700,7 +2883,7 @@
 
         const q2 = form.querySelector('input[name="q2_rooms"]:checked');
         if (!q2) {
-          setFieldError('errQ2', 'Vui lòng chọn số lượng phòng đang dùng máy lạnh.', 'input[name="q2_rooms"]');
+          setFieldError('errQ2', 'Vui lòng chọn quy mô diện tích khu vực có máy lạnh.', 'input[name="q2_rooms"]');
           return false;
         }
         setFieldError('errQ2', '');
@@ -2741,7 +2924,7 @@
 
       if (step === 3) {
         if (!hasValidQ6Answer()) {
-          setFieldError('errQ6', 'Vui lòng nhập mức chi tối đa (số tiền VNĐ dương) hoặc chọn "Chưa đủ thông tin để quyết định".', '#q6BudgetInput');
+          setFieldError('errQ6', 'Vui lòng nhập đơn giá đ/m² bạn sẵn sàng chi (số dương) hoặc chọn "Chưa đủ thông tin để quyết định".', '#q6BudgetInput');
           return false;
         }
         setFieldError('errQ6', '');
@@ -2749,7 +2932,7 @@
 
         const q7 = form.querySelector('input[name="q7_payment"]:checked');
         if (!q7) {
-          setFieldError('errQ7', 'Vui lòng chọn hình thức thanh toán bạn ưu tiên.', 'input[name="q7_payment"]');
+          setFieldError('errQ7', 'Vui lòng chọn phương án đầu tư bạn ưu tiên.', 'input[name="q7_payment"]');
           return false;
         }
         setFieldError('errQ7', '');
@@ -2780,12 +2963,13 @@
       scrollElementBelowNav(document.getElementById('surveyAnchor'));
     }
 
-    function bucketQ6ForLegacyStats(vnd, isUnsure) {
-      if (isUnsure || !Number.isFinite(vnd) || vnd <= 0) return 'Chưa đủ thông tin để quyết định';
-      if (vnd < 2000000) return 'Dưới 2 triệu/phòng';
-      if (vnd <= 3000000) return '2 - 3 triệu/phòng';
-      if (vnd <= 4000000) return '3 - 4 triệu/phòng';
-      return 'Trên 4 triệu/phòng';
+    // Quy đổi đơn giá đ/m² (chuẩn hóa trên sàn ~80 m²) về nhóm thống kê để tương thích ngược cột G
+    function bucketPerM2ForStats(vndPerM2, isUnsure) {
+      if (isUnsure || !Number.isFinite(vndPerM2) || vndPerM2 <= 0) return 'Chưa đủ thông tin để quyết định';
+      if (vndPerM2 < 30000) return `Dưới 30.000 đ/m² (~dưới 2,4tr / 80m²)`;
+      if (vndPerM2 <= 50000) return `30.000 - 50.000 đ/m² (~2,4 - 4,0tr / 80m²)`;
+      if (vndPerM2 <= 75000) return `50.000 - 75.000 đ/m² (~4,0 - 6,0tr / 80m²)`;
+      return `Trên 75.000 đ/m² (~trên 6,0tr / 80m²)`;
     }
 
     const STORAGE_KEY = 'ares_survey_minimal_v3';
@@ -2818,9 +3002,9 @@
       });
 
       const isUnsure = document.getElementById('q6UnsureChk').checked;
-      const rawBudgetNum = isUnsure ? null : parseFormattedDigits(document.getElementById('q6BudgetInput').value);
-      const q6Bucket = bucketQ6ForLegacyStats(rawBudgetNum, isUnsure);
-      const q6RawStr = isUnsure ? 'Chưa đủ thông tin' : String(Math.round(rawBudgetNum));
+      const rawPerM2 = isUnsure ? null : parseFormattedDigits(document.getElementById('q6BudgetInput').value);
+      const q6Bucket = bucketPerM2ForStats(rawPerM2, isUnsure);
+      const q6RawStr = isUnsure ? 'Chưa đủ thông tin' : `${Math.round(rawPerM2)} đ/m²`;
 
       const q8Val = form.querySelector('input[name="q8_interest"]:checked').value;
       const cleanContact = q8Val === 'Chỉ góp ý khảo sát'
@@ -2879,7 +3063,6 @@
           throw new Error('Offline');
         }
 
-        // Lưu bản ghi cục bộ sau khi xác nhận gửi thành công
         try {
           const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
           saved.push(payload);
@@ -2905,6 +3088,7 @@
       ['q1OtherWrap', 'q4OtherWrap', 'q5OtherWrap', 'qBlock7', 'q8ContactWrap'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
       });
+      document.getElementById('q6EquivHint').style.display = 'none';
       document.getElementById('surveySubmitBtn').textContent = 'Gửi khảo sát';
       refreshOptionRowHighlights();
       document.getElementById('surveyThankYou').classList.add('hidden');
@@ -2913,7 +3097,7 @@
     }
 
     // =========================================================================
-    // 8. KHỞI TẠO TOÀN TRANG
+    // 9. KHỞI TẠO TOÀN TRANG
     // =========================================================================
     window.addEventListener('DOMContentLoaded', function () {
       const params = new URLSearchParams(window.location.search);
@@ -2924,8 +3108,8 @@
       populatePackageOptions();
       initVideoPlayer();
       initSurveyInteractions();
-      renderStaticOfficeExampleAndTeaser();
-      loadDatasetIntoCalculator(ARES_CONFIG.defaultQuickSample, true);
+      selectExamplePreset('80');
+      pickCalcAreaPreset(100);
 
       const initialTab = resolveHashToTab(window.location.hash);
       navigateTab(initialTab, false);
