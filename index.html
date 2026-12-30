@@ -3052,15 +3052,20 @@
     }
 
     const STORAGE_KEY = 'ares_survey_unified_v4';
+    const SYNCED_SIGS_KEY = 'ares_synced_sheet_sigs_v1';
     const LEGACY_KEYS = ['ares_web_survey_submissions_v1', 'ares_web_survey_submissions_v2', 'ares_survey_minimal_v3'];
     const WEBHOOK_KEY = 'ares_google_sheet_webhook_url';
     const DEFAULT_WEBHOOK = 'https://script.google.com/macros/s/AKfycbzUlG6i2PgDjMGqCvuTy8B7hHld--3TRWxjN-KNczV27QKMH8nUhNC2Rf3uJ94iy82ucg/exec';
+
+    function recordSignature(d) {
+      return `${d.timestamp || ''}|${d.q1_model || ''}|${d.q2_rooms || ''}|${d.q9_contact || ''}`;
+    }
 
     // Bảo toàn 100% các bài khảo sát trước đó trong trình duyệt, ánh xạ sang bảng mới, dữ kiện thiếu giữ trống ''
     function migrateLegacyLocalSurveys() {
       try {
         const current = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-        const seen = new Set(current.map(r => `${r.timestamp}|${r.q1_model}|${r.q9_contact || ''}`));
+        const seen = new Set(current.map(recordSignature));
         let added = false;
 
         LEGACY_KEYS.forEach(k => {
@@ -3088,8 +3093,8 @@
               calc_payback_months: d.calc_payback_months || '',
               calc_roi_pct: d.calc_roi_pct || ''
             };
-            const sig = `${normalized.timestamp}|${normalized.q1_model}|${normalized.q9_contact}`;
-            if (!seen.has(sig)) {
+            const sig = recordSignature(normalized);
+            if (normalized.q1_model && !seen.has(sig)) {
               seen.add(sig);
               current.push(normalized);
               added = true;
@@ -3099,6 +3104,34 @@
 
         if (added) {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
+        }
+      } catch (_) {}
+    }
+
+    // Tự động đẩy toàn bộ các phiếu đã điền trước khi kết nối Apps Script từ trình duyệt lên Google Sheet (chỉ gửi 1 lần, không trùng)
+    async function syncPendingLocalSurveysToSheet() {
+      const qs = new URLSearchParams(window.location.search);
+      if (qs.get('test') === '1') return;
+      const hookUrl = DEFAULT_WEBHOOK || localStorage.getItem(WEBHOOK_KEY) || '';
+      if (!hookUrl || !navigator.onLine) return;
+
+      try {
+        const allSaved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        if (!Array.isArray(allSaved) || !allSaved.length) return;
+        const syncedList = JSON.parse(localStorage.getItem(SYNCED_SIGS_KEY) || '[]');
+        const syncedSet = new Set(Array.isArray(syncedList) ? syncedList : []);
+
+        for (const item of allSaved) {
+          const sig = recordSignature(item);
+          if (!item || !item.q1_model || syncedSet.has(sig)) continue;
+          await fetch(hookUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(item)
+          });
+          syncedSet.add(sig);
+          localStorage.setItem(SYNCED_SIGS_KEY, JSON.stringify(Array.from(syncedSet)));
         }
       } catch (_) {}
     }
@@ -3202,6 +3235,13 @@
           const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
           saved.push(payload);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+          const qsCheck = new URLSearchParams(window.location.search);
+          if (qsCheck.get('test') !== '1') {
+            const syncedList = JSON.parse(localStorage.getItem(SYNCED_SIGS_KEY) || '[]');
+            const syncedSet = new Set(Array.isArray(syncedList) ? syncedList : []);
+            syncedSet.add(recordSignature(payload));
+            localStorage.setItem(SYNCED_SIGS_KEY, JSON.stringify(Array.from(syncedSet)));
+          }
         } catch (_) {}
 
         document.getElementById('thankYouTimeBadge').textContent = `Đã ghi nhận khảo sát thành công lúc ${nowStr}`;
@@ -3243,6 +3283,7 @@
       }
 
       migrateLegacyLocalSurveys();
+      syncPendingLocalSurveysToSheet();
       populatePackageOptions();
       initVideoPlayer();
       initSurveyInteractions();
