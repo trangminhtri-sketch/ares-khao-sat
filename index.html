@@ -954,10 +954,9 @@
   <!-- ==================== STICKY HEADER ==================== -->
   <header class="navbar" id="topNavbar">
     <div class="nav-inner">
-      <a href="#khao-sat" class="brand" onclick="navigateTab('main', true); return false;">
+      <a href="#khao-sat" class="brand" onclick="navigateTab('main', true); return false;" aria-label="ARES Trang chính">
         <img id="brandLogo" src="assets/ares-white.png" alt="ARES" onerror="this.style.display='none';document.getElementById('brandMarkFallback').style.display='inline';" />
-        <span id="brandMarkFallback" style="display:none;color:var(--accent);">◆</span>
-        <span>ARES</span>
+        <span id="brandMarkFallback" style="display:none;"><span style="color:var(--accent);">◆</span> ARES</span>
       </a>
 
       <nav class="nav-tabs" aria-label="Điều hướng chính">
