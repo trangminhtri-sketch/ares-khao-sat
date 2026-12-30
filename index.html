@@ -3,837 +3,1542 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ARES — Tiết kiệm điện thông minh</title>
+  <title>ARES — Điều chỉnh đèn và máy lạnh theo số người trong phòng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070812;
-      --card: rgba(18, 21, 42, 0.82);
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(124, 92, 255, 0.48);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --subtle: #64748b;
-      --accent: #7c5cff;
-      --accent-2: #38bdf8;
-      --accent-glow: rgba(124, 92, 255, 0.24);
-      --green: #10b981;
-      --green-soft: rgba(16, 185, 129, 0.13);
-      --amber: #f59e0b;
-      --input-bg: rgba(9, 11, 24, 0.88);
+      --bg: #0B1020;
+      --bg-soft: #10172B;
+      --card: #151C30;
+      --card-alt: #1A233B;
+      --border: rgba(184, 195, 217, 0.16);
+      --border-focus: #7654FF;
+      --text: #F5F7FF;
+      --muted: #B8C3D9;
+      --subtle: #8C9AB5;
+      --accent: #7654FF;
+      --accent-hover: #6441F0;
+      --accent-soft: rgba(118, 84, 255, 0.15);
+      --teal: #14B8A6;
+      --teal-soft: rgba(20, 184, 166, 0.14);
+      --warn: #F59E0B;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --input-bg: #0E1426;
+      --nav-bg: rgba(11, 16, 32, 0.92);
     }
 
     body.light {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --border: rgba(15, 23, 42, 0.1);
-      --border-strong: rgba(79, 70, 229, 0.45);
-      --text: #0f172a;
-      --muted: #475569;
-      --subtle: #64748b;
-      --accent: #4f46e5;
-      --accent-2: #0284c7;
-      --accent-glow: rgba(79, 70, 229, 0.14);
-      --green: #059669;
-      --green-soft: rgba(5, 150, 105, 0.09);
-      --amber: #d97706;
-      --input-bg: #f8fafc;
+      --bg: #F4F6FA;
+      --bg-soft: #EBF0F7;
+      --card: #FFFFFF;
+      --card-alt: #F8FAFD;
+      --border: rgba(15, 23, 42, 0.13);
+      --border-focus: #623FF5;
+      --text: #0B1020;
+      --muted: #42516B;
+      --subtle: #64748B;
+      --accent: #623FF5;
+      --accent-hover: #502EE0;
+      --accent-soft: rgba(98, 63, 245, 0.10);
+      --teal: #0D9488;
+      --teal-soft: rgba(13, 148, 136, 0.10);
+      --warn: #C27803;
+      --warn-soft: rgba(194, 120, 3, 0.11);
+      --danger: #DC2626;
+      --danger-soft: rgba(220, 38, 38, 0.10);
+      --input-bg: #F8FAFC;
+      --nav-bg: rgba(244, 246, 250, 0.94);
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Be Vietnam Pro", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
       background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse 75% 45% at 50% -10%, rgba(124, 92, 255, 0.20), transparent);
-      background-attachment: fixed;
       color: var(--text);
-      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
+    .num {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    /* ==================== STICKY NAVIGATION (<= 96px MOBILE) ==================== */
     .navbar {
       position: sticky;
       top: 0;
-      z-index: 100;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      background: rgba(7, 8, 18, 0.8);
+      z-index: 200;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
-    body.light .navbar { background: rgba(248, 250, 252, 0.9); }
 
     .nav-inner {
-      max-width: 980px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 11px 18px;
-      display: flex;
+      padding: 10px 24px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 16px;
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 9px;
       text-decoration: none;
       color: var(--text);
       font-weight: 800;
-      letter-spacing: 0.04em;
-      font-size: 16.5px;
+      font-size: 18px;
+      letter-spacing: 0.03em;
+      min-height: 44px;
     }
-    .brand img { height: 24px; width: auto; display: block; }
+    .brand img { height: 26px; width: auto; display: block; }
 
     .nav-tabs {
-      display: flex;
-      align-items: center;
+      justify-self: center;
+      display: grid;
+      grid-template-columns: repeat(3, auto);
       gap: 4px;
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--bg-soft);
       border: 1px solid var(--border);
       padding: 4px;
-      border-radius: 999px;
-      overflow-x: auto;
-      max-width: 100%;
+      border-radius: 14px;
     }
-    body.light .nav-tabs { background: rgba(15, 23, 42, 0.04); }
 
     .tab-btn {
       cursor: pointer;
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 13px;
+      font-family: inherit;
+      font-size: 14px;
       font-weight: 600;
-      padding: 7px 16px;
-      border-radius: 999px;
+      min-height: 38px;
+      padding: 6px 18px;
+      border-radius: 10px;
       white-space: nowrap;
-      transition: all 0.16s ease;
+      transition: background 0.16s ease, color 0.16s ease;
     }
     .tab-btn:hover { color: var(--text); }
+    .tab-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .tab-btn.active {
-      background: var(--text);
-      color: var(--bg);
+      background: var(--accent);
+      color: #FFFFFF;
     }
+
+    .theme-btn {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      transition: border-color 0.16s ease;
+    }
+    .theme-btn:hover { border-color: var(--border-focus); }
+    .theme-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    @media (max-width: 767px) {
+      .nav-inner {
+        padding: 6px 16px 8px;
+        grid-template-columns: 1fr auto;
+        grid-template-rows: 40px 40px;
+        gap: 6px 12px;
+      }
+      .brand { grid-column: 1; grid-row: 1; min-height: 40px; font-size: 17px; }
+      .brand img { height: 22px; }
+      .theme-btn { grid-column: 2; grid-row: 1; min-height: 38px; padding: 0 12px; font-size: 14px; }
+      .nav-tabs {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-self: stretch;
+        grid-template-columns: repeat(3, 1fr);
+        padding: 3px;
+      }
+      .tab-btn {
+        min-height: 34px;
+        padding: 4px 6px;
+        font-size: 14px;
+        text-align: center;
+      }
+    }
+
+    /* ==================== CONTAINERS & BUTTONS ==================== */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    @media (max-width: 767px) {
+      .container { padding: 0 16px; }
+    }
+
+    .tab-pane { display: none; padding-top: 28px; padding-bottom: 64px; }
+    .tab-pane.active { display: block; }
 
     .btn {
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 10px 18px;
-      border-radius: 999px;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 20px;
+      border-radius: 14px;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.05);
+      background: var(--card);
       color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
       text-decoration: none;
-      transition: all 0.18s ease;
+      transition: background 0.16s ease, border-color 0.16s ease;
     }
-    body.light .btn { background: #ffffff; }
-    .btn:hover { border-color: var(--border-strong); }
+    .btn:hover { border-color: var(--border-focus); background: var(--card-alt); }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent), #5b3df5) !important;
-      color: #ffffff !important;
-      border-color: transparent !important;
-      box-shadow: 0 6px 22px var(--accent-glow);
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
     }
-    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.07); }
-
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 18px;
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
-    .tab-pane { display: none; padding-bottom: 72px; }
-    .tab-pane.active { display: block; animation: fadeIn 0.22s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-
-    /* 1. Minimal Hero + Video */
-    .hero {
-      padding: 44px 0 16px;
-      text-align: center;
+    /* ==================== HERO 2 COLUMNS & VIDEO ==================== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr;
+      gap: 32px;
+      align-items: center;
+      padding: 12px 0 28px;
     }
-    .hero h1 {
-      font-size: clamp(28px, 4.6vw, 48px);
-      line-height: 1.14;
-      letter-spacing: -0.03em;
+    .hero-copy h1 {
+      font-size: 42px;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
       font-weight: 800;
-      margin: 0 auto 14px;
-      max-width: 720px;
+      margin: 0 0 14px;
     }
-    .gradient-text {
-      background: linear-gradient(95deg, #ffffff 15%, #a78bfa 58%, #38bdf8 95%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    body.light .gradient-text {
-      background: linear-gradient(95deg, #0f172a 15%, #4f46e5 60%, #0284c7 95%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero p {
+    .hero-copy p {
       font-size: 16px;
       color: var(--muted);
-      max-width: 600px;
-      margin: 0 auto 28px;
+      margin: 0 0 22px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
-    .video-stage {
+    .video-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 16px;
       padding: 10px;
-      box-shadow: 0 20px 64px rgba(0, 0, 0, 0.4);
     }
-    body.light .video-stage { box-shadow: 0 16px 44px rgba(15, 23, 42, 0.08); }
-
-    .video-frame-wrap {
+    .video-wrap {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #05060e;
       border-radius: 12px;
       overflow: hidden;
+      background: #060913;
     }
-    .video-frame-wrap video {
+    .video-wrap video {
       width: 100%;
       height: 100%;
       display: block;
       object-fit: contain;
     }
-
-    /* 2. Centered 3-Line Mechanism */
-    .pillars-center {
-      padding: 64px 0 16px;
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto;
-    }
-    .sec-kicker {
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--accent-2);
-      margin-bottom: 8px;
-    }
-    .pillars-list {
-      margin-top: 16px;
-    }
-    .pillar-line {
-      padding: 20px 12px;
-      font-size: clamp(21px, 3.1vw, 31px);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      border-bottom: 1px solid var(--border);
-    }
-    .pillar-line:first-child { border-top: 1px solid var(--border); }
-
-    /* 3. Clean Minimal Survey */
-    .section { padding-top: 56px; }
-    .sec-head { margin-bottom: 22px; }
-    .sec-head h2 {
-      font-size: clamp(22px, 3vw, 30px);
-      letter-spacing: -0.025em;
-      margin: 0 0 6px;
-    }
-    .sec-head p { margin: 0; color: var(--muted); font-size: 14.5px; }
-
-    .survey-wrap { max-width: 740px; margin: 0 auto; }
-    .q-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 17px 19px;
-      margin-bottom: 12px;
-    }
-    .q-head {
-      font-size: 14.5px;
-      font-weight: 700;
-      margin: 0 0 11px;
-    }
-    .q-num {
-      color: var(--accent-2);
-      font-family: Consolas, monospace;
-      margin-right: 6px;
-    }
-    .choice-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 8px;
-    }
-    .choice-item {
+    .video-overlay-play {
+      position: absolute;
+      inset: 0;
       display: flex;
       align-items: center;
-      gap: 9px;
+      justify-content: center;
+      background: rgba(11, 16, 32, 0.28);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.16s ease;
+    }
+    .video-overlay-play:hover { background: rgba(11, 16, 32, 0.14); }
+    .video-overlay-play:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+    .play-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(11, 16, 32, 0.88);
+      border: 1px solid rgba(245, 247, 255, 0.28);
+      color: #F5F7FF;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .video-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 4px 2px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 899px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 4px 0 20px;
+      }
+      .hero-copy h1 {
+        font-size: 30px;
+        line-height: 1.22;
+        margin-bottom: 10px;
+      }
+      .hero-copy p {
+        font-size: 16px;
+        margin-bottom: 16px;
+      }
+      .hero-actions {
+        flex-direction: column;
+      }
+      .hero-actions .btn {
+        width: 100%;
+      }
+    }
+
+    /* ==================== 3 FRAMED VALUE CARDS (NO KICKER) ==================== */
+    .frames-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 12px 0 44px;
+    }
+    @media (max-width: 820px) {
+      .frames-3 {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin: 8px 0 36px;
+      }
+    }
+    .value-frame {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .frame-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    body.light .frame-icon { color: var(--accent); }
+    .value-frame h2 {
+      font-size: 18px;
+      line-height: 1.35;
+      font-weight: 700;
+      margin: 2px 0 0;
+    }
+    .value-frame p {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* ==================== 3-STEP SURVEY (MAX 720PX) ==================== */
+    .survey-section {
+      max-width: 720px;
+      margin: 0 auto;
+      scroll-margin-top: 112px;
+    }
+    .section-title {
+      font-size: 28px;
+      line-height: 1.25;
+      font-weight: 800;
+      margin: 0 0 6px;
+    }
+    @media (max-width: 767px) {
+      .section-title { font-size: 24px; }
+    }
+    .section-desc {
+      font-size: 16px;
+      color: var(--muted);
+      margin: 0 0 20px;
+    }
+
+    .survey-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    @media (max-width: 639px) {
+      .survey-card { padding: 18px 16px; }
+    }
+
+    .step-header {
+      margin-bottom: 20px;
+    }
+    .step-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .step-pct {
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 33.33%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.22s ease;
+    }
+
+    .q-block {
+      padding: 18px 0;
+      border-top: 1px solid var(--border);
+    }
+    .q-block:first-of-type {
+      border-top: none;
+      padding-top: 4px;
+    }
+    .q-label-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .q-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .q-num {
+      color: var(--accent);
+      margin-right: 6px;
+    }
+    .q-hint {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .opt-grid-short {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .opt-grid-long {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 639px) {
+      .opt-grid-short { grid-template-columns: 1fr; }
+    }
+
+    .opt-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 48px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 15px;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .opt-row:hover { border-color: var(--border-focus); }
+    .opt-row.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .opt-row input[type="radio"],
+    .opt-row input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin: 0;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .cond-input-wrap {
+      margin-top: 10px;
+    }
+
+    .field-error {
+      display: none;
+      margin-top: 10px;
       padding: 9px 12px;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--input-bg);
-      font-size: 13px;
-      cursor: pointer;
-      transition: border-color 0.14s;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger);
+      color: var(--danger);
+      font-size: 14px;
+      font-weight: 600;
     }
-    .choice-item:hover { border-color: var(--border-strong); }
-    .choice-item input { accent-color: var(--accent); flex-shrink: 0; }
+    .field-error.visible { display: block; }
 
-    /* 4. Bottom Preliminary Investment & ROI Teaser */
-    .bottom-summary {
-      max-width: 740px;
-      margin: 56px auto 0;
-      background: var(--card);
-      border: 1px solid var(--border-strong);
-      border-radius: 20px;
-      padding: 28px 24px;
-      text-align: center;
+    .step-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
     }
-    .summary-3 {
+
+    /* ==================== INPUT FIELDS WITH UNITS ==================== */
+    .field-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .input-unit-wrap {
+      display: flex;
+      align-items: center;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--input-bg);
+      overflow: hidden;
+      min-height: 46px;
+      transition: border-color 0.15s ease;
+    }
+    .input-unit-wrap:focus-within {
+      border-color: var(--border-focus);
+    }
+    .input-unit-wrap input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 10px 12px;
+      outline: none;
+    }
+    .unit-tag {
+      padding: 0 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      border-left: 1px solid var(--border);
+      background: rgba(184, 195, 217, 0.05);
+      align-self: stretch;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    input.plain-input, select.plain-select {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 13px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+    }
+    input.plain-input:focus, select.plain-select:focus {
+      border-color: var(--border-focus);
+    }
+
+    /* ==================== BOTTOM PRELIMINARY SUMMARY ==================== */
+    .bottom-teaser {
+      max-width: 720px;
+      margin: 44px auto 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .teaser-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      margin: 20px 0 22px;
+      margin: 16px 0 20px;
     }
-    @media (max-width: 640px) { .summary-3 { grid-template-columns: 1fr; } }
-    .sum-card {
+    @media (max-width: 639px) {
+      .teaser-grid { grid-template-columns: 1fr; }
+    }
+    .teaser-stat {
       background: var(--input-bg);
       border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 15px 12px;
+      border-radius: 14px;
+      padding: 14px;
     }
-    .sum-lbl { font-size: 12px; color: var(--muted); }
-    .sum-val {
-      font-family: "JetBrains Mono", Consolas, monospace;
-      font-size: 19px;
+    .teaser-stat-lbl {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .teaser-stat-val {
+      font-size: 20px;
       font-weight: 800;
-      margin: 5px 0 3px;
+      margin: 4px 0 2px;
     }
-    .sum-sub { font-size: 11.5px; color: var(--subtle); }
+    .teaser-stat-sub {
+      font-size: 14px;
+      color: var(--subtle);
+    }
 
-    /* Calculator & Office Example Shared Components */
-    .calc-shell {
+    /* ==================== CALCULATOR (40% / 60%) & EXAMPLE ==================== */
+    .calc-layout {
       display: grid;
-      grid-template-columns: 360px 1fr;
-      gap: 18px;
+      grid-template-columns: 4fr 6fr;
+      gap: 24px;
       align-items: start;
     }
-    @media (max-width: 880px) { .calc-shell { grid-template-columns: 1fr; } }
+    @media (max-width: 959px) {
+      .calc-layout { grid-template-columns: 1fr; }
+    }
 
-    .panel {
+    .card-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    @media (max-width: 639px) {
+      .card-box { padding: 16px; }
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+    .mode-switch button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      min-height: 40px;
+      border-radius: 10px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .mode-switch button.active {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .sample-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+    .mini-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .link-btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      min-height: 36px;
+      padding: 4px 11px;
+      border-radius: 10px;
+    }
+    .link-btn:hover { border-color: var(--border-focus); }
+
+    .form-group-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 18px 0 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .form-group-title.first {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 480px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .mobile-jump-results {
+      display: none;
+      margin-top: 14px;
+    }
+    @media (max-width: 959px) {
+      .mobile-jump-results { display: block; }
+    }
+
+    /* 2x2 KPI Cards */
+    .kpi-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 559px) {
+      .kpi-2x2 { grid-template-columns: 1fr; }
+    }
+
+    .kpi-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 18px;
     }
-
-    .seg-toggle {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5px;
-      background: var(--input-bg);
-      padding: 4px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      margin-bottom: 15px;
+    .kpi-card.positive {
+      border-color: rgba(20, 184, 166, 0.38);
+      background: var(--teal-soft);
     }
-    .seg-toggle button {
-      cursor: pointer;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 8px 6px;
-      border-radius: 7px;
+    .kpi-card.warning {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: var(--warn-soft);
     }
-    .seg-toggle button.active {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .group-label {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent-2);
-      margin: 14px 0 8px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
-    .group-label.first { margin-top: 0; padding-top: 0; border-top: none; }
-
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 9px; }
-
-    label.flbl {
-      display: block;
-      font-size: 12px;
+    .kpi-title {
+      font-size: 14px;
       font-weight: 600;
       color: var(--muted);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
-    input[type="number"], input[type="text"], select {
-      width: 100%;
-      padding: 8.5px 10px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--input-bg);
-      color: var(--text);
-      font-size: 13.5px;
-      font-family: inherit;
-      outline: none;
-    }
-    input[type="number"]:focus, input[type="text"]:focus, select:focus {
-      border-color: var(--accent);
-    }
-    input[type="number"] {
-      font-family: "JetBrains Mono", Consolas, monospace;
-      font-weight: 700;
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    @media (max-width: 680px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-
-    .kpi-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 12px;
-    }
-    .kpi-box.good {
-      border-color: rgba(16, 185, 129, 0.35);
-      background: var(--green-soft);
-    }
-    .kpi-lbl { font-size: 11.5px; color: var(--muted); }
-    .kpi-val {
-      font-family: "JetBrains Mono", Consolas, monospace;
-      font-size: 18px;
+    .kpi-main {
+      font-size: 24px;
+      line-height: 1.25;
       font-weight: 800;
-      margin: 5px 0 2px;
+      margin-bottom: 4px;
+      word-break: break-word;
     }
-    .kpi-val.green { color: var(--green); }
-    .kpi-val.accent { color: var(--accent-2); }
-    .kpi-sub { font-size: 11.5px; color: var(--muted); }
+    .kpi-main.teal { color: var(--teal); }
+    .kpi-main.warn { color: var(--warn); }
+    .kpi-note {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .kpi-note.warn { color: var(--warn); font-weight: 600; }
 
-    .stack-bar {
-      width: 100%;
-      height: 11px;
-      border-radius: 999px;
-      overflow: hidden;
-      display: flex;
-      background: rgba(255,255,255,0.08);
-      margin: 10px 0 12px;
-    }
-    .decomp-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
-    }
-    @media (max-width: 640px) { .decomp-3 { grid-template-columns: 1fr; } }
-    .d-item {
-      background: var(--input-bg);
+    .notice-box {
+      padding: 13px 16px;
+      border-radius: 14px;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      font-size: 12px;
-    }
-    .d-item strong {
-      display: block;
-      font-family: Consolas, monospace;
-      font-size: 13.5px;
-      margin: 3px 0;
-    }
-
-    .pill-specs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      background: var(--bg-soft);
+      font-size: 14px;
+      color: var(--muted);
       margin-bottom: 16px;
     }
-    .pill-spec {
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--border);
+    .notice-box.warn {
+      border-color: var(--warn);
+      background: var(--warn-soft);
       color: var(--text);
     }
 
-    .hidden { display: none !important; }
-    .success-banner {
-      display: none;
-      padding: 15px 18px;
-      border-radius: 13px;
-      background: var(--green-soft);
-      border: 1px solid var(--green);
-      color: var(--text);
-      margin-top: 14px;
-      font-size: 13.5px;
-      text-align: center;
+    /* Expandable Formula / Ledger */
+    details.how-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 16px;
+      overflow: hidden;
     }
+    details.how-box summary {
+      cursor: pointer;
+      padding: 16px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+    details.how-box summary::-webkit-details-marker { display: none; }
+    details.how-box summary::after {
+      content: "▾";
+      font-size: 16px;
+      color: var(--muted);
+      transition: transform 0.16s ease;
+    }
+    details.how-box[open] summary::after { transform: rotate(180deg); }
+    .how-body {
+      padding: 0 20px 18px;
+      border-top: 1px solid var(--border);
+      font-size: 14.5px;
+    }
+
+    table.ledger {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14.5px;
+    }
+    table.ledger th,
+    table.ledger td {
+      padding: 10px 6px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    table.ledger td:last-child,
+    table.ledger th:last-child {
+      text-align: right;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+    table.ledger tr.total-row td {
+      border-top: 1.5px solid var(--border-focus);
+      border-bottom: none;
+      font-weight: 800;
+      font-size: 15.5px;
+      padding-top: 12px;
+    }
+
+    /* Chart & Mobile Fallback Table */
+    .chart-readout {
+      min-height: 36px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .milestone-table-wrap {
+      margin-top: 12px;
+      overflow-x: auto;
+    }
+    table.milestone-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    table.milestone-tbl th,
+    table.milestone-tbl td {
+      padding: 8px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+    table.milestone-tbl th:first-child,
+    table.milestone-tbl td:first-child {
+      text-align: left;
+    }
+
+    /* Example Tab Sections */
+    .example-grid-info {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 767px) {
+      .example-grid-info { grid-template-columns: 1fr; }
+    }
+    .info-tile {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .info-tile-lbl { font-size: 14px; color: var(--muted); }
+    .info-tile-val { font-size: 16px; font-weight: 700; margin-top: 3px; }
+
+    .hidden { display: none !important; }
 
     footer {
       border-top: 1px solid var(--border);
-      padding: 24px 18px 36px;
+      padding: 24px 16px 36px;
       text-align: center;
       color: var(--subtle);
-      font-size: 12px;
+      font-size: 14px;
     }
   </style>
 </head>
 <body>
 
-  <!-- THANH ĐẦU TRANG TỐI GIẢN: 3 TAB RÕ RÀNG -->
-  <header class="navbar">
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="navbar" id="topNavbar">
     <div class="nav-inner">
-      <a href="#" class="brand" onclick="switchTab('main'); return false;">
-        <img id="brandLogo" src="assets/ares-white.png" alt="ARES" onerror="this.style.display='none';document.getElementById('brandFallback').style.display='inline';" />
-        <span id="brandFallback" style="display:none;color:var(--accent);">◆</span>
+      <a href="#khao-sat" class="brand" onclick="navigateTab('main', true); return false;">
+        <img id="brandLogo" src="assets/ares-white.png" alt="ARES" onerror="this.style.display='none';document.getElementById('brandMarkFallback').style.display='inline';" />
+        <span id="brandMarkFallback" style="display:none;color:var(--accent);">◆</span>
         <span>ARES</span>
       </a>
 
       <nav class="nav-tabs" aria-label="Điều hướng chính">
-        <button class="tab-btn active" data-tab="main" onclick="switchTab('main')">Giới thiệu & Khảo sát</button>
-        <button class="tab-btn" data-tab="calc" onclick="switchTab('calc')">Nhẩm nhanh</button>
-        <button class="tab-btn" data-tab="example" onclick="switchTab('example')">Ví dụ văn phòng</button>
+        <button type="button" class="tab-btn active" data-tab="main" onclick="navigateTab('main', true)">Khảo sát</button>
+        <button type="button" class="tab-btn" data-tab="calc" onclick="navigateTab('calc', true)">Tính chi phí</button>
+        <button type="button" class="tab-btn" data-tab="example" onclick="navigateTab('example', true)">Ví dụ</button>
       </nav>
 
-      <button class="btn" type="button" onclick="toggleTheme()" id="themeBtn" style="padding:7px 13px;font-size:12.5px;">☀ Sáng</button>
+      <button type="button" class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Đổi giao diện sáng hoặc tối">
+        ☀ Sáng
+      </button>
     </div>
   </header>
 
   <!-- =================================================================== -->
-  <!-- TAB 1: TRANG CHÍNH TỐI GIẢN (VIDEO -> 3 DÒNG -> KHẢO SÁT -> NHẨM SƠ) -->
+  <!-- TAB 1: KHẢO SÁT (HERO 2 CỘT -> 3 KHUNG HÌNH -> KHẢO SÁT 3 BƯỚC)     -->
   <!-- =================================================================== -->
   <main id="tab-main" class="tab-pane active">
     <div class="container">
-      <!-- 1. Giới thiệu ngắn gọn + 1 Video -->
-      <section class="hero">
-        <h1><span class="gradient-text">Đèn và máy lạnh chỉ chạy ở nơi có người.</span></h1>
-        <p>
-          Tận dụng camera sẵn có để tự động giảm đèn góc trống và điều chỉnh máy lạnh theo số người — xử lý ngay tại phòng, không lưu hình ảnh.
+
+      <!-- 1. Màn hình đầu & Video 16:9 -->
+      <section class="hero-grid" aria-label="Giới thiệu ARES">
+        <div class="hero-copy">
+          <h1>Điều chỉnh đèn và máy lạnh theo số người trong phòng</h1>
+          <p>
+            ARES dùng camera sẵn có để giảm ánh sáng ở khu vực trống và điều chỉnh máy lạnh theo số người. Hình ảnh được xử lý tại chỗ và không lưu lại.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" onclick="scrollToSurveyFirstQuestion()">
+              Làm khảo sát 1 phút
+            </button>
+            <button type="button" class="btn" onclick="navigateTab('calc', true)">
+              Ước tính tiền điện tiết kiệm
+            </button>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-wrap">
+            <video id="aresVideoPlayer" src="assets/v1_innovation_fast.mp4" controls playsinline preload="metadata" poster="assets/poster_innovation.jpg">
+              <track id="viCaptionTrack" kind="captions" srclang="vi" label="Tiếng Việt" default />
+            </video>
+            <button type="button" id="videoOverlayBtn" class="video-overlay-play" onclick="startHeroVideo()" aria-label="Phát video minh họa ARES">
+              <span class="play-pill">▶ Xem video minh họa (02:02)</span>
+            </button>
+          </div>
+          <div class="video-meta">
+            <span>Minh họa mô phỏng 4 vùng đèn &amp; mạch thử nghiệm</span>
+            <span class="num">02:02</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Ba dòng theo từng khung hình (Đã bỏ chữ Cơ chế hoạt động) -->
+      <section class="frames-3" aria-label="Đặc điểm vận hành chính">
+        <article class="value-frame">
+          <div class="frame-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+          </div>
+          <h2>Không bị dừng đột ngột</h2>
+          <p>Giữ sáng ổn định khi người trong phòng ngồi yên làm việc; chỉ giảm ánh sáng tại khu vực bàn trống.</p>
+        </article>
+
+        <article class="value-frame">
+          <div class="frame-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>
+          <h2>Bảo vệ quyền riêng tư người dùng</h2>
+          <p>Luồng hình ảnh được xử lý ngay trên thiết bị tại phòng để đếm vị trí người, không ghi hình và không lưu lại.</p>
+        </article>
+
+        <article class="value-frame">
+          <div class="frame-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+          </div>
+          <h2>Thoải mái cho người sử dụng</h2>
+          <p>Điều chỉnh nhiệt độ máy lạnh qua hồng ngoại theo số người thay đổi và luôn giữ quyền ưu tiên cho công tắc tường.</p>
+        </article>
+      </section>
+
+      <!-- 3. Phiếu khảo sát 3 bước (Max 720px) -->
+      <section id="surveyAnchor" class="survey-section" aria-label="Phiếu khảo sát nhu cầu">
+        <h2 class="section-title">Khảo sát nhanh nhu cầu sử dụng</h2>
+        <p class="section-desc">8 câu ngắn trong 3 bước giúp nhóm dự án hoàn thiện cấu hình và mức chi phí phù hợp thực tế.</p>
+
+        <div class="survey-card">
+          <div id="surveyFormContainer">
+            <div class="step-header">
+              <div class="step-meta">
+                <span id="stepTitleText">Bước 1/3 · Không gian sử dụng</span>
+                <span id="stepCountText" class="step-pct num">1 / 3</span>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <div id="stepProgressFill" class="progress-fill"></div>
+              </div>
+            </div>
+
+            <form id="aresSurveyForm" novalidate onsubmit="handleSurveySubmit(event)">
+
+              <!-- BƯỚC 1: KHÔNG GIAN SỬ DỤNG -->
+              <div id="surveyStep1" class="survey-step">
+                <!-- Câu 01 -->
+                <div class="q-block" id="qBlock1">
+                  <div class="q-label-row">
+                    <h3 class="q-title"><span class="q-num num">01.</span>Bạn muốn áp dụng ARES ở đâu? *</h3>
+                    <span class="q-hint">Chọn 1 đáp án</span>
+                  </div>
+                  <div class="opt-grid-short">
+                    <label class="opt-row"><input type="radio" name="q1_model" value="Văn phòng công ty" /> <span>Văn phòng công ty</span></label>
+                    <label class="opt-row"><input type="radio" name="q1_model" value="Trung tâm dạy học" /> <span>Trung tâm dạy học</span></label>
+                    <label class="opt-row"><input type="radio" name="q1_model" value="Phòng học cá nhân" /> <span>Phòng học cá nhân</span></label>
+                    <label class="opt-row"><input type="radio" name="q1_model" value="Coworking / Phòng họp" /> <span>Coworking / Phòng họp</span></label>
+                    <label class="opt-row"><input type="radio" name="q1_model" value="Cửa hàng / Café" /> <span>Cửa hàng / Café</span></label>
+                    <label class="opt-row"><input type="radio" name="q1_model" value="Khác" /> <span>Khác</span></label>
+                  </div>
+                  <div id="q1OtherWrap" class="cond-input-wrap hidden">
+                    <label class="field-label" for="q1OtherInput">Mô tả ngắn loại không gian của bạn *</label>
+                    <input id="q1OtherInput" type="text" class="plain-input" placeholder="Ví dụ: Phòng khám, studio, thư viện..." />
+                  </div>
+                  <div id="errQ1" class="field-error" role="alert"></div>
+                </div>
+
+                <!-- Câu 02 -->
+                <div class="q-block" id="qBlock2">
+                  <div class="q-label-row">
+                    <h3 class="q-title"><span class="q-num num">02.</span>Có bao nhiêu phòng đang dùng máy lạnh? *</h3>
+                    <span class="q-hint">Chọn 1 đáp án</span>
+                  </div>
+                  <div class="opt-grid-short">
+                    <label class="opt-row"><input type="radio" name="q2_rooms" value="1 - 2 phòng" /> <span>1 – 2 phòng</span></label>
+                    <label class="opt-row"><input type="radio" name="q2_rooms" value="3 - 5 phòng" /> <span>3 – 5 phòng</span></label>
+                    <label class="opt-row"><input type="radio" name="q2_rooms" value="6 - 10 phòng" /> <span>6 – 10 phòng</span></label>
+                    <label class="opt-row"><input type="radio" name="q2_rooms" value="Trên 10 phòng" /> <span>Trên 10 phòng</span></label>
+                    <label class="opt-row"><input type="radio" name="q2_rooms" value="Chưa có" /> <span>Chưa có</span></label>
+                    <label class="opt-row"><input type="radio" name="q2_rooms" value="Không rõ" /> <span>Không rõ</span></label>
+                  </div>
+                  <div id="errQ2" class="field-error" role="alert"></div>
+                </div>
+
+                <!-- Câu 03 -->
+                <div class="q-block" id="qBlock3">
+                  <div class="q-label-row">
+                    <h3 class="q-title"><span class="q-num num">03.</span>Trung bình mỗi tháng, các phòng này dùng hết bao nhiêu tiền điện? *</h3>
+                    <span class="q-hint">Đơn vị: đồng/tháng</span>
+                  </div>
+                  <div class="opt-grid-short">
+                    <label class="opt-row"><input type="radio" name="q3_bill" value="Dưới 1,5 triệu đồng/tháng" /> <span class="num">Dưới 1.500.000 đồng/tháng</span></label>
+                    <label class="opt-row"><input type="radio" name="q3_bill" value="Từ 1,5 đến dưới 3,5 triệu đồng/tháng" /> <span class="num">Từ 1.500.000 đến dưới 3.500.000 đồng/tháng</span></label>
+                    <label class="opt-row"><input type="radio" name="q3_bill" value="Từ 3,5 đến dưới 7 triệu đồng/tháng" /> <span class="num">Từ 3.500.000 đến dưới 7.000.000 đồng/tháng</span></label>
+                    <label class="opt-row"><input type="radio" name="q3_bill" value="Từ 7 triệu đồng/tháng trở lên" /> <span class="num">Từ 7.000.000 đồng/tháng trở lên</span></label>
+                    <label class="opt-row"><input type="radio" name="q3_bill" value="Không rõ" /> <span>Không rõ</span></label>
+                  </div>
+                  <div id="errQ3" class="field-error" role="alert"></div>
+                </div>
+
+                <div class="step-nav">
+                  <span></span>
+                  <button type="button" class="btn btn-primary" onclick="goSurveyStep(2)">Tiếp tục →</button>
+                </div>
+              </div>
+
+              <!-- BƯỚC 2: THÓI QUEN VÀ BĂN KHOĂN -->
+              <div id="surveyStep2" class="survey-step hidden">
+                <!-- Câu 04 -->
+                <div class="q-block" id="qBlock4">
+                  <div class="q-label-row">
+                    <h3 class="q-title"><span class="q-num num">04.</span>Bạn thường gặp tình huống nào? *</h3>
+                    <span class="q-hint">Có thể chọn nhiều</span>
+                  </div>
+                  <div class="opt-grid-long">
+                    <label class="opt-row"><input type="checkbox" name="q4_waste" value="Quên tắt khi hết giờ / nghỉ trưa" data-group="q4" /> <span>Quên tắt đèn, máy lạnh khi hết giờ hoặc nghỉ trưa</span></label>
+                    <label class="opt-row"><input type="checkbox" name="q4_waste" value="Ít người ngồi 1 góc vẫn bật cả phòng" data-group="q4" /> <span>Ít người ngồi một góc vẫn bật điện cả phòng</span></label>
+                    <label class="opt-row"><input type="checkbox" name="q4_waste" value="Hay chỉnh máy lạnh 18-20 độ" data-group="q4" /> <span>Máy lạnh thường để quá lạnh (18–20°C)</span></label>
+                    <label class="opt-row"><input type="checkbox" name="q4_waste" value="Nắng sáng vẫn bật hết đèn" data-group="q4" /> <span>Trời nắng sáng vẫn bật hết đèn gần cửa sổ</span></label>
+                    <label class="opt-row"><input type="checkbox" name="q4_waste" value="Khác" id="q4OtherChk" data-group="q4" /> <span>Khác</span></label>
+                    <label class="opt-row"><input type="checkbox" name="q4_waste" value="Không gặp tình huống nào" data-group="q4" data-exclusive="true" /> <span>Không gặp tình huống nào</span></label>
+                  </div>
+                  <div id="q4OtherWrap" class="cond-input-wrap hidden">
+                    <label class="field-label" for="q4OtherInput">Mô tả tình huống khác *</label>
+                    <input id="q4OtherInput" type="text" class="plain-input" placeholder="Nhập tình huống thực tế tại cơ sở của bạn..." />
+                  </div>
+                  <div id="errQ4" class="field-error" role="alert"></div>
+                </div>
+
+                <!-- Câu 05 -->
+                <div class="q-block" id="qBlock5">
+                  <div class="q-label-row">
+                    <h3 class="q-title"><span class="q-num num">05.</span>Bạn lo ngại điều gì khi dùng ARES? *</h3>
+                    <span class="q-hint">Có thể chọn nhiều</span>
+                  </div>
+                  <div class="opt-grid-long">
+                    <label class="opt-row"><input type="checkbox" name="q5_fear" value="Sợ ngồi yên bị tắt nhầm" data-group="q5" /> <span>Đang ngồi yên bị tắt nhầm đèn hoặc máy lạnh</span></label>
+                    <label class="opt-row"><input type="checkbox" name="q5_fear" value="Lo quyền riêng tư hình ảnh" data-group="q5" /> <span>Quyền riêng tư hình ảnh trong phòng</span></label>
+                    <label class="opt-row"><input type="checkbox" name="q5_fear" value="Ngại lắp phức tạp / hỏng máy lạnh" data-group="q5" /> <span>Lắp đặt phức tạp hoặc ảnh hưởng bảo hành máy lạnh</span></label>
+                    <label class="opt-row"><input type="checkbox" name="q5_fear" value="Chi phí cao, lâu hoàn vốn" data-group="q5" /> <span>Chi phí đầu tư ban đầu và thời gian hoàn vốn</span></label>
+                    <label class="opt-row"><input type="checkbox" name="q5_fear" value="Khác" id="q5OtherChk" data-group="q5" /> <span>Khác</span></label>
+                    <label class="opt-row"><input type="checkbox" name="q5_fear" value="Chưa có lo ngại" data-group="q5" data-exclusive="true" /> <span>Chưa có lo ngại</span></label>
+                  </div>
+                  <div id="q5OtherWrap" class="cond-input-wrap hidden">
+                    <label class="field-label" for="q5OtherInput">Mô tả lo ngại khác *</label>
+                    <input id="q5OtherInput" type="text" class="plain-input" placeholder="Nhập điều bạn băn khoăn..." />
+                  </div>
+                  <div id="errQ5" class="field-error" role="alert"></div>
+                </div>
+
+                <div class="step-nav">
+                  <button type="button" class="btn" onclick="goSurveyStep(1)">← Quay lại</button>
+                  <button type="button" class="btn btn-primary" onclick="goSurveyStep(3)">Tiếp tục →</button>
+                </div>
+              </div>
+
+              <!-- BƯỚC 3: NGÂN SÁCH VÀ LIÊN HỆ -->
+              <div id="surveyStep3" class="survey-step hidden">
+                <!-- Câu 06 (Hỏi trước khi hiện bảng giá câu 07) -->
+                <div class="q-block" id="qBlock6">
+                  <div class="q-label-row">
+                    <h3 class="q-title"><span class="q-num num">06.</span>Bạn sẵn sàng chi tối đa bao nhiêu cho một phòng, bao gồm thiết bị và lắp đặt? *</h3>
+                  </div>
+                  <div style="margin-bottom:10px;">
+                    <label class="field-label" for="q6BudgetInput">Nhập mức ngân sách tối đa cho 1 phòng</label>
+                    <div class="input-unit-wrap">
+                      <input id="q6BudgetInput" type="text" inputmode="numeric" class="num" placeholder="Ví dụ: 2.500.000" oninput="onQ6BudgetTyping(this)" />
+                      <span class="unit-tag">VNĐ / phòng</span>
+                    </div>
+                  </div>
+                  <label class="opt-row" id="q6UnsureRow">
+                    <input type="checkbox" id="q6UnsureChk" onchange="onQ6UnsureToggle(this)" />
+                    <span>Chưa đủ thông tin để quyết định</span>
+                  </label>
+                  <div id="errQ6" class="field-error" role="alert"></div>
+                </div>
+
+                <!-- Câu 07 (Chỉ hiện sau khi đã trả lời câu 06, dùng chung nguồn giá với Bảng tính) -->
+                <div class="q-block hidden" id="qBlock7">
+                  <div class="q-label-row">
+                    <h3 class="q-title"><span class="q-num num">07.</span>Bạn ưu tiên hình thức thanh toán nào? *</h3>
+                    <span class="q-hint">Chọn 1 đáp án</span>
+                  </div>
+                  <div id="q7OptionsContainer" class="opt-grid-long"></div>
+                  <div id="errQ7" class="field-error" role="alert"></div>
+                </div>
+
+                <!-- Câu 08 -->
+                <div class="q-block" id="qBlock8">
+                  <div class="q-label-row">
+                    <h3 class="q-title"><span class="q-num num">08.</span>Bạn có muốn nhận thông tin khi ARES ra mắt? *</h3>
+                    <span class="q-hint">Chọn 1 đáp án</span>
+                  </div>
+                  <div class="opt-grid-long">
+                    <label class="opt-row"><input type="radio" name="q8_interest" value="Nhận thông tin và ước tính riêng" /> <span>Nhận thông tin và ước tính riêng</span></label>
+                    <label class="opt-row"><input type="radio" name="q8_interest" value="Xem kết quả vận hành trước" /> <span>Xem kết quả vận hành trước</span></label>
+                    <label class="opt-row"><input type="radio" name="q8_interest" value="Chỉ góp ý khảo sát" /> <span>Chỉ góp ý khảo sát</span></label>
+                  </div>
+
+                  <div id="q8ContactWrap" class="cond-input-wrap hidden">
+                    <label class="field-label" for="q9ContactInput">Số Zalo hoặc Email nhận thông tin (không bắt buộc)</label>
+                    <input id="q9ContactInput" type="text" class="plain-input" placeholder="Nhập số Zalo hoặc địa chỉ Email..." />
+                    <p style="margin:6px 0 0;font-size:14px;color:var(--muted);">
+                      Chỉ dùng để gửi thông tin ra mắt hoặc bản ước tính chi phí ARES theo lựa chọn của bạn. Bạn có thể bỏ qua ô này.
+                    </p>
+                  </div>
+                  <div id="errQ8" class="field-error" role="alert"></div>
+                </div>
+
+                <div id="submitErrorBanner" class="field-error" role="alert"></div>
+
+                <div class="step-nav">
+                  <button type="button" class="btn" onclick="goSurveyStep(2)">← Quay lại</button>
+                  <button type="submit" id="surveySubmitBtn" class="btn btn-primary">Gửi khảo sát</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Màn hình cảm ơn sau khi hệ thống xác nhận -->
+          <div id="surveyThankYou" class="hidden" style="text-align:center;padding:18px 8px;">
+            <div style="width:48px;height:48px;border-radius:999px;background:var(--teal-soft);color:var(--teal);display:inline-flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;margin-bottom:12px;">✓</div>
+            <h3 style="margin:0 0 8px;font-size:22px;">Cảm ơn bạn đã hoàn thành khảo sát!</h3>
+            <p style="margin:0 auto 20px;max-width:500px;color:var(--muted);font-size:15.5px;">
+              Hệ thống đã ghi nhận phản hồi của bạn cho nhóm dự án ARES. Bạn có thể kiểm tra ngay mức tiết kiệm điện dự kiến cho không gian của mình.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
+              <button type="button" class="btn btn-primary" onclick="navigateTab('calc', true)">
+                Tính chi phí cho không gian của bạn →
+              </button>
+              <button type="button" class="btn" onclick="resetSurveyForAnother()">
+                Gửi thêm phiếu khác
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Cuối trang chính: Nhẩm sơ về số tiền cần đầu tư và sinh lời (Đúng 1 nút duy nhất) -->
+      <section class="bottom-teaser" aria-label="Nhẩm sơ chi phí và mức tiết kiệm">
+        <h2 style="margin:0 0 6px;font-size:22px;font-weight:800;">Nhẩm sơ về số tiền cần đầu tư và sinh lời</h2>
+        <p style="margin:0;color:var(--muted);font-size:14.5px;">
+          Tham chiếu kịch bản thực tế <strong>Văn phòng 86 m²</strong> (20 người, 2 máy lạnh, 10 đèn 24 W, dùng 8,5 giờ/ngày × 24 ngày/tháng, hóa đơn <span class="num">1.350.000 đ/tháng</span> ở đơn giá <span class="num">4.000 đ/kWh</span>, lắp 1 bộ tiêu chuẩn):
         </p>
 
-        <div class="video-stage">
-          <div class="video-frame-wrap">
-            <video id="aresVideoPlayer" src="assets/v1_innovation_fast.mp4" autoplay muted loop playsinline controls preload="auto" poster="assets/poster_innovation.jpg"></video>
-            <button id="muteToggleBtn" type="button" onclick="toggleVideoMute()" style="position:absolute;top:12px;right:12px;z-index:10;cursor:pointer;border:1px solid rgba(255,255,255,0.22);background:rgba(7,8,18,0.78);backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:700;padding:6px 13px;border-radius:999px;">
-              🔇 Bật tiếng
-            </button>
+        <div class="teaser-grid">
+          <div class="teaser-stat">
+            <div class="teaser-stat-lbl">Chi phí lắp đặt (1 bộ)</div>
+            <div class="teaser-stat-val num" id="teaserCapex">3.300.000 đ</div>
+            <div class="teaser-stat-sub">Thiết bị 2,9 tr + lắp đặt 400k</div>
           </div>
+          <div class="teaser-stat">
+            <div class="teaser-stat-lbl">Thời gian hoàn vốn</div>
+            <div class="teaser-stat-val num" id="teaserPayback">17,5 tháng</div>
+            <div class="teaser-stat-sub num" id="teaserNetMonth">Tiết kiệm ròng +189.000 đ/tháng</div>
+          </div>
+          <div class="teaser-stat">
+            <div class="teaser-stat-lbl">Tiết kiệm ròng năm / vốn</div>
+            <div class="teaser-stat-val num" style="color:var(--teal);" id="teaserRoi">68,7% / năm</div>
+            <div class="teaser-stat-sub num" id="teaser36m">Sau 36 tháng còn +3.504.000 đ</div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:center;">
+          <button type="button" class="btn btn-primary" onclick="navigateTab('calc', true)">
+            Nhẩm nhanh theo phòng của bạn →
+          </button>
         </div>
       </section>
 
-      <!-- 2. Cơ chế hoạt động (Đúng 3 dòng ở giữa) -->
-      <section class="pillars-center">
-        <div class="sec-kicker">Cơ chế hoạt động</div>
-        <div class="pillars-list">
-          <div class="pillar-line">Không bị dừng đột ngột</div>
-          <div class="pillar-line">Bảo vệ quyền riêng tư người dùng</div>
-          <div class="pillar-line">Thoải mái cho người sử dụng</div>
-        </div>
-      </section>
-
-      <!-- 3. Khảo sát nhanh gọn (1 phút, không rườm rà) -->
-      <section id="khao-sat" class="section">
-        <div class="survey-wrap">
-          <div class="sec-head" style="text-align:center;">
-            <div class="sec-kicker">Khảo sát nhanh • 1 phút</div>
-            <h2>Góp ý nhu cầu sử dụng thực tế</h2>
-            <p>Ý kiến của bạn giúp nhóm dự án ARES hoàn thiện mức chi phí phù hợp nhất với thực tế vận hành.</p>
-          </div>
-
-          <form id="aresWebSurvey" onsubmit="submitSurvey(event)">
-            <div class="q-box">
-              <p class="q-head"><span class="q-num">01</span>Mô hình không gian của bạn? *</p>
-              <div class="choice-grid">
-                <label class="choice-item"><input type="radio" name="q1_model" value="Văn phòng công ty" required /> Văn phòng công ty</label>
-                <label class="choice-item"><input type="radio" name="q1_model" value="Trung tâm dạy học" /> Trung tâm dạy học</label>
-                <label class="choice-item"><input type="radio" name="q1_model" value="Phòng học cá nhân" /> Phòng học cá nhân</label>
-                <label class="choice-item"><input type="radio" name="q1_model" value="Coworking / Phòng họp" /> Coworking / Phòng họp</label>
-                <label class="choice-item"><input type="radio" name="q1_model" value="Cửa hàng / Café" /> Cửa hàng / Café</label>
-                <label class="choice-item"><input type="radio" name="q1_model" value="Khác" /> Mô hình khác</label>
-              </div>
-            </div>
-
-            <div class="q-box">
-              <p class="q-head"><span class="q-num">02</span>Số phòng đang dùng máy lạnh? *</p>
-              <div class="choice-grid">
-                <label class="choice-item"><input type="radio" name="q2_rooms" value="1 - 2 phòng" required /> 1 – 2 phòng</label>
-                <label class="choice-item"><input type="radio" name="q2_rooms" value="3 - 5 phòng" /> 3 – 5 phòng</label>
-                <label class="choice-item"><input type="radio" name="q2_rooms" value="6 - 10 phòng" /> 6 – 10 phòng</label>
-                <label class="choice-item"><input type="radio" name="q2_rooms" value="Trên 10 phòng" /> Trên 10 phòng</label>
-              </div>
-            </div>
-
-            <div class="q-box">
-              <p class="q-head"><span class="q-num">03</span>Tiền điện trung bình mỗi tháng? *</p>
-              <div class="choice-grid">
-                <label class="choice-item"><input type="radio" name="q3_bill" value="Dưới 1,5 triệu" required /> Dưới 1,5 triệu</label>
-                <label class="choice-item"><input type="radio" name="q3_bill" value="1,5 - 3,5 triệu" /> 1,5 – 3,5 triệu</label>
-                <label class="choice-item"><input type="radio" name="q3_bill" value="3,5 - 7 triệu" /> 3,5 – 7 triệu</label>
-                <label class="choice-item"><input type="radio" name="q3_bill" value="Trên 7 triệu" /> Trên 7 triệu</label>
-              </div>
-            </div>
-
-            <div class="q-box">
-              <p class="q-head"><span class="q-num">04</span>Tình trạng gây tốn điện thường gặp? (Chọn nhiều)</p>
-              <div class="choice-grid">
-                <label class="choice-item"><input type="checkbox" name="q4_waste" value="Quên tắt khi hết giờ / nghỉ trưa" /> Quên tắt khi hết giờ / nghỉ trưa</label>
-                <label class="choice-item"><input type="checkbox" name="q4_waste" value="Ít người ngồi 1 góc vẫn bật cả phòng" /> Ít người ngồi 1 góc vẫn bật cả phòng</label>
-                <label class="choice-item"><input type="checkbox" name="q4_waste" value="Hay chỉnh máy lạnh 18-20 độ" /> Hay chỉnh máy lạnh quá lạnh (18–20°C)</label>
-                <label class="choice-item"><input type="checkbox" name="q4_waste" value="Nắng sáng vẫn bật hết đèn" /> Trời nắng sáng vẫn bật hết đèn</label>
-              </div>
-            </div>
-
-            <div class="q-box">
-              <p class="q-head"><span class="q-num">05</span>Điều bạn băn khoăn nhất nếu lắp thiết bị tự động? (Chọn nhiều)</p>
-              <div class="choice-grid">
-                <label class="choice-item"><input type="checkbox" name="q5_fear" value="Sợ ngồi yên bị tắt nhầm" /> Sợ ngồi yên bị tắt nhầm</label>
-                <label class="choice-item"><input type="checkbox" name="q5_fear" value="Lo quyền riêng tư hình ảnh" /> Lo quyền riêng tư hình ảnh</label>
-                <label class="choice-item"><input type="checkbox" name="q5_fear" value="Ngại lắp phức tạp / hỏng máy lạnh" /> Ngại lắp đặt / ảnh hưởng máy lạnh</label>
-                <label class="choice-item"><input type="checkbox" name="q5_fear" value="Chi phí cao, lâu hoàn vốn" /> Chi phí đầu tư & thời gian hoàn vốn</label>
-              </div>
-            </div>
-
-            <div class="q-box">
-              <p class="q-head"><span class="q-num">06</span>Mức chi phí trọn gói cho 1 phòng bao nhiêu là hợp lý với bạn? *</p>
-              <div class="choice-grid">
-                <label class="choice-item"><input type="radio" name="q6_good_price" value="Dưới 2 triệu/phòng" required /> Dưới 2 triệu / phòng</label>
-                <label class="choice-item"><input type="radio" name="q6_good_price" value="2 - 3 triệu/phòng" /> 2 – 3 triệu / phòng</label>
-                <label class="choice-item"><input type="radio" name="q6_good_price" value="3 - 4 triệu/phòng" /> 3 – 4 triệu / phòng</label>
-                <label class="choice-item"><input type="radio" name="q6_good_price" value="Trên 4 triệu/phòng" /> Trên 4 triệu (nếu hoàn vốn &lt; 1 năm)</label>
-              </div>
-            </div>
-
-            <div class="q-box">
-              <p class="q-head"><span class="q-num">07</span>Hình thức thanh toán bạn ưu tiên hơn? *</p>
-              <div style="display:grid;gap:8px;">
-                <label class="choice-item"><input type="radio" name="q7_payment" value="Thiết bị ~2,5-3,3tr + Phí duy trì 49k/tháng" required /> Chi phí đầu tư ban đầu nhẹ (~2,5 – 3,3 triệu) + Phí bảo trì 49.000 đ/tháng</label>
-                <label class="choice-item"><input type="radio" name="q7_payment" value="Mua đứt 1 lần (~3,9tr), 0đ phí tháng" /> Mua đứt 1 lần (~3,9 triệu/bộ), không phí hàng tháng</label>
-                <label class="choice-item"><input type="radio" name="q7_payment" value="Chia sẻ theo % tiền điện tiết kiệm thực tế" /> Chia sẻ theo % tiền điện tiết kiệm được mỗi tháng</label>
-              </div>
-            </div>
-
-            <div class="q-box">
-              <p class="q-head"><span class="q-num">08</span>Khi sản phẩm hoàn thiện chính thức, bạn có muốn nhận thông tin & bảng ước tính riêng cho cơ sở mình không? *</p>
-              <div style="display:grid;gap:8px;">
-                <label class="choice-item"><input type="radio" name="q8_interest" value="Quan tâm - Gửi thông tin khi sản phẩm ra mắt" required /> Quan tâm — Gửi thông tin & bảng ước tính cho tôi khi ra mắt</label>
-                <label class="choice-item"><input type="radio" name="q8_interest" value="Cân nhắc - Muốn xem thêm kết quả thực tế" /> Cân nhắc — Muốn xem thêm kết quả vận hành thực tế trước</label>
-                <label class="choice-item"><input type="radio" name="q8_interest" value="Chỉ góp ý khảo sát" /> Chưa có nhu cầu — Tôi chỉ đóng góp ý kiến khảo sát</label>
-              </div>
-              <div style="margin-top:10px;">
-                <input type="text" name="q9_contact" placeholder="Số Zalo hoặc Email nhận thông tin (không bắt buộc)..." />
-              </div>
-            </div>
-
-            <button type="submit" id="submitBtn" class="btn btn-primary" style="width:100%;padding:13px;font-size:15px;">
-              Gửi khảo sát
-            </button>
-
-            <div id="surveySuccess" class="success-banner">
-              <strong>Cảm ơn bạn đã gửi khảo sát!</strong> Ý kiến của bạn đã được ghi nhận cho nhóm dự án ARES.
-            </div>
-          </form>
-        </div>
-      </section>
-
-      <!-- 4. CUỐI WEB: NHẨM SƠ VỀ SỐ TIỀN CẦN ĐẦU TƯ VÀ SINH LỜI -->
-      <section class="bottom-summary">
-        <div class="sec-kicker">Tham khảo nhanh</div>
-        <h2 style="margin:0 0 6px;font-size:clamp(20px,2.8vw,26px);">Nhẩm sơ về số tiền cần đầu tư và sinh lời</h2>
-        <p style="margin:0;color:var(--muted);font-size:14px;">Ước tính trung bình cho văn phòng hoặc phòng học có sử dụng máy lạnh:</p>
-
-        <div class="summary-3">
-          <div class="sum-card">
-            <div class="sum-lbl">Số tiền cần đầu tư</div>
-            <div class="sum-val">1,75 – 3,3 tr</div>
-            <div class="sum-sub">Trọn gói cho 1 phòng / sàn</div>
-          </div>
-          <div class="sum-card">
-            <div class="sum-lbl">Thời gian hoàn vốn</div>
-            <div class="sum-val" style="color:var(--accent-2);">10 – 16 tháng</div>
-            <div class="sum-sub">Giảm ~18% – 28% tiền điện</div>
-          </div>
-          <div class="sum-card">
-            <div class="sum-lbl">Mức sinh lời dự kiến</div>
-            <div class="sum-val" style="color:var(--green);">75% – 110%/năm</div>
-            <div class="sum-sub">Từ tiền điện tiết kiệm mỗi tháng</div>
-          </div>
-        </div>
-
-        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary" onclick="switchTab('calc')">Mở tab Nhẩm nhanh theo phòng của bạn →</button>
-          <button type="button" class="btn" onclick="switchTab('example')">Xem ví dụ 1 văn phòng thực tế →</button>
-        </div>
-      </section>
     </div>
   </main>
 
   <!-- =================================================================== -->
-  <!-- TAB 2: NHẨM NHANH (BẢNG TÍNH SƠ KHẢO — ĐỔI TAB MỚI VÀO)              -->
+  <!-- TAB 2: TÍNH CHI PHÍ (40% NHẬP LIỆU / 60% KẾT QUẢ)                   -->
   <!-- =================================================================== -->
-  <section id="tab-calc" class="tab-pane">
-    <div class="container" style="padding-top:38px;">
-      <div class="sec-head">
-        <div class="sec-kicker">Bảng tính sơ khảo</div>
-        <h2>Nhẩm nhanh số tiền cần đầu tư & % sinh lời</h2>
-        <p>Nhập số đèn và số W — hoặc chọn <strong>"Không biết số W"</strong> để chỉ cần nhập giờ dùng và tiền điện hàng tháng.</p>
-      </div>
+  <section id="tab-calc" class="tab-pane" aria-label="Bảng tính chi phí và tiền điện tiết kiệm">
+    <div class="container">
+      <h2 class="section-title">Ước tính chi phí và tiền điện tiết kiệm</h2>
+      <p class="section-desc">Kiểm tra chi phí lắp đặt, mức tiết kiệm ròng hàng tháng và thời gian hoàn vốn dựa trên hóa đơn điện của khu vực lắp ARES.</p>
 
-      <div class="calc-shell">
-        <!-- Cột nhập -->
-        <div class="panel">
-          <div class="seg-toggle">
-            <button type="button" id="btnModeDetail" class="active" onclick="setCalcMode('detail')">Nhập số đèn & số W</button>
-            <button type="button" id="btnModeQuick" onclick="setCalcMode('quick')">Không biết số W</button>
+      <div class="calc-layout">
+        <!-- CỘT NHẬP LIỆU (40%) -->
+        <div class="card-box">
+          <div class="mode-switch" role="tablist" aria-label="Chế độ ước tính">
+            <button type="button" id="btnModeQuick" class="active" onclick="setCalcMode('quick')">Ước tính nhanh</button>
+            <button type="button" id="btnModeDetail" onclick="setCalcMode('detail')">Nhập thiết bị</button>
           </div>
 
-          <div class="group-label first">1. Hóa đơn điện hàng tháng</div>
-          <div class="row-2">
-            <div>
-              <label class="flbl">Tiền điện / tháng (VNĐ)</label>
-              <input id="cBill" type="number" min="100000" step="50000" value="4500000" oninput="onBillInput()" />
-            </div>
-            <div>
-              <label class="flbl">Đơn giá (đ/kWh)</label>
-              <input id="cTariff" type="number" min="1500" step="50" value="4000" oninput="onBillInput()" />
-            </div>
-          </div>
-          <div class="row-2">
-            <div>
-              <label class="flbl">Số điện (kWh/tháng)</label>
-              <input id="cKwh" type="number" min="20" step="10" value="1125" oninput="onKwhInput()" />
-            </div>
-            <div>
-              <label class="flbl">Số phòng / sàn lắp</label>
-              <input id="cRooms" type="number" min="1" max="50" step="1" value="3" oninput="recalc()" />
+          <div class="sample-bar">
+            <span id="sampleStatusBadge" style="color:var(--muted);font-weight:600;">Đang hiển thị dữ liệu mẫu</span>
+            <div class="mini-actions">
+              <button type="button" class="link-btn" onclick="applyOfficeSampleToCalc(false)">Dùng ví dụ văn phòng 86 m²</button>
+              <button type="button" class="link-btn" onclick="clearSampleInputs()">Xóa dữ liệu mẫu</button>
             </div>
           </div>
 
-          <div class="group-label">2. Thời gian sử dụng</div>
-          <div class="row-2">
-            <div>
-              <label class="flbl">Giờ dùng / ngày</label>
-              <input id="cHours" type="number" min="1" max="24" step="0.5" value="9" oninput="recalc()" />
-            </div>
-            <div>
-              <label class="flbl">Ngày dùng / tháng</label>
-              <input id="cDays" type="number" min="5" max="31" step="1" value="25" oninput="recalc()" />
+          <!-- 1. Hóa đơn và phạm vi -->
+          <div class="form-group-title first">1. Hóa đơn điện và phạm vi khu vực</div>
+
+          <div style="margin-bottom:12px;">
+            <label class="field-label" for="cBillFormatted">Tiền điện trung bình hàng tháng *</label>
+            <div class="input-unit-wrap">
+              <input id="cBillFormatted" type="text" inputmode="numeric" class="num" value="4.500.000" oninput="onCalcBillTextInput(this)" />
+              <span class="unit-tag">đ/tháng</span>
             </div>
           </div>
 
-          <div id="detailEquipWrap">
-            <div class="group-label">3. Thiết bị trong phòng</div>
-            <div class="row-2">
-              <div>
-                <label class="flbl">Số lượng đèn</label>
-                <input id="cLights" type="number" min="0" max="600" step="1" value="24" oninput="recalc()" />
-              </div>
-              <div>
-                <label class="flbl">Công suất 1 đèn (W)</label>
-                <input id="cWatt" type="number" min="3" max="250" step="1" value="24" oninput="recalc()" />
+          <div class="grid-2">
+            <div>
+              <label class="field-label" for="cTariffFormatted">Đơn giá điện *</label>
+              <div class="input-unit-wrap">
+                <input id="cTariffFormatted" type="text" inputmode="numeric" class="num" value="4.000" oninput="onCalcTariffTextInput(this)" />
+                <span class="unit-tag">đ/kWh</span>
               </div>
             </div>
-            <div class="row-2">
-              <div>
-                <label class="flbl">Số máy lạnh</label>
-                <input id="cAcs" type="number" min="0" max="100" value="4" oninput="recalc()" />
-              </div>
-              <div>
-                <label class="flbl">Số người (trừ Laptop)</label>
-                <input id="cPeople" type="number" min="0" max="500" value="25" oninput="recalc()" />
+            <div>
+              <label class="field-label" for="cKwhInput">Hoặc sản lượng điện</label>
+              <div class="input-unit-wrap">
+                <input id="cKwhInput" type="number" min="1" step="any" class="num" value="1125" oninput="onCalcKwhDirectInput(this)" />
+                <span class="unit-tag">kWh</span>
               </div>
             </div>
           </div>
 
-          <div id="quickSpaceWrap" class="hidden">
-            <div class="group-label">3. Loại không gian</div>
-            <select id="cSpaceKind" onchange="recalc()">
-              <option value="office">Văn phòng (có Laptop/PC cá nhân)</option>
-              <option value="class">Phòng học / Phòng họp (chủ yếu Máy lạnh & Đèn)</option>
+          <div style="margin-bottom:12px;">
+            <label class="field-label" for="cBillScope">Hóa đơn này bao gồm những khu vực nào?</label>
+            <select id="cBillScope" class="plain-select" onchange="onScopeModeChange()">
+              <option value="only_ares" selected>Chỉ khu vực dự kiến lắp ARES (100% hóa đơn)</option>
+              <option value="shared_meter">Dùng chung công tơ với khu vực khác</option>
             </select>
           </div>
 
-          <div class="group-label">4. Gói đầu tư</div>
-          <select id="cPkg" onchange="recalc()">
-            <option value="standard">Gói Chuẩn: 3,3 triệu/bộ trọn gói + 49k/tháng</option>
-            <option value="byod">Tận dụng PC sẵn có: 1,75 triệu/phòng + 49k/tháng</option>
-            <option value="buyout">Mua đứt 1 lần: 3,9 triệu/bộ (0 đ phí tháng)</option>
-          </select>
+          <div id="sharedMeterWrap" class="hidden" style="margin-bottom:12px;">
+            <label class="field-label" for="cSharePct">Tỷ lệ tiền điện thuộc khu vực lắp ARES *</label>
+            <div class="input-unit-wrap">
+              <input id="cSharePct" type="number" min="1" max="100" step="1" class="num" value="60" oninput="markCustomAndRecalc()" />
+              <span class="unit-tag">%</span>
+            </div>
+          </div>
+
+          <!-- 2. Thời gian sử dụng & Loại không gian -->
+          <div class="form-group-title">2. Thời gian hoạt động</div>
+          <div class="grid-2">
+            <div>
+              <label class="field-label" for="cHours">Giờ dùng mỗi ngày *</label>
+              <div class="input-unit-wrap">
+                <input id="cHours" type="number" min="0.5" max="24" step="0.5" class="num" value="9" oninput="markCustomAndRecalc()" />
+                <span class="unit-tag">giờ/ngày</span>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="cDays">Ngày dùng mỗi tháng *</label>
+              <div class="input-unit-wrap">
+                <input id="cDays" type="number" min="1" max="31" step="1" class="num" value="25" oninput="markCustomAndRecalc()" />
+                <span class="unit-tag">ngày/tháng</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="quickSpaceGroup" style="margin-bottom:12px;">
+            <label class="field-label" for="cSpaceKind">Loại không gian lắp ARES</label>
+            <select id="cSpaceKind" class="plain-select" onchange="markCustomAndRecalc()">
+              <option value="office" selected>Văn phòng làm việc (có Laptop/PC cá nhân chiếm ~24% điện)</option>
+              <option value="class">Lớp học / Phòng họp (máy lạnh &amp; đèn chiếm ~92% điện)</option>
+              <option value="shop">Cửa hàng / Dịch vụ (thiết bị phụ trợ chiếm ~18% điện)</option>
+            </select>
+          </div>
+
+          <!-- 3. Thiết bị chi tiết (Chỉ hiện ở chế độ Nhập thiết bị) -->
+          <div id="detailEquipGroup" class="hidden">
+            <div class="form-group-title">3. Tổng số thiết bị trong khu vực lắp ARES</div>
+            <div class="grid-2">
+              <div>
+                <label class="field-label" for="cLights">Tổng số bóng / bộ đèn</label>
+                <div class="input-unit-wrap">
+                  <input id="cLights" type="number" min="0" max="2000" step="1" class="num" value="24" oninput="markCustomAndRecalc()" />
+                  <span class="unit-tag">đèn</span>
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="cWatt">Công suất mỗi đèn</label>
+                <div class="input-unit-wrap">
+                  <input id="cWatt" type="number" min="1" max="500" step="1" class="num" value="24" oninput="markCustomAndRecalc()" />
+                  <span class="unit-tag">W</span>
+                </div>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label class="field-label" for="cAcs">Số máy lạnh trong khu vực</label>
+                <div class="input-unit-wrap">
+                  <input id="cAcs" type="number" min="0" max="200" step="1" class="num" value="4" oninput="markCustomAndRecalc()" />
+                  <span class="unit-tag">máy</span>
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="cPeople">Số người làm việc / học</label>
+                <div class="input-unit-wrap">
+                  <input id="cPeople" type="number" min="0" max="2000" step="1" class="num" value="25" oninput="markCustomAndRecalc()" />
+                  <span class="unit-tag">người</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Số phòng, số bộ & gói đầu tư -->
+          <div class="form-group-title">4. Cấu hình lắp đặt và gói giá</div>
+          <div class="grid-2">
+            <div>
+              <label class="field-label" for="cRooms">Số phòng có vách ngăn</label>
+              <div class="input-unit-wrap">
+                <input id="cRooms" type="number" min="1" max="100" step="1" class="num" value="3" oninput="onRoomsInput()" />
+                <span class="unit-tag">phòng</span>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="cUnits">Số bộ ARES lắp đặt *</label>
+              <div class="input-unit-wrap">
+                <input id="cUnits" type="number" min="1" max="100" step="1" class="num" value="3" oninput="onUnitsInput()" />
+                <span class="unit-tag">bộ</span>
+              </div>
+            </div>
+          </div>
+          <p style="margin:0 0 12px;font-size:14px;color:var(--muted);">
+            Mặt bằng thông sàn (như văn phòng 86 m² có 2 máy lạnh chung một không gian) chỉ cần <strong>1 bộ</strong>; các phòng ngăn vách kín cần <strong>1 bộ/phòng</strong>.
+          </p>
+
+          <div>
+            <label class="field-label" for="cPkg">Gói đầu tư</label>
+            <select id="cPkg" class="plain-select" onchange="markCustomAndRecalc()"></select>
+          </div>
+
+          <div id="calcInputError" class="field-error" role="alert"></div>
+
+          <div class="mobile-jump-results">
+            <button type="button" class="btn btn-primary" style="width:100%;" onclick="scrollToCalcResults()">
+              Xem kết quả ↓
+            </button>
+          </div>
         </div>
 
-        <!-- Cột kết quả & biểu đồ có số -->
-        <div>
-          <div class="kpi-grid">
-            <div class="kpi-box">
-              <div class="kpi-lbl">Số tiền cần đầu tư</div>
-              <div class="kpi-val" id="outCapex">9.900.000 đ</div>
-              <div class="kpi-sub" id="outUnits">Lắp 3 bộ ARES</div>
-            </div>
-            <div class="kpi-box good">
-              <div class="kpi-lbl">Tiết kiệm ròng / tháng</div>
-              <div class="kpi-val green" id="outNetM">+668.000 đ</div>
-              <div class="kpi-sub" id="outNetY">+8,02 triệu / năm</div>
-            </div>
-            <div class="kpi-box">
-              <div class="kpi-lbl">Thời gian hoàn vốn</div>
-              <div class="kpi-val accent" id="outPayback">14,8 tháng</div>
-              <div class="kpi-sub" id="outPaybackY">~1,2 năm</div>
-            </div>
-            <div class="kpi-box good">
-              <div class="kpi-lbl">% Sinh lời / năm</div>
-              <div class="kpi-val green" id="outRoi">81,0% / năm</div>
-              <div class="kpi-sub" id="out3Y">Lãi 3 năm: +14,1 tr</div>
-            </div>
+        <!-- CỘT KẾT QUẢ (60%) -->
+        <div id="calcResultsAnchor">
+          <!-- Khi dữ liệu nhập chưa hợp lệ hoặc đang trống -->
+          <div id="calcEmptyState" class="card-box hidden" style="text-align:center;padding:36px 20px;">
+            <h3 style="margin:0 0 8px;font-size:19px;">Chưa đủ thông số hợp lệ để tính</h3>
+            <p id="calcEmptyReason" style="margin:0;color:var(--muted);font-size:15px;">
+              Vui lòng nhập tiền điện hàng tháng và đơn giá điện là số dương (giờ dùng từ 0,5–24 giờ/ngày, ngày dùng từ 1–31 ngày/tháng).
+            </p>
           </div>
 
-          <div class="panel" style="margin-bottom:14px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:12.5px;">
-              <strong>Tách sơ khảo hóa đơn điện</strong>
-              <span id="outBillSummary" style="font-family:Consolas,monospace;color:var(--accent-2);">1.125 kWh = 4.500.000 đ</span>
-            </div>
-            <div class="stack-bar">
-              <div id="barAc" style="width:68%;background:#7c5cff;"></div>
-              <div id="barLight" style="width:14%;background:#10b981;"></div>
-              <div id="barOther" style="width:18%;background:#475569;"></div>
-            </div>
-            <div class="decomp-3">
-              <div class="d-item">
-                <span style="color:var(--muted);">Máy lạnh</span>
-                <strong id="dAcVal">900 kWh (3,60 tr)</strong>
-                <span id="dAcSave" style="color:var(--green);">Giảm ~180 kWh</span>
-              </div>
-              <div class="d-item">
-                <span style="color:var(--muted);">Đèn (<span id="dWattLabel">576W</span>)</span>
-                <strong id="dLightVal">130 kWh (518k)</strong>
-                <span id="dLightSave" style="color:var(--green);">Giảm ~58 kWh</span>
-              </div>
-              <div class="d-item">
-                <span style="color:var(--muted);">Laptop / Khác</span>
-                <strong id="dOtherVal">95 kWh (380k)</strong>
-                <span style="color:var(--subtle);">Giữ nguyên</span>
-              </div>
-            </div>
-          </div>
+          <!-- Khi dữ liệu hợp lệ -->
+          <div id="calcValidResults">
+            <div id="scopeClarifyBanner" class="notice-box"></div>
+            <div id="negativeWarningBanner" class="notice-box warn hidden"></div>
 
-          <div class="panel">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px;">
-              <strong>Biểu đồ thu hồi vốn & lãi ròng 36 tháng (triệu đồng)</strong>
-              <span id="chartTag" style="font-family:Consolas,monospace;color:var(--accent-2);font-weight:700;">Hòa vốn: Tháng 15</span>
+            <!-- 4 Thẻ Kết quả 2 x 2 -->
+            <div class="kpi-2x2">
+              <div class="kpi-card">
+                <div class="kpi-title">Chi phí lắp đặt</div>
+                <div class="kpi-main num" id="resCapex">9.900.000 đ</div>
+                <div class="kpi-note num" id="resCapexSub">3 bộ × 3.300.000 đ/bộ</div>
+              </div>
+
+              <div class="kpi-card positive" id="cardNetMonth">
+                <div class="kpi-title">Tiết kiệm ròng mỗi tháng</div>
+                <div class="kpi-main teal num" id="resNetMonth">+668.000 đ/tháng</div>
+                <div class="kpi-note num" id="resNetYear">Tương đương +8.016.000 đ/năm</div>
+              </div>
+
+              <div class="kpi-card" id="cardPayback">
+                <div class="kpi-title">Thời gian hoàn vốn</div>
+                <div class="kpi-main num" id="resPayback">14,8 tháng</div>
+                <div class="kpi-note" id="resPaybackSub">Khoảng 1,2 năm vận hành</div>
+              </div>
+
+              <div class="kpi-card positive" id="cardAnnualRoi">
+                <div class="kpi-title">Tiết kiệm ròng mỗi năm so với vốn đầu tư</div>
+                <div class="kpi-main teal num" id="resRoiPct">81,0% / năm</div>
+                <div class="kpi-note num" id="resAfter36m">Số tiền còn lại sau 36 tháng, đã trừ vốn lắp đặt: +14.148.000 đ</div>
+              </div>
             </div>
-            <div id="roiSvgWrap"></div>
+
+            <!-- Mục mở rộng: Xem cách tính -->
+            <details class="how-box" id="calcHowDetails">
+              <summary>Xem cách tính chi tiết và giả định</summary>
+              <div class="how-body">
+                <p id="howScopeIntro" style="margin:12px 0 8px;color:var(--muted);"></p>
+                <table class="ledger num">
+                  <thead>
+                    <tr>
+                      <th>Khoản mục hàng tháng</th>
+                      <th>Sản lượng / Đơn vị</th>
+                      <th>Thành tiền</th>
+                    </tr>
+                  </thead>
+                  <tbody id="calcLedgerBody"></tbody>
+                </table>
+                <p style="margin:12px 0 0;font-size:14px;color:var(--muted);">
+                  <strong>Nguồn giả định &amp; công thức:</strong> Giảm <strong>45%</strong> điện đèn khu vực lắp ARES (tắt/giảm sáng vùng bàn trống &amp; bù sáng cửa sổ theo mô phỏng 4 vùng P101) và giảm <strong>20%</strong> điện máy lạnh (tự tắt khi phòng trống &amp; điều chỉnh nhiệt độ theo số người). Không can thiệp điện Laptop/PC cá nhân (<span class="num">~3,8 kWh/người/tháng</span> ở chế độ chi tiết). Điện năng nuôi hộp xử lý biên ARES tính theo công suất đo thực tế <span class="num">7 W × 24 giờ × 30 ngày = 5,04 kWh/bộ/tháng</span>. Phí bảo trì tính theo từng bộ/phòng (<span class="num">49.000 đ/tháng</span> cho gói có phí).<br />
+                  <em>Tỷ lệ tiết kiệm ròng năm = (Tiết kiệm ròng tháng × 12) / Vốn lắp đặt × 100%. Thời gian hoàn vốn = Vốn lắp đặt / Tiết kiệm ròng tháng (khi tiết kiệm ròng dương).</em>
+                </p>
+              </div>
+            </details>
+
+            <!-- Biểu đồ 36 tháng + Bảng số liệu dự phòng -->
+            <div class="card-box">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+                <strong style="font-size:16px;">Dòng tiền tích lũy trong 36 tháng (đã trừ vốn lắp đặt)</strong>
+                <span id="calcChartBadge" class="num" style="font-size:14px;font-weight:700;color:var(--teal);"></span>
+              </div>
+
+              <div class="chart-readout" id="calcChartReadout">
+                <span>Chạm hoặc di chuột vào cột trên biểu đồ để xem số tiền chính xác từng mốc.</span>
+              </div>
+
+              <div id="calcChartSvgWrap"></div>
+
+              <details style="margin-top:12px;">
+                <summary style="cursor:pointer;font-size:14px;font-weight:600;color:var(--muted);min-height:36px;display:flex;align-items:center;">
+                  Bảng số liệu chi tiết theo từng mốc tháng
+                </summary>
+                <div class="milestone-table-wrap" id="calcMilestoneTableWrap"></div>
+              </details>
+            </div>
           </div>
         </div>
       </div>
@@ -841,405 +1546,1386 @@
   </section>
 
   <!-- =================================================================== -->
-  <!-- TAB 3: VÍ DỤ VĂN PHÒNG (CHỈ 1 VÍ DỤ DUY NHẤT + BIỂU ĐỒ ĐỂ SỐ Y HỆT)  -->
+  <!-- TAB 3: VÍ DỤ VĂN PHÒNG BÌNH THẠNH (CHỈ 1 VÍ DỤ + DÙNG CHUNG HÀM)     -->
   <!-- =================================================================== -->
-  <section id="tab-example" class="tab-pane">
-    <div class="container" style="padding-top:38px;">
-      <div class="sec-head">
-        <div class="sec-kicker">Ví dụ hóa đơn thực tế • Quận Bình Thạnh</div>
-        <h2>Văn phòng 86 m² (~20 người, 2 máy lạnh)</h2>
-        <p>Mặt bằng thông sàn chỉ cần lắp <strong>01 bộ ARES duy nhất</strong> điều khiển chung cả 2 máy lạnh và hệ thống đèn.</p>
+  <section id="tab-example" class="tab-pane" aria-label="Ví dụ thực tế văn phòng 86 m2 tại Bình Thạnh">
+    <div class="container">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:20px;">
+        <div>
+          <h2 class="section-title" style="margin-bottom:4px;">Ví dụ thực tế: Văn phòng 86 m² tại Bình Thạnh</h2>
+          <p class="section-desc" style="margin:0;">Mặt bằng thông sàn khoảng 20 nhân sự, 2 máy lạnh điều khiển bằng remote — chỉ lắp 01 bộ ARES gói tiêu chuẩn.</p>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="applyOfficeSampleToCalc(true)">
+          Thử với thông số của tôi →
+        </button>
       </div>
 
-      <div class="pill-specs">
-        <span class="pill-spec">Tiền điện: 1.350.000 đ/tháng</span>
-        <span class="pill-spec">Đơn giá: 4.000 đ/số (338 kWh)</span>
-        <span class="pill-spec">2 máy lạnh + 10 đèn 24W</span>
-        <span class="pill-spec">Dùng 8,5 giờ/ngày × 24 ngày</span>
-        <span class="pill-spec">20 nhân sự (đã trừ riêng điện Laptop)</span>
-      </div>
-
-      <!-- 4 Ô SỐ LIỆU Y HỆT BÊN BẢNG TÍNH -->
-      <div class="kpi-grid">
-        <div class="kpi-box">
-          <div class="kpi-lbl">Số tiền cần đầu tư</div>
-          <div class="kpi-val" id="exCapex">3.300.000 đ</div>
-          <div class="kpi-sub">Lắp 1 bộ ARES trọn gói</div>
-        </div>
-        <div class="kpi-box good">
-          <div class="kpi-lbl">Tiết kiệm ròng / tháng</div>
-          <div class="kpi-val green" id="exNetM">+189.000 đ</div>
-          <div class="kpi-sub" id="exNetY">+2,27 triệu / năm</div>
-        </div>
-        <div class="kpi-box">
-          <div class="kpi-lbl">Thời gian hoàn vốn</div>
-          <div class="kpi-val accent" id="exPayback">17,5 tháng</div>
-          <div class="kpi-sub">Tính cả mùa nóng: ~13 tháng</div>
-        </div>
-        <div class="kpi-box good">
-          <div class="kpi-lbl">% Sinh lời / năm</div>
-          <div class="kpi-val green" id="exRoi">68,7% / năm</div>
-          <div class="kpi-sub" id="ex3Y">Lãi 3 năm: +3,50 tr</div>
-        </div>
-      </div>
-
-      <!-- TÁCH HÓA ĐƠN VĂN PHÒNG 86M2 -->
-      <div class="panel" style="margin-bottom:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:12.5px;">
-          <strong>Tách sơ khảo hóa đơn văn phòng 86 m²</strong>
-          <span style="font-family:Consolas,monospace;color:var(--accent-2);">338 kWh = 1.350.000 đ/tháng</span>
-        </div>
-        <div class="stack-bar">
-          <div style="width:63%;background:#7c5cff;"></div>
-          <div style="width:14.5%;background:#10b981;"></div>
-          <div style="width:22.5%;background:#475569;"></div>
-        </div>
-        <div class="decomp-3">
-          <div class="d-item">
-            <span style="color:var(--muted);">2 Máy lạnh</span>
-            <strong>213 kWh (850.000 đ)</strong>
-            <span style="color:var(--green);">ARES giảm ~43 kWh (+170k)</span>
+      <!-- Phần 1: Thông tin văn phòng (Đầu vào thực tế) -->
+      <div class="card-box" style="margin-bottom:18px;">
+        <h3 style="margin:0 0 4px;font-size:18px;">1. Thông tin văn phòng (Hóa đơn &amp; thiết bị đầu vào)</h3>
+        <p style="margin:0;font-size:14.5px;color:var(--muted);">Số liệu ghi nhận từ hóa đơn điện tòa nhà (chưa bao gồm mức tiết kiệm dự báo):</p>
+        <div class="example-grid-info num">
+          <div class="info-tile">
+            <div class="info-tile-lbl">Hóa đơn điện đầu vào</div>
+            <div class="info-tile-val">1.350.000 đ/tháng (337,5 kWh)</div>
+            <div style="font-size:14px;color:var(--muted);">Đơn giá gộp tòa nhà: 4.000 đ/kWh</div>
           </div>
-          <div class="d-item">
-            <span style="color:var(--muted);">10 Đèn LED (240W)</span>
-            <strong>49 kWh (196.000 đ)</strong>
-            <span style="color:var(--green);">ARES giảm ~22 kWh (+88k)</span>
+          <div class="info-tile">
+            <div class="info-tile-lbl">Thiết bị trong sàn 86 m²</div>
+            <div class="info-tile-val">2 máy lạnh + 10 đèn LED 24 W</div>
+            <div style="font-size:14px;color:var(--muted);">20 nhân sự dùng Laptop cá nhân</div>
           </div>
-          <div class="d-item">
-            <span style="color:var(--muted);">Laptop 20 người & Wi-Fi</span>
-            <strong>76 kWh (304.000 đ)</strong>
-            <span style="color:var(--subtle);">Giữ nguyên 100%</span>
+          <div class="info-tile">
+            <div class="info-tile-lbl">Thời gian &amp; cấu hình lắp</div>
+            <div class="info-tile-val">8,5 giờ/ngày × 24 ngày/tháng</div>
+            <div style="font-size:14px;color:var(--muted);">Lắp 01 bộ ARES tiêu chuẩn</div>
           </div>
         </div>
       </div>
 
-      <!-- BIỂU ĐỒ CÓ SỐ Y HỆT BÊN BẢNG TÍNH -->
-      <div class="panel">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px;">
-          <strong>Biểu đồ thu hồi vốn & lãi ròng 36 tháng — Văn phòng 86 m² (triệu đồng)</strong>
-          <span id="exChartTag" style="font-family:Consolas,monospace;color:var(--accent-2);font-weight:700;">Hòa vốn: Tháng 18</span>
+      <!-- Phần 2: Ước tính tiết kiệm (Dự báo từ cùng hàm tính với Bảng tính) -->
+      <div style="margin-bottom:18px;">
+        <h3 style="margin:0 0 12px;font-size:18px;">2. Ước tính tiết kiệm (Dự báo khi vận hành ARES)</h3>
+
+        <div class="kpi-2x2">
+          <div class="kpi-card">
+            <div class="kpi-title">Chi phí lắp đặt</div>
+            <div class="kpi-main num" id="exCapex">—</div>
+            <div class="kpi-note num" id="exCapexSub">—</div>
+          </div>
+          <div class="kpi-card positive">
+            <div class="kpi-title">Tiết kiệm ròng mỗi tháng</div>
+            <div class="kpi-main teal num" id="exNetMonth">—</div>
+            <div class="kpi-note num" id="exNetYear">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-title">Thời gian hoàn vốn</div>
+            <div class="kpi-main num" id="exPayback">—</div>
+            <div class="kpi-note" id="exPaybackSub">—</div>
+          </div>
+          <div class="kpi-card positive">
+            <div class="kpi-title">Tiết kiệm ròng mỗi năm so với vốn đầu tư</div>
+            <div class="kpi-main teal num" id="exRoiPct">—</div>
+            <div class="kpi-note num" id="exAfter36m">—</div>
+          </div>
         </div>
-        <div id="exSvgWrap"></div>
-        <div style="margin-top:14px;display:flex;justify-content:flex-end;">
-          <button type="button" class="btn btn-primary" onclick="loadOfficeToCalc()">Chỉnh sửa thử thông số này bên tab Nhẩm nhanh →</button>
+
+        <div class="card-box">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <strong style="font-size:16px;">Biểu đồ dòng tiền tích lũy 36 tháng — Văn phòng 86 m²</strong>
+            <span id="exChartBadge" class="num" style="font-size:14px;font-weight:700;color:var(--teal);"></span>
+          </div>
+          <div class="chart-readout" id="exChartReadout">
+            <span>Chạm hoặc di chuột vào cột trên biểu đồ để xem số tiền chính xác từng mốc.</span>
+          </div>
+          <div id="exChartSvgWrap"></div>
+          <div class="milestone-table-wrap" id="exMilestoneTableWrap"></div>
+        </div>
+      </div>
+
+      <!-- Phần 3: Cách tính chi tiết & Điều kiện mùa nắng nóng -->
+      <div class="card-box">
+        <h3 style="margin:0 0 8px;font-size:18px;">3. Cách tính chi tiết (Đối chiếu đủ từng khoản thu – chi)</h3>
+        <table class="ledger num">
+          <thead>
+            <tr>
+              <th>Khoản mục hàng tháng</th>
+              <th>Sản lượng / Đơn vị</th>
+              <th>Thành tiền</th>
+            </tr>
+          </thead>
+          <tbody id="exLedgerBody"></tbody>
+        </table>
+        <p style="margin:14px 0 0;font-size:14.5px;color:var(--muted);">
+          <strong>Giải thích khoản chênh 20.160 đ/tháng &amp; điều kiện mùa nắng nóng:</strong> Tổng tiền điện giảm từ máy lạnh (<span class="num">+170.032 đ</span>) và đèn (<span class="num">+88.128 đ</span>) là <span class="num">+258.160 đ/tháng</span>. Ngoài phí bảo trì phần mềm <span class="num">49.000 đ/tháng</span>, bảng tính trừ minh bạch thêm <strong><span class="num">20.160 đ/tháng</span> tiền điện vận hành chính hộp xử lý ARES</strong> (<span class="num">7 W × 24 giờ × 30 ngày = 5,04 kWh × 4.000 đ/kWh</span>), nên tiết kiệm ròng thực nhận đúng bằng <strong><span class="num">+189.000 đ/tháng</span></strong>.<br />
+          <em>Lưu ý theo mùa:</em> Hóa đơn <span class="num">1.350.000 đ/tháng</span> ở trên được ghi nhận vào giai đoạn cuối năm thời tiết mát (hoàn vốn <span class="num">17,5 tháng</span>). Vào các tháng nắng nóng cao điểm khi hai máy lạnh tăng tải khiến hóa đơn văn phòng lên mức khoảng <span class="num">1.700.000 đ/tháng</span> (ở cùng đơn giá <span class="num">4.000 đ/kWh</span> và giữ nguyên cấu hình thiết bị), mức tiết kiệm ròng tăng lên khoảng <span class="num">+259.000 đ/tháng</span>, tương ứng tốc độ hoàn vốn khoảng <strong><span class="num">12,7 – 13 tháng</span></strong>.
+        </p>
+
+        <div style="margin-top:18px;display:flex;justify-content:flex-end;">
+          <button type="button" class="btn btn-primary" onclick="applyOfficeSampleToCalc(true)">
+            Thử với thông số của tôi →
+          </button>
         </div>
       </div>
     </div>
   </section>
 
   <footer>
-    <strong>ARES</strong> • Adaptive Real-time Energy-saving System (UII Sandbox)
+    <strong>ARES</strong> — Điều chỉnh đèn và máy lạnh theo số người trong phòng • Dự án UII Sandbox (UEH)
   </footer>
 
   <script>
-    // ==================== 1. VIDEO AUTOPLAY & TIẾNG ====================
-    function toggleVideoMute() {
-      const player = document.getElementById('aresVideoPlayer');
-      const btn = document.getElementById('muteToggleBtn');
-      player.muted = !player.muted;
-      btn.textContent = player.muted ? '🔇 Bật tiếng' : '🔊 Đang bật tiếng';
-      if (!player.muted && player.paused) player.play().catch(() => {});
+    // =========================================================================
+    // 1. NGUỒN DỮ LIỆU DUY NHẤT CHO BẢNG GIÁ, PHÍ & GIẢ ĐỊNH Ở MỌI TAB
+    // =========================================================================
+    const ARES_CONFIG = {
+      assumptions: {
+        lightSaveRate: 0.45,        // Giảm 45% điện đèn vùng lắp ARES
+        acSaveRate: 0.20,           // Giảm 20% điện máy lạnh vùng lắp ARES
+        laptopKwhPerPerson: 3.8,    // ~3,8 kWh/người/tháng cho Laptop cá nhân (không can thiệp)
+        otherCapRatioDetail: 0.35,  // Trần tỷ trọng thiết bị khác ở chế độ chi tiết khi có máy lạnh
+        quickLightRatio: 0.15,      // Tỷ trọng đèn mặc định ở chế độ ước tính nhanh
+        quickOtherBySpace: {
+          office: 0.24,
+          class: 0.08,
+          shop: 0.18
+        },
+        boxPowerWatt: 7,            // Công suất đo thực tế 7W (5,04 kWh/bộ/tháng khi chạy 24/7)
+        boxMonthlyKwh: 5.04
+      },
+      packages: {
+        standard: {
+          id: 'standard',
+          calcLabel: 'Gói tiêu chuẩn: 3.300.000 đ/bộ (thiết bị 2,9 tr + lắp đặt 400k) + phí bảo trì 49.000 đ/bộ/tháng',
+          surveyLabel: 'Gói tiêu chuẩn: 3.300.000 đ/bộ (gồm thiết bị 2,9 triệu + lắp đặt 400.000 đ) + phí bảo trì 49.000 đ/bộ/tháng',
+          surveyValue: 'Gói tiêu chuẩn: 3,3tr/bộ + Phí bảo trì 49k/bộ/tháng',
+          unitCapex: 3300000,
+          hubCapexPer10: 0,
+          monthlyFeePerUnit: 49000,
+          monthlySelfKwhPerUnit: 5.04,
+          hubMonthlyKwhPer10: 0
+        },
+        byod: {
+          id: 'byod',
+          calcLabel: 'Gói dùng PC sẵn có: 1.750.000 đ/phòng (+ 1.000.000 đ cài trạm/cụm 10 phòng) + phí bảo trì 49.000 đ/phòng/tháng',
+          surveyLabel: 'Gói tận dụng PC sẵn có: 1.750.000 đ/phòng (+ 1.000.000 đ cài trạm chung) + phí bảo trì 49.000 đ/phòng/tháng',
+          surveyValue: 'Gói dùng PC sẵn có: 1,75tr/phòng (+1tr trạm) + Phí 49k/phòng/tháng',
+          unitCapex: 1750000,
+          hubCapexPer10: 1000000,
+          monthlyFeePerUnit: 49000,
+          monthlySelfKwhPerUnit: 0.9,
+          hubMonthlyKwhPer10: 6.5
+        },
+        buyout: {
+          id: 'buyout',
+          calcLabel: 'Gói mua đứt: 3.900.000 đ/bộ trọn gói — 0 đ phí bảo trì hàng tháng',
+          surveyLabel: 'Gói mua đứt trọn gói: 3.900.000 đ/bộ một lần — 0 đ phí hàng tháng',
+          surveyValue: 'Gói mua đứt 1 lần: 3,9tr/bộ, 0đ phí tháng',
+          unitCapex: 3900000,
+          hubCapexPer10: 0,
+          monthlyFeePerUnit: 0,
+          monthlySelfKwhPerUnit: 5.04,
+          hubMonthlyKwhPer10: 0
+        }
+      },
+      officeExample: {
+        mode: 'detail',
+        billVnd: 1350000,
+        tariffVnd: 4000,
+        billScope: 'only_ares',
+        sharePct: 100,
+        hoursPerDay: 8.5,
+        daysPerMonth: 24,
+        spaceKind: 'office',
+        lights: 10,
+        wattPerLight: 24,
+        acs: 2,
+        people: 20,
+        rooms: 1,
+        units: 1,
+        pkgId: 'standard'
+      },
+      defaultQuickSample: {
+        mode: 'quick',
+        billVnd: 4500000,
+        tariffVnd: 4000,
+        billScope: 'only_ares',
+        sharePct: 100,
+        hoursPerDay: 9,
+        daysPerMonth: 25,
+        spaceKind: 'office',
+        lights: 24,
+        wattPerLight: 24,
+        acs: 4,
+        people: 25,
+        rooms: 3,
+        units: 3,
+        pkgId: 'standard'
+      }
+    };
+
+    // =========================================================================
+    // 2. ĐỊNH DẠNG SỐ TIỀN & ĐỘNG CƠ TÍNH TOÁN CHUNG (KHÔNG LÀM TRÒN TRUNG GIAN)
+    // =========================================================================
+    function fmtInt(n) {
+      return Math.round(n).toLocaleString('vi-VN');
     }
 
-    window.addEventListener('DOMContentLoaded', function () {
-      const player = document.getElementById('aresVideoPlayer');
-      if (player) player.play().catch(() => {});
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('hook')) localStorage.setItem(WEBHOOK_KEY, params.get('hook'));
-      renderOfficeExample();
-      recalc();
+    function fmtVnd(n) {
+      const sign = n < -0.5 ? '-' : '';
+      return sign + Math.round(Math.abs(n)).toLocaleString('vi-VN') + ' đ';
+    }
+
+    function fmtSignedVnd(n) {
+      if (Math.abs(n) < 0.5) return '0 đ';
+      return (n > 0 ? '+' : '-') + Math.round(Math.abs(n)).toLocaleString('vi-VN') + ' đ';
+    }
+
+    function parseFormattedDigits(str) {
+      if (typeof str !== 'string') return NaN;
+      const trimmed = str.trim();
+      if (!trimmed) return NaN;
+      if (trimmed.includes('-')) return -1;
+      const digitsOnly = trimmed.replace(/[^\d]/g, '');
+      if (!digitsOnly) return NaN;
+      return Number(digitsOnly);
+    }
+
+    function formatDigitsLive(inputEl) {
+      const raw = inputEl.value;
+      if (raw.trim().startsWith('-')) {
+        return -1;
+      }
+      const digits = raw.replace(/[^\d]/g, '');
+      if (!digits) {
+        inputEl.value = '';
+        return NaN;
+      }
+      const num = Number(digits);
+      inputEl.value = num.toLocaleString('vi-VN');
+      return num;
+    }
+
+    function computeAresEstimate(inp) {
+      const pkg = ARES_CONFIG.packages[inp.pkgId] || ARES_CONFIG.packages.standard;
+      const A = ARES_CONFIG.assumptions;
+
+      const shareRatio = inp.billScope === 'shared_meter' ? (inp.sharePct / 100) : 1;
+      const scopedBillVnd = inp.billVnd * shareRatio;
+      const totalKwh = scopedBillVnd / inp.tariffVnd;
+
+      let lightKwh = 0;
+      let acKwh = 0;
+      let otherKwh = 0;
+      let totalLightWatt = 0;
+
+      if (inp.mode === 'detail') {
+        totalLightWatt = inp.lights * inp.wattPerLight;
+        const rawLightKwh = (totalLightWatt / 1000) * inp.hoursPerDay * inp.daysPerMonth;
+        lightKwh = Math.min(rawLightKwh, totalKwh * 0.45);
+        const remainingAfterLight = Math.max(0, totalKwh - lightKwh);
+        if (inp.acs > 0) {
+          otherKwh = Math.min(inp.people * A.laptopKwhPerPerson, remainingAfterLight * A.otherCapRatioDetail);
+          acKwh = Math.max(0, remainingAfterLight - otherKwh);
+        } else {
+          otherKwh = remainingAfterLight;
+          acKwh = 0;
+        }
+      } else {
+        const otherRatio = A.quickOtherBySpace[inp.spaceKind] ?? 0.24;
+        lightKwh = totalKwh * A.quickLightRatio;
+        otherKwh = totalKwh * otherRatio;
+        acKwh = Math.max(0, totalKwh - lightKwh - otherKwh);
+        totalLightWatt = (lightKwh * 1000) / Math.max(1, inp.hoursPerDay * inp.daysPerMonth);
+      }
+
+      const savedLightKwh = lightKwh * A.lightSaveRate;
+      const savedAcKwh = acKwh * A.acSaveRate;
+      const savedLightVnd = savedLightKwh * inp.tariffVnd;
+      const savedAcVnd = savedAcKwh * inp.tariffVnd;
+      const grossSaveVnd = savedLightVnd + savedAcVnd;
+
+      const hubCount = pkg.hubCapexPer10 > 0 ? Math.ceil(inp.units / 10) : 0;
+      const capexVnd = inp.units * pkg.unitCapex + hubCount * pkg.hubCapexPer10;
+
+      const selfOperateKwh = inp.units * pkg.monthlySelfKwhPerUnit + hubCount * pkg.hubMonthlyKwhPer10;
+      const selfOperateVnd = selfOperateKwh * inp.tariffVnd;
+      const maintFeeVnd = inp.units * pkg.monthlyFeePerUnit;
+
+      const netMonthVnd = grossSaveVnd - selfOperateVnd - maintFeeVnd;
+      const netYearVnd = netMonthVnd * 12;
+      const paybackMonths = netMonthVnd > 0 ? (capexVnd / netMonthVnd) : null;
+      const annualReturnPct = capexVnd > 0 ? ((netYearVnd / capexVnd) * 100) : 0;
+      const netAfter36mVnd = netMonthVnd * 36 - capexVnd;
+
+      return {
+        pkg,
+        scopedBillVnd,
+        totalKwh,
+        lightKwh,
+        acKwh,
+        otherKwh,
+        totalLightWatt,
+        savedLightKwh,
+        savedAcKwh,
+        savedLightVnd,
+        savedAcVnd,
+        grossSaveVnd,
+        hubCount,
+        capexVnd,
+        selfOperateKwh,
+        selfOperateVnd,
+        maintFeeVnd,
+        netMonthVnd,
+        netYearVnd,
+        paybackMonths,
+        annualReturnPct,
+        netAfter36mVnd
+      };
+    }
+
+    // =========================================================================
+    // 3. BIỂU ĐỒ SVG TƯƠNG TÁC + BẢNG SỐ LIỆU DỰ PHÒNG TRÊN ĐIỆN THOẠI
+    // =========================================================================
+    function renderCashflowChartAndTable(res, svgWrapId, tableWrapId, readoutId, badgeId) {
+      const milestones = [0, 6, 12, 18, 24, 30, 36];
+      const points = milestones.map(m => ({
+        month: m,
+        cashVnd: -res.capexVnd + res.netMonthVnd * m
+      }));
+
+      // Badge trạng thái hoàn vốn
+      const badgeEl = document.getElementById(badgeId);
+      if (res.paybackMonths === null) {
+        badgeEl.style.color = 'var(--warn)';
+        badgeEl.textContent = 'Chưa thể hoàn vốn với thông số này';
+      } else if (res.paybackMonths > 36) {
+        badgeEl.style.color = 'var(--warn)';
+        badgeEl.textContent = 'Hoàn vốn: ' + res.paybackMonths.toFixed(1).replace('.', ',') + ' tháng (ngoài phạm vi 36 tháng)';
+      } else {
+        badgeEl.style.color = 'var(--teal)';
+        badgeEl.textContent = 'Điểm hòa vốn: khoảng tháng ' + res.paybackMonths.toFixed(1).replace('.', ',');
+      }
+
+      const W = 640, H = 236, L = 62, R = 20, T = 30, B = 36;
+      const pw = W - L - R, ph = H - T - B;
+      const vals = points.map(p => p.cashVnd);
+      const minV = Math.min(...vals, -res.capexVnd, 0);
+      const maxV = Math.max(...vals, res.capexVnd * 0.25, 500000);
+      const span = (maxV - minV) || 1;
+      const yOf = v => T + ph * (1 - (v - minV) / span);
+      const y0 = yOf(0);
+
+      const fmtShortTr = v => {
+        if (Math.abs(v) < 5000) return '0 đ';
+        const tr = v / 1e6;
+        const sign = v > 0 ? '+' : '-';
+        return sign + Math.abs(tr).toFixed(2).replace('.', ',') + ' tr';
+      };
+
+      const stepX = pw / points.length;
+      let barsSvg = '';
+      points.forEach((pt, idx) => {
+        const cx = L + stepX * (idx + 0.5);
+        const bw = Math.min(44, stepX * 0.56);
+        const yVal = yOf(pt.cashVnd);
+        const ry = pt.cashVnd >= 0 ? yVal : y0;
+        const rh = Math.max(4, Math.abs(yVal - y0));
+        const fill = pt.cashVnd >= 0 ? 'var(--teal)' : 'var(--accent)';
+        const lblY = pt.cashVnd >= 0 ? Math.max(15, ry - 7) : Math.min(H - B - 4, ry + rh + 14);
+        const detailLabel = `Tháng ${pt.month}: Dòng tiền tích lũy ${fmtSignedVnd(pt.cashVnd)}`;
+
+        barsSvg += `
+          <g class="chart-bar-group" tabindex="0" role="button" aria-label="${detailLabel}"
+             data-readout-target="${readoutId}" data-label="${detailLabel}"
+             onmouseenter="showBarReadout(this)" onclick="showBarReadout(this)" onfocus="showBarReadout(this)"
+             style="cursor:pointer;outline:none;">
+            <rect x="${(cx - stepX / 2).toFixed(1)}" y="${T}" width="${stepX.toFixed(1)}" height="${ph}" fill="transparent" />
+            <rect x="${(cx - bw / 2).toFixed(1)}" y="${ry.toFixed(1)}" width="${bw.toFixed(1)}" height="${rh.toFixed(1)}" rx="5" fill="${fill}" />
+            <text x="${cx.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">${fmtShortTr(pt.cashVnd)}</text>
+            <text x="${cx.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="12.5" fill="var(--muted)">T${pt.month}</text>
+          </g>`;
+      });
+
+      document.getElementById(svgWrapId).innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;" role="img" aria-label="Biểu đồ dòng tiền tích lũy từ tháng 0 đến tháng 36">
+          <line x1="${L}" y1="${y0.toFixed(1)}" x2="${W - R}" y2="${y0.toFixed(1)}" stroke="var(--muted)" stroke-opacity="0.55" stroke-dasharray="4 3" />
+          <text x="${L - 8}" y="${(y0 + 4).toFixed(1)}" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--text)">Mốc 0 đ</text>
+          ${barsSvg}
+        </svg>`;
+
+      const rowsHtml = points.map(pt => {
+        const cls = pt.cashVnd >= 0 ? 'color:var(--teal);font-weight:700;' : 'color:var(--warn);font-weight:600;';
+        const status = pt.month === 0
+          ? 'Vốn lắp đặt ban đầu'
+          : (pt.cashVnd >= 0 ? 'Đã thu hồi vốn & có dư' : 'Đang thu hồi vốn');
+        return `
+          <tr>
+            <td>Tháng ${pt.month}</td>
+            <td>${status}</td>
+            <td class="num" style="${cls}">${fmtSignedVnd(pt.cashVnd)}</td>
+          </tr>`;
+      }).join('');
+
+      document.getElementById(tableWrapId).innerHTML = `
+        <table class="milestone-tbl">
+          <thead>
+            <tr>
+              <th>Thời điểm</th>
+              <th style="text-align:left;">Trạng thái</th>
+              <th>Số tiền còn lại (đã trừ vốn)</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>`;
+    }
+
+    function showBarReadout(el) {
+      const targetId = el.getAttribute('data-readout-target');
+      const text = el.getAttribute('data-label');
+      const box = document.getElementById(targetId);
+      if (box && text) {
+        box.innerHTML = `<strong class="num" style="color:var(--text);">${text}</strong>`;
+      }
+    }
+
+    function buildLedgerRowsHtml(res, tariffVnd, mode) {
+      const lightNote = `${res.savedLightKwh.toFixed(1).replace('.', ',')} kWh (giảm 45% của ${res.lightKwh.toFixed(1).replace('.', ',')} kWh đèn)`;
+      const acNote = `${res.savedAcKwh.toFixed(1).replace('.', ',')} kWh (giảm 20% của ${res.acKwh.toFixed(1).replace('.', ',')} kWh máy lạnh)`;
+      const otherNote = `${res.otherKwh.toFixed(1).replace('.', ',')} kWh (${fmtVnd(res.otherKwh * tariffVnd)}) — giữ nguyên 100%`;
+      const selfNote = `${res.selfOperateKwh.toFixed(2).replace('.', ',')} kWh × ${fmtInt(tariffVnd)} đ/kWh`;
+      const maintNote = res.maintFeeVnd > 0 ? `Phí bảo trì & phần mềm định kỳ` : `Gói mua đứt (0 đ/tháng)`;
+      const netColor = res.netMonthVnd > 0 ? 'color:var(--teal);' : 'color:var(--warn);';
+
+      return `
+        <tr>
+          <td>1. Tiền điện giảm từ máy lạnh</td>
+          <td>${acNote}</td>
+          <td style="color:var(--teal);">+${fmtVnd(res.savedAcVnd)}</td>
+        </tr>
+        <tr>
+          <td>2. Tiền điện giảm từ đèn chiếu sáng</td>
+          <td>${lightNote}</td>
+          <td style="color:var(--teal);">+${fmtVnd(res.savedLightVnd)}</td>
+        </tr>
+        <tr>
+          <td>3. Thiết bị khác (Laptop, PC, Wi-Fi...)</td>
+          <td>${otherNote}</td>
+          <td style="color:var(--muted);">0 đ (không can thiệp)</td>
+        </tr>
+        <tr>
+          <td>4. Trừ điện năng vận hành thiết bị ARES</td>
+          <td>${selfNote}</td>
+          <td style="color:var(--warn);">-${fmtVnd(res.selfOperateVnd)}</td>
+        </tr>
+        <tr>
+          <td>5. Trừ phí bảo trì &amp; cập nhật hệ thống</td>
+          <td>${maintNote}</td>
+          <td style="color:var(--warn);">${res.maintFeeVnd > 0 ? '-' + fmtVnd(res.maintFeeVnd) : '0 đ'}</td>
+        </tr>
+        <tr class="total-row">
+          <td colspan="2">Tiết kiệm ròng mỗi tháng (= 1 + 2 − 4 − 5)</td>
+          <td style="${netColor}">${fmtSignedVnd(res.netMonthVnd)}/tháng</td>
+        </tr>`;
+    }
+
+    // =========================================================================
+    // 4. ĐIỀU HƯỚNG TAB, HASH URL, BACK/FORWARD & CUỘN ĐÚNG CHIỀU CAO NAVBAR
+    // =========================================================================
+    const TAB_TO_HASH = {
+      main: '#khao-sat',
+      calc: '#tinh-chi-phi',
+      example: '#vi-du'
+    };
+
+    function resolveHashToTab(hash) {
+      const h = (hash || '').toLowerCase();
+      if (h === '#tinh-chi-phi' || h === '#nham-nhanh' || h === '#calc') return 'calc';
+      if (h === '#vi-du' || h === '#example') return 'example';
+      return 'main';
+    }
+
+    function getNavbarOffset() {
+      const nav = document.getElementById('topNavbar');
+      return (nav ? nav.getBoundingClientRect().height : 80) + 14;
+    }
+
+    function scrollElementBelowNav(el) {
+      if (!el) return;
+      const top = el.getBoundingClientRect().top + window.scrollY - getNavbarOffset();
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+
+    function navigateTab(tabName, pushHistory) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      const targetPane = document.getElementById('tab-' + tabName);
+      if (targetPane) targetPane.classList.add('active');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+
+      if (pushHistory) {
+        const targetHash = TAB_TO_HASH[tabName] || '#khao-sat';
+        if (window.location.hash !== targetHash) {
+          history.pushState({ tab: tabName }, '', targetHash);
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    window.addEventListener('popstate', function () {
+      const tab = resolveHashToTab(window.location.hash);
+      navigateTab(tab, false);
     });
 
-    // ==================== 2. ĐỔI TAB & GIAO DIỆN ====================
-    function switchTab(tabName) {
-      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-      document.getElementById('tab-' + tabName).classList.add('active');
-      document.querySelectorAll('.tab-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.tab === tabName);
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function scrollToSurveyFirstQuestion() {
+      navigateTab('main', false);
+      setTimeout(() => {
+        const anchor = document.getElementById('surveyAnchor');
+        scrollElementBelowNav(anchor);
+      }, 30);
+    }
+
+    function scrollToCalcResults() {
+      const anchor = document.getElementById('calcResultsAnchor');
+      scrollElementBelowNav(anchor);
     }
 
     function toggleTheme() {
       const isLight = document.body.classList.toggle('light');
       document.getElementById('themeBtn').textContent = isLight ? '☾ Tối' : '☀ Sáng';
-      document.getElementById('brandLogo').src = isLight ? 'assets/ares.png' : 'assets/ares-white.png';
+      const logo = document.getElementById('brandLogo');
+      if (logo) logo.src = isLight ? 'assets/ares.png' : 'assets/ares-white.png';
     }
 
-    // ==================== 3. HÀM VẼ BIỂU ĐỒ 36 THÁNG CÓ SỐ TRỰC TIẾP ====================
-    function buildChartWithNumbers(capex, netMonth) {
-      const milestones = [0, 6, 12, 18, 24, 30, 36];
-      const pts = milestones.map(m => ({ m, val: -capex + netMonth * m }));
-      const W = 640, H = 220, L = 56, R = 24, T = 28, B = 32;
-      const pw = W - L - R, ph = H - T - B;
-      const minV = Math.min(...pts.map(p => p.val), -capex, 0);
-      const maxV = Math.max(...pts.map(p => p.val), capex * 0.35, 500000);
-      const span = (maxV - minV) || 1;
-      const yOf = v => T + ph * (1 - (v - minV) / span);
-      const y0 = yOf(0);
-      const fmtTr = v => {
-        const tr = v / 1e6;
-        const sign = tr > 0.005 ? '+' : (tr < -0.005 ? '-' : '');
-        return sign + Math.abs(tr).toFixed(2).replace('.', ',') + ' tr';
-      };
+    // =========================================================================
+    // 5. VIDEO MINH HỌA (BẤM ĐỂ PHÁT + PHỤ ĐỀ TIẾNG VIỆT WEBVTT)
+    // =========================================================================
+    function initVideoPlayer() {
+      const video = document.getElementById('aresVideoPlayer');
+      const overlay = document.getElementById('videoOverlayBtn');
+      const track = document.getElementById('viCaptionTrack');
 
-      let bars = '';
-      const stepX = pw / milestones.length;
-      pts.forEach((p, idx) => {
-        const cx = L + stepX * (idx + 0.5);
-        const bw = Math.min(44, stepX * 0.58);
-        const ry = p.val >= 0 ? yOf(p.val) : y0;
-        const rh = Math.max(3, Math.abs(yOf(p.val) - y0));
-        const fill = p.val >= 0 ? '#10b981' : '#7c5cff';
-        const lblY = p.val >= 0 ? Math.max(14, ry - 7) : Math.min(H - B - 4, ry + rh + 14);
+      const vttContent = [
+        'WEBVTT',
+        '',
+        '00:00.000 --> 00:09.000',
+        'ARES: Điều chỉnh đèn và điều hòa theo số người thực tế trong từng vùng phòng.',
+        '',
+        '00:09.000 --> 00:22.000',
+        'Camera đếm vị trí người theo 4 vùng đèn — xử lý tại chỗ, không nhận diện khuôn mặt.',
+        '',
+        '00:22.000 --> 00:40.000',
+        'Khu vực trống tự động giảm sáng; khu vực có người ngồi yên vẫn giữ ánh sáng ổn định.',
+        '',
+        '00:40.000 --> 01:05.000',
+        'Thử nghiệm mạch đèn và camera thực tế tại Makerspace: người rời vùng thì đèn vùng đó tắt.',
+        '',
+        '01:05.000 --> 02:02.000',
+        'Tối ưu điện năng chiếu sáng và điều hòa tự động, bảo vệ quyền riêng tư người dùng.'
+      ].join('\n');
 
-        bars += `
-          <rect x="${(cx - bw / 2).toFixed(1)}" y="${ry.toFixed(1)}" width="${bw.toFixed(1)}" height="${rh.toFixed(1)}" rx="5" fill="${fill}" opacity="0.92" />
-          <text x="${cx.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="700" font-family="Consolas, monospace" fill="var(--text)">${fmtTr(p.val)}</text>
-          <text x="${cx.toFixed(1)}" y="${H - 9}" text-anchor="middle" font-size="11.5" fill="var(--muted)">Tháng ${p.m}</text>`;
+      try {
+        const blob = new Blob([vttContent], { type: 'text/vtt;charset=utf-8' });
+        track.src = URL.createObjectURL(blob);
+      } catch (_) {}
+
+      if (video && overlay) {
+        video.addEventListener('play', () => overlay.classList.add('hidden'));
+        video.addEventListener('ended', () => overlay.classList.remove('hidden'));
+      }
+    }
+
+    function startHeroVideo() {
+      const video = document.getElementById('aresVideoPlayer');
+      const overlay = document.getElementById('videoOverlayBtn');
+      if (!video) return;
+      overlay.classList.add('hidden');
+      video.muted = false;
+      video.play().catch(() => {
+        video.muted = true;
+        video.play().catch(() => {});
       });
-
-      return `
-        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
-          <line x1="${L}" y1="${y0.toFixed(1)}" x2="${W - R}" y2="${y0.toFixed(1)}" stroke="var(--muted)" stroke-opacity="0.45" stroke-dasharray="4 3" />
-          <text x="${L - 8}" y="${(y0 + 4).toFixed(1)}" text-anchor="end" font-size="11.5" font-weight="700" font-family="Consolas, monospace" fill="var(--accent-2)">0 đ</text>
-          ${bars}
-        </svg>`;
     }
 
-    // ==================== 4. BẢNG TÍNH SƠ KHẢO & VÍ DỤ VĂN PHÒNG ====================
-    let calcMode = 'detail';
-    let lastComputedSnapshot = {};
+    // =========================================================================
+    // 6. LOGIC BẢNG TÍNH CHI PHÍ & VÍ DỤ VĂN PHÒNG 86 M2
+    // =========================================================================
+    let calcMode = 'quick';
+    let rawBillExact = ARES_CONFIG.defaultQuickSample.billVnd;
+    let rawTariffExact = ARES_CONFIG.defaultQuickSample.tariffVnd;
+    let isSampleData = true;
+    let lastUnitsNotified = ARES_CONFIG.defaultQuickSample.units;
+    let unitChangedNoticeActive = false;
+    let lastValidCalcSnapshot = {};
 
-    function fmtVnd(n) {
-      const s = n < 0 ? '-' : '';
-      return s + Math.round(Math.abs(n)).toLocaleString('vi-VN') + ' đ';
+    function populatePackageOptions() {
+      const sel = document.getElementById('cPkg');
+      sel.innerHTML = Object.values(ARES_CONFIG.packages)
+        .map(p => `<option value="${p.id}">${p.calcLabel}</option>`)
+        .join('');
+
+      const q7Wrap = document.getElementById('q7OptionsContainer');
+      const pkgRadios = Object.values(ARES_CONFIG.packages).map(p => `
+        <label class="opt-row">
+          <input type="radio" name="q7_payment" value="${p.surveyValue}" />
+          <span>${p.surveyLabel}</span>
+        </label>`).join('');
+
+      q7Wrap.innerHTML = pkgRadios + `
+        <label class="opt-row">
+          <input type="radio" name="q7_payment" value="Chia sẻ theo phần tiền điện tiết kiệm thực tế" />
+          <span>Chia sẻ theo phần tiền điện tiết kiệm thực tế mỗi tháng</span>
+        </label>
+        <label class="opt-row">
+          <input type="radio" name="q7_payment" value="Chưa quyết định" />
+          <span>Chưa quyết định</span>
+        </label>`;
     }
 
-    function computeModel(params) {
-      const totalKwh = params.bill / params.tariff;
-      let lightKwh = 0, acKwh = 0, otherKwh = 0, totalWatt = 0;
-
-      if (params.mode === 'detail') {
-        totalWatt = params.lights * params.watt;
-        lightKwh = Math.min((totalWatt / 1000) * params.hours * params.days, totalKwh * 0.45);
-        const rem = Math.max(0, totalKwh - lightKwh);
-        otherKwh = params.acs > 0 ? Math.min(params.people * 3.8, rem * 0.35) : rem;
-        acKwh = Math.max(0, rem - otherKwh);
+    function updateSampleBadge() {
+      const badge = document.getElementById('sampleStatusBadge');
+      if (isSampleData) {
+        badge.textContent = 'Đang hiển thị dữ liệu mẫu';
+        badge.style.color = 'var(--warn)';
       } else {
-        const otherRatio = params.space === 'office' ? 0.24 : 0.08;
-        lightKwh = totalKwh * 0.15;
-        otherKwh = totalKwh * otherRatio;
-        acKwh = Math.max(0, totalKwh - lightKwh - otherKwh);
-        totalWatt = Math.round((lightKwh * 1000) / Math.max(1, params.hours * params.days));
+        badge.textContent = 'Đang tính theo dữ liệu bạn nhập';
+        badge.style.color = 'var(--teal)';
       }
-
-      const savedLightKwh = lightKwh * 0.45;
-      const savedAcKwh = acKwh * 0.20;
-      const grossSaveVnd = Math.round((savedLightKwh + savedAcKwh) * params.tariff);
-
-      let capex = params.rooms * 3300000, saas = params.rooms * 49000, selfKwh = params.rooms * 5.04;
-      if (params.pkg === 'byod') {
-        capex = params.rooms * 1750000 + Math.ceil(params.rooms / 10) * 1000000;
-        selfKwh = params.rooms * 0.9 + Math.ceil(params.rooms / 10) * 6.5;
-      } else if (params.pkg === 'buyout') {
-        capex = params.rooms * 3900000;
-        saas = 0;
-      }
-
-      const selfElecVnd = Math.round(selfKwh * params.tariff);
-      const netMonth = grossSaveVnd - selfElecVnd - saas;
-      const netYear = netMonth * 12;
-      const paybackM = netMonth > 0 ? (capex / netMonth) : null;
-      const roiPct = capex > 0 ? (netYear / capex) * 100 : 0;
-      const profit3Y = netMonth * 36 - capex;
-
-      return {
-        totalKwh, lightKwh, acKwh, otherKwh, totalWatt,
-        savedLightKwh, savedAcKwh, capex, netMonth, netYear, paybackM, roiPct, profit3Y
-      };
-    }
-
-    function renderOfficeExample() {
-      const r = computeModel({
-        mode: 'detail', bill: 1350000, tariff: 4000, rooms: 1,
-        hours: 8.5, days: 24, lights: 10, watt: 24, acs: 2, people: 20, pkg: 'standard'
-      });
-      document.getElementById('exCapex').textContent = fmtVnd(r.capex);
-      document.getElementById('exNetM').textContent = '+' + fmtVnd(r.netMonth);
-      document.getElementById('exNetY').textContent = '+' + (r.netYear / 1e6).toFixed(2).replace('.', ',') + ' triệu / năm';
-      document.getElementById('exPayback').textContent = r.paybackM.toFixed(1).replace('.', ',') + ' tháng';
-      document.getElementById('exRoi').textContent = r.roiPct.toFixed(1).replace('.', ',') + '% / năm';
-      document.getElementById('ex3Y').textContent = 'Lãi 3 năm: +' + (r.profit3Y / 1e6).toFixed(2).replace('.', ',') + ' tr';
-      document.getElementById('exChartTag').textContent = 'Hòa vốn: Tháng ' + Math.ceil(r.paybackM);
-      document.getElementById('exSvgWrap').innerHTML = buildChartWithNumbers(r.capex, r.netMonth);
-    }
-
-    function loadOfficeToCalc() {
-      setCalcMode('detail');
-      document.getElementById('cBill').value = 1350000;
-      document.getElementById('cTariff').value = 4000;
-      document.getElementById('cRooms').value = 1;
-      document.getElementById('cHours').value = 8.5;
-      document.getElementById('cDays').value = 24;
-      document.getElementById('cLights').value = 10;
-      document.getElementById('cWatt').value = 24;
-      document.getElementById('cAcs').value = 2;
-      document.getElementById('cPeople').value = 20;
-      document.getElementById('cPkg').value = 'standard';
-      onBillInput();
-      switchTab('calc');
     }
 
     function setCalcMode(m) {
       calcMode = m;
-      document.getElementById('btnModeDetail').classList.toggle('active', m === 'detail');
       document.getElementById('btnModeQuick').classList.toggle('active', m === 'quick');
-      document.getElementById('detailEquipWrap').classList.toggle('hidden', m === 'quick');
-      document.getElementById('quickSpaceWrap').classList.toggle('hidden', m === 'detail');
+      document.getElementById('btnModeDetail').classList.toggle('active', m === 'detail');
+      document.getElementById('detailEquipGroup').classList.toggle('hidden', m === 'quick');
+      document.getElementById('quickSpaceGroup').classList.toggle('hidden', m === 'detail');
       recalc();
     }
 
-    function onBillInput() {
-      const bill = Math.max(0, parseFloat(document.getElementById('cBill').value) || 0);
-      const t = Math.max(500, parseFloat(document.getElementById('cTariff').value) || 4000);
-      document.getElementById('cKwh').value = Math.round(bill / t);
+    function onScopeModeChange() {
+      const scope = document.getElementById('cBillScope').value;
+      document.getElementById('sharedMeterWrap').classList.toggle('hidden', scope !== 'shared_meter');
+      markCustomAndRecalc();
+    }
+
+    function onCalcBillTextInput(el) {
+      isSampleData = false;
+      updateSampleBadge();
+      const val = formatDigitsLive(el);
+      rawBillExact = val;
+      if (Number.isFinite(val) && val > 0 && Number.isFinite(rawTariffExact) && rawTariffExact > 0) {
+        const kwh = val / rawTariffExact;
+        document.getElementById('cKwhInput').value = Number.isInteger(kwh) ? String(kwh) : kwh.toFixed(1);
+      } else {
+        document.getElementById('cKwhInput').value = '';
+      }
       recalc();
     }
 
-    function onKwhInput() {
-      const kwh = Math.max(0, parseFloat(document.getElementById('cKwh').value) || 0);
-      const t = Math.max(500, parseFloat(document.getElementById('cTariff').value) || 4000);
-      document.getElementById('cBill').value = Math.round(kwh * t);
+    function onCalcTariffTextInput(el) {
+      isSampleData = false;
+      updateSampleBadge();
+      const val = formatDigitsLive(el);
+      rawTariffExact = val;
+      if (Number.isFinite(rawBillExact) && rawBillExact > 0 && Number.isFinite(val) && val > 0) {
+        const kwh = rawBillExact / val;
+        document.getElementById('cKwhInput').value = Number.isInteger(kwh) ? String(kwh) : kwh.toFixed(1);
+      }
       recalc();
+    }
+
+    function onCalcKwhDirectInput(el) {
+      isSampleData = false;
+      updateSampleBadge();
+      const rawStr = el.value.trim();
+      const kwh = rawStr === '' ? NaN : Number(rawStr);
+      if (Number.isFinite(kwh) && kwh > 0 && Number.isFinite(rawTariffExact) && rawTariffExact > 0) {
+        rawBillExact = kwh * rawTariffExact;
+        document.getElementById('cBillFormatted').value = Math.round(rawBillExact).toLocaleString('vi-VN');
+      } else if (!Number.isFinite(kwh) || kwh <= 0) {
+        rawBillExact = kwh;
+        document.getElementById('cBillFormatted').value = '';
+      }
+      recalc();
+    }
+
+    function onRoomsInput() {
+      isSampleData = false;
+      updateSampleBadge();
+      recalc();
+    }
+
+    function onUnitsInput() {
+      isSampleData = false;
+      updateSampleBadge();
+      unitChangedNoticeActive = true;
+      recalc();
+    }
+
+    function markCustomAndRecalc() {
+      isSampleData = false;
+      updateSampleBadge();
+      recalc();
+    }
+
+    function loadDatasetIntoCalculator(ds, asSampleLabel) {
+      isSampleData = Boolean(asSampleLabel);
+      unitChangedNoticeActive = false;
+      updateSampleBadge();
+
+      calcMode = ds.mode;
+      document.getElementById('btnModeQuick').classList.toggle('active', calcMode === 'quick');
+      document.getElementById('btnModeDetail').classList.toggle('active', calcMode === 'detail');
+      document.getElementById('detailEquipGroup').classList.toggle('hidden', calcMode === 'quick');
+      document.getElementById('quickSpaceGroup').classList.toggle('hidden', calcMode === 'detail');
+
+      rawBillExact = ds.billVnd;
+      rawTariffExact = ds.tariffVnd;
+      document.getElementById('cBillFormatted').value = ds.billVnd.toLocaleString('vi-VN');
+      document.getElementById('cTariffFormatted').value = ds.tariffVnd.toLocaleString('vi-VN');
+      const kwh = ds.billVnd / ds.tariffVnd;
+      document.getElementById('cKwhInput').value = Number.isInteger(kwh) ? String(kwh) : kwh.toFixed(1);
+
+      document.getElementById('cBillScope').value = ds.billScope;
+      document.getElementById('sharedMeterWrap').classList.toggle('hidden', ds.billScope !== 'shared_meter');
+      document.getElementById('cSharePct').value = ds.sharePct;
+
+      document.getElementById('cHours').value = ds.hoursPerDay;
+      document.getElementById('cDays').value = ds.daysPerMonth;
+      document.getElementById('cSpaceKind').value = ds.spaceKind;
+      document.getElementById('cLights').value = ds.lights;
+      document.getElementById('cWatt').value = ds.wattPerLight;
+      document.getElementById('cAcs').value = ds.acs;
+      document.getElementById('cPeople').value = ds.people;
+      document.getElementById('cRooms').value = ds.rooms;
+      document.getElementById('cUnits').value = ds.units;
+      document.getElementById('cPkg').value = ds.pkgId;
+      lastUnitsNotified = ds.units;
+
+      recalc();
+    }
+
+    function applyOfficeSampleToCalc(switchNow) {
+      loadDatasetIntoCalculator(ARES_CONFIG.officeExample, true);
+      document.getElementById('sampleStatusBadge').textContent = 'Đang dùng dữ liệu Ví dụ văn phòng 86 m²';
+      if (switchNow) {
+        navigateTab('calc', true);
+      }
+    }
+
+    function clearSampleInputs() {
+      isSampleData = false;
+      unitChangedNoticeActive = false;
+      updateSampleBadge();
+      rawBillExact = NaN;
+      document.getElementById('cBillFormatted').value = '';
+      document.getElementById('cKwhInput').value = '';
+      recalc();
+      document.getElementById('cBillFormatted').focus();
+    }
+
+    function readAndValidateCalcInputs() {
+      const billText = document.getElementById('cBillFormatted').value;
+      const tariffText = document.getElementById('cTariffFormatted').value;
+      const parsedBill = parseFormattedDigits(billText);
+      const parsedTariff = parseFormattedDigits(tariffText);
+
+      const billVnd = Number.isFinite(rawBillExact) && Math.round(rawBillExact) === parsedBill ? rawBillExact : parsedBill;
+      const tariffVnd = parsedTariff;
+
+      if (!Number.isFinite(billVnd) || billVnd <= 0) {
+        return { error: 'Vui lòng nhập tiền điện hàng tháng là số dương lớn hơn 0 đ.' };
+      }
+      if (!Number.isFinite(tariffVnd) || tariffVnd <= 0) {
+        return { error: 'Vui lòng nhập đơn giá điện là số dương lớn hơn 0 đ/kWh.' };
+      }
+
+      const billScope = document.getElementById('cBillScope').value;
+      const shareStr = document.getElementById('cSharePct').value.trim();
+      const sharePct = shareStr === '' ? NaN : Number(shareStr);
+      if (billScope === 'shared_meter' && (!Number.isFinite(sharePct) || sharePct <= 0 || sharePct > 100)) {
+        return { error: 'Tỷ lệ tiền điện thuộc khu vực lắp ARES phải nằm trong khoảng từ 1% đến 100%.' };
+      }
+
+      const hoursStr = document.getElementById('cHours').value.trim();
+      const daysStr = document.getElementById('cDays').value.trim();
+      const hoursPerDay = hoursStr === '' ? NaN : Number(hoursStr);
+      const daysPerMonth = daysStr === '' ? NaN : Number(daysStr);
+
+      if (!Number.isFinite(hoursPerDay) || hoursPerDay <= 0 || hoursPerDay > 24) {
+        return { error: 'Số giờ dùng mỗi ngày phải lớn hơn 0 và không vượt quá 24 giờ.' };
+      }
+      if (!Number.isFinite(daysPerMonth) || daysPerMonth <= 0 || daysPerMonth > 31) {
+        return { error: 'Số ngày dùng mỗi tháng phải từ 1 đến tối đa 31 ngày.' };
+      }
+
+      const roomsStr = document.getElementById('cRooms').value.trim();
+      const unitsStr = document.getElementById('cUnits').value.trim();
+      const rooms = roomsStr === '' ? NaN : Number(roomsStr);
+      const units = unitsStr === '' ? NaN : Number(unitsStr);
+
+      if (!Number.isFinite(rooms) || rooms < 1 || !Number.isInteger(rooms)) {
+        return { error: 'Số phòng phải là số nguyên từ 1 trở lên.' };
+      }
+      if (!Number.isFinite(units) || units < 1 || !Number.isInteger(units)) {
+        return { error: 'Số bộ ARES lắp đặt phải là số nguyên từ 1 trở lên.' };
+      }
+
+      let lights = 0, wattPerLight = 24, acs = 0, people = 0;
+      if (calcMode === 'detail') {
+        const lStr = document.getElementById('cLights').value.trim();
+        const wStr = document.getElementById('cWatt').value.trim();
+        const aStr = document.getElementById('cAcs').value.trim();
+        const pStr = document.getElementById('cPeople').value.trim();
+
+        lights = lStr === '' ? NaN : Number(lStr);
+        wattPerLight = wStr === '' ? NaN : Number(wStr);
+        acs = aStr === '' ? NaN : Number(aStr);
+        people = pStr === '' ? NaN : Number(pStr);
+
+        if (!Number.isFinite(lights) || lights < 0) {
+          return { error: 'Số lượng đèn không được là số âm.' };
+        }
+        if (lights > 0 && (!Number.isFinite(wattPerLight) || wattPerLight <= 0 || wattPerLight > 1000)) {
+          return { error: 'Công suất mỗi đèn phải lớn hơn 0 W.' };
+        }
+        if (!Number.isFinite(acs) || acs < 0) {
+          return { error: 'Số lượng máy lạnh không được là số âm.' };
+        }
+        if (!Number.isFinite(people) || people < 0) {
+          return { error: 'Số người trong khu vực không được là số âm.' };
+        }
+      }
+
+      return {
+        data: {
+          mode: calcMode,
+          billVnd,
+          tariffVnd,
+          billScope,
+          sharePct: billScope === 'shared_meter' ? sharePct : 100,
+          hoursPerDay,
+          daysPerMonth,
+          spaceKind: document.getElementById('cSpaceKind').value,
+          lights,
+          wattPerLight: lights === 0 ? 0 : wattPerLight,
+          acs,
+          people,
+          rooms,
+          units,
+          pkgId: document.getElementById('cPkg').value
+        }
+      };
     }
 
     function recalc() {
-      const bill = Math.max(100000, parseFloat(document.getElementById('cBill').value) || 1350000);
-      const tariff = Math.max(500, parseFloat(document.getElementById('cTariff').value) || 4000);
-      const rooms = Math.max(1, parseInt(document.getElementById('cRooms').value, 10) || 1);
-      const hours = Math.max(1, parseFloat(document.getElementById('cHours').value) || 8.5);
-      const days = Math.max(1, parseFloat(document.getElementById('cDays').value) || 24);
-      const lights = Math.max(0, parseInt(document.getElementById('cLights').value, 10) || 0);
-      const watt = Math.max(1, parseFloat(document.getElementById('cWatt').value) || 24);
-      const acs = Math.max(0, parseInt(document.getElementById('cAcs').value, 10) || 0);
-      const people = Math.max(0, parseInt(document.getElementById('cPeople').value, 10) || 0);
-      const space = document.getElementById('cSpaceKind').value;
-      const pkg = document.getElementById('cPkg').value;
+      const check = readAndValidateCalcInputs();
+      const errBox = document.getElementById('calcInputError');
+      const emptyBox = document.getElementById('calcEmptyState');
+      const validBox = document.getElementById('calcValidResults');
 
-      const r = computeModel({ mode: calcMode, bill, tariff, rooms, hours, days, lights, watt, acs, people, space, pkg });
-
-      lastComputedSnapshot = {
-        billVnd: Math.round(bill),
-        tariff: Math.round(tariff),
-        rooms: rooms,
-        hoursPerDay: hours,
-        paybackMonths: r.paybackM ? Number(r.paybackM.toFixed(1)) : -1,
-        roiAnnualPct: Number(r.roiPct.toFixed(1))
-      };
-
-      document.getElementById('outCapex').textContent = fmtVnd(r.capex);
-      document.getElementById('outUnits').textContent = 'Lắp ' + rooms + ' bộ ARES';
-      document.getElementById('outNetM').textContent = (r.netMonth >= 0 ? '+' : '') + fmtVnd(r.netMonth);
-      document.getElementById('outNetY').textContent = (r.netYear >= 0 ? '+' : '') + (r.netYear / 1e6).toFixed(2).replace('.', ',') + ' triệu / năm';
-
-      if (r.paybackM && r.paybackM > 0 && r.paybackM < 120) {
-        document.getElementById('outPayback').textContent = r.paybackM.toFixed(1).replace('.', ',') + ' tháng';
-        document.getElementById('outPaybackY').textContent = '~' + (r.paybackM / 12).toFixed(1).replace('.', ',') + ' năm';
-        document.getElementById('chartTag').textContent = 'Hòa vốn: Tháng ' + Math.ceil(r.paybackM);
-      } else {
-        document.getElementById('outPayback').textContent = 'Giảm số bộ';
-        document.getElementById('outPaybackY').textContent = 'Chưa tối ưu';
-        document.getElementById('chartTag').textContent = 'Cần giảm số bộ lắp';
+      if (check.error) {
+        errBox.textContent = check.error;
+        errBox.classList.add('visible');
+        document.getElementById('calcEmptyReason').textContent = check.error;
+        emptyBox.classList.remove('hidden');
+        validBox.classList.add('hidden');
+        return;
       }
 
-      document.getElementById('outRoi').textContent = r.roiPct.toFixed(1).replace('.', ',') + '% / năm';
-      document.getElementById('out3Y').textContent = 'Lãi 3 năm: ' + (r.profit3Y >= 0 ? '+' : '') + (r.profit3Y / 1e6).toFixed(1).replace('.', ',') + ' tr';
+      errBox.textContent = '';
+      errBox.classList.remove('visible');
+      emptyBox.classList.add('hidden');
+      validBox.classList.remove('hidden');
 
-      document.getElementById('outBillSummary').textContent = Math.round(r.totalKwh).toLocaleString('vi-VN') + ' kWh = ' + fmtVnd(bill);
-      const pAc = Math.round((r.acKwh / r.totalKwh) * 100);
-      const pL = Math.round((r.lightKwh / r.totalKwh) * 100);
-      const pO = Math.max(0, 100 - pAc - pL);
-      document.getElementById('barAc').style.width = pAc + '%';
-      document.getElementById('barLight').style.width = pL + '%';
-      document.getElementById('barOther').style.width = pO + '%';
+      const inp = check.data;
+      const res = computeAresEstimate(inp);
 
-      document.getElementById('dWattLabel').textContent = r.totalWatt + 'W';
-      document.getElementById('dAcVal').textContent = Math.round(r.acKwh) + ' kWh (' + fmtVnd(r.acKwh * tariff) + ')';
-      document.getElementById('dAcSave').textContent = 'Giảm ~' + Math.round(r.savedAcKwh) + ' kWh';
-      document.getElementById('dLightVal').textContent = Math.round(r.lightKwh) + ' kWh (' + fmtVnd(r.lightKwh * tariff) + ')';
-      document.getElementById('dLightSave').textContent = 'Giảm ~' + Math.round(r.savedLightKwh) + ' kWh';
-      document.getElementById('dOtherVal').textContent = Math.round(r.otherKwh) + ' kWh (' + fmtVnd(r.otherKwh * tariff) + ')';
+      lastValidCalcSnapshot = {
+        billVnd: Math.round(res.scopedBillVnd),
+        tariff: Math.round(inp.tariffVnd),
+        rooms: inp.units,
+        hoursPerDay: inp.hoursPerDay,
+        paybackMonths: res.paybackMonths !== null ? Number(res.paybackMonths.toFixed(1)) : -1,
+        roiAnnualPct: Number(res.annualReturnPct.toFixed(1))
+      };
 
-      document.getElementById('roiSvgWrap').innerHTML = buildChartWithNumbers(r.capex, r.netMonth);
+      // Thông báo làm rõ phạm vi điện khi thay đổi số bộ
+      const scopeBanner = document.getElementById('scopeClarifyBanner');
+      const pctTxt = inp.billScope === 'shared_meter' ? `${inp.sharePct}% tổng hóa đơn (${fmtVnd(res.scopedBillVnd)}/tháng)` : `100% hóa đơn đã nhập (${fmtVnd(res.scopedBillVnd)}/tháng)`;
+      if (unitChangedNoticeActive && inp.units < inp.rooms) {
+        scopeBanner.innerHTML = `<strong style="color:var(--text);">Phạm vi điện đang tính không đổi (${pctTxt}):</strong> Bạn đang đặt <strong>${inp.units} bộ ARES</strong> cho <strong>${inp.rooms} phòng</strong>. Cách này chỉ đúng khi các khu vực thông sàn dùng chung bộ điều khiển. Nếu bạn giảm số bộ vì <em>chỉ lắp cho một phần số phòng</em>, hãy chọn "Dùng chung công tơ" và giảm tỷ lệ % tiền điện tương ứng.`;
+      } else {
+        scopeBanner.innerHTML = `Đang tính trên phần điện thuộc khu vực lắp ARES: <strong class="num" style="color:var(--text);">${pctTxt}</strong> (<span class="num">${res.totalKwh.toFixed(1).replace('.', ',')} kWh/tháng</span>) với <strong class="num" style="color:var(--text);">${inp.units} bộ</strong> (${res.pkg.id === 'byod' ? 'gói dùng PC sẵn có' : (res.pkg.id === 'buyout' ? 'gói mua đứt' : 'gói tiêu chuẩn')}). Khi đổi số bộ ARES, chi phí thiết bị thay đổi nhưng phạm vi tiền điện khu vực đang tính giữ nguyên trừ khi bạn chỉnh lại tỷ lệ hóa đơn.`;
+      }
+
+      // 1. Chi phí lắp đặt
+      document.getElementById('resCapex').textContent = fmtVnd(res.capexVnd);
+      if (res.pkg.id === 'byod') {
+        document.getElementById('resCapexSub').textContent = `${inp.units} phòng × 1.750.000 đ + ${res.hubCount} trạm PC (1.000.000 đ)`;
+      } else {
+        document.getElementById('resCapexSub').textContent = `${inp.units} bộ × ${fmtVnd(res.pkg.unitCapex)}/bộ`;
+      }
+
+      // 2. Tiết kiệm ròng mỗi tháng
+      const cardNet = document.getElementById('cardNetMonth');
+      const elNetM = document.getElementById('resNetMonth');
+      const elNetY = document.getElementById('resNetYear');
+      elNetM.textContent = fmtSignedVnd(res.netMonthVnd) + '/tháng';
+
+      if (res.netMonthVnd > 0) {
+        cardNet.className = 'kpi-card positive';
+        elNetM.className = 'kpi-main teal num';
+        elNetY.textContent = `Tương đương ${fmtSignedVnd(res.netYearVnd)}/năm`;
+      } else {
+        cardNet.className = 'kpi-card warning';
+        elNetM.className = 'kpi-main warn num';
+        elNetY.textContent = `Chi phí duy trì cao hơn điện giảm (${fmtSignedVnd(res.netYearVnd)}/năm)`;
+      }
+
+      // 3. Thời gian hoàn vốn & Cảnh báo âm / >36 tháng
+      const cardPb = document.getElementById('cardPayback');
+      const elPb = document.getElementById('resPayback');
+      const elPbSub = document.getElementById('resPaybackSub');
+      const negWarn = document.getElementById('negativeWarningBanner');
+
+      if (res.netMonthVnd <= 0) {
+        cardPb.className = 'kpi-card warning';
+        elPb.className = 'kpi-main warn';
+        elPb.textContent = 'Chưa thể hoàn vốn với thông số này';
+        elPbSub.textContent = 'Tiết kiệm điện thấp hơn chi phí vận hành & bảo trì';
+        negWarn.classList.remove('hidden');
+        negWarn.innerHTML = `<strong>Giải thích:</strong> Với phần hóa đơn <span class="num">${fmtVnd(res.scopedBillVnd)}/tháng</span>, tiền điện giảm được từ đèn và máy lạnh (<span class="num">+${fmtVnd(res.grossSaveVnd)}/tháng</span>) đang thấp hơn tổng điện năng nuôi ${inp.units} bộ thiết bị (<span class="num">-${fmtVnd(res.selfOperateVnd)}</span>) và phí bảo trì (<span class="num">-${fmtVnd(res.maintFeeVnd)}</span>). Bạn nên giảm số bộ lắp đặt hoặc chưa cần trang bị ARES cho mức tiêu thụ nhỏ này.`;
+      } else {
+        negWarn.classList.add('hidden');
+        elPb.textContent = res.paybackMonths.toFixed(1).replace('.', ',') + ' tháng';
+        if (res.paybackMonths > 36) {
+          cardPb.className = 'kpi-card warning';
+          elPb.className = 'kpi-main warn num';
+          elPbSub.textContent = 'Hoàn vốn ngoài phạm vi biểu đồ 36 tháng (~' + (res.paybackMonths / 12).toFixed(1).replace('.', ',') + ' năm)';
+        } else {
+          cardPb.className = 'kpi-card';
+          elPb.className = 'kpi-main num';
+          elPbSub.textContent = 'Khoảng ' + (res.paybackMonths / 12).toFixed(1).replace('.', ',') + ' năm vận hành';
+        }
+      }
+
+      // 4. Tiết kiệm ròng mỗi năm so với vốn đầu tư & Số tiền còn lại sau 36 tháng
+      const cardRoi = document.getElementById('cardAnnualRoi');
+      const elRoi = document.getElementById('resRoiPct');
+      const elAfter36 = document.getElementById('resAfter36m');
+
+      const roiSign = res.annualReturnPct < -0.05 ? '-' : '';
+      elRoi.textContent = roiSign + Math.abs(res.annualReturnPct).toFixed(1).replace('.', ',') + '% / năm';
+      elAfter36.textContent = `Số tiền còn lại sau 36 tháng, đã trừ vốn lắp đặt: ${fmtSignedVnd(res.netAfter36mVnd)}`;
+
+      if (res.netAfter36mVnd >= 0 && res.annualReturnPct > 0) {
+        cardRoi.className = 'kpi-card positive';
+        elRoi.className = 'kpi-main teal num';
+        elAfter36.className = 'kpi-note num';
+      } else {
+        cardRoi.className = res.annualReturnPct <= 0 ? 'kpi-card warning' : 'kpi-card';
+        elRoi.className = res.annualReturnPct <= 0 ? 'kpi-main warn num' : 'kpi-main num';
+        elAfter36.className = res.netAfter36mVnd < 0 ? 'kpi-note warn num' : 'kpi-note num';
+      }
+
+      // 5. Bảng chi tiết cách tính
+      document.getElementById('howScopeIntro').innerHTML =
+        `Phân bổ trên hóa đơn khu vực lắp ARES <strong class="num">${fmtVnd(res.scopedBillVnd)}/tháng</strong> (<span class="num">${res.totalKwh.toFixed(1).replace('.', ',')} kWh</span> ở đơn giá <span class="num">${fmtInt(inp.tariffVnd)} đ/kWh</span>, vận hành <span class="num">${inp.hoursPerDay} giờ/ngày × ${inp.daysPerMonth} ngày/tháng</span>):`;
+      document.getElementById('calcLedgerBody').innerHTML = buildLedgerRowsHtml(res, inp.tariffVnd, inp.mode);
+
+      // 6. Biểu đồ & Bảng mốc 36 tháng
+      renderCashflowChartAndTable(res, 'calcChartSvgWrap', 'calcMilestoneTableWrap', 'calcChartReadout', 'calcChartBadge');
     }
 
-    // ==================== 5. GỬI KHẢO SÁT NGẦM (KHÔNG HIỆN LINK SHEET CÔNG KHAI) ====================
+    function renderStaticOfficeExampleAndTeaser() {
+      const exInp = ARES_CONFIG.officeExample;
+      const res = computeAresEstimate(exInp);
+
+      // Cập nhật Tab 3 (Ví dụ văn phòng Bình Thạnh) từ CÙNG hàm tính
+      document.getElementById('exCapex').textContent = fmtVnd(res.capexVnd);
+      document.getElementById('exCapexSub').textContent = '1 bộ tiêu chuẩn (2.900.000 đ thiết bị + 400.000 đ lắp đặt)';
+      document.getElementById('exNetMonth').textContent = fmtSignedVnd(res.netMonthVnd) + '/tháng';
+      document.getElementById('exNetYear').textContent = `Tương đương ${fmtSignedVnd(res.netYearVnd)}/năm`;
+      document.getElementById('exPayback').textContent = res.paybackMonths.toFixed(1).replace('.', ',') + ' tháng';
+      document.getElementById('exPaybackSub').textContent = 'Giai đoạn mùa mát (mùa nắng nóng ~13 tháng)';
+      document.getElementById('exRoiPct').textContent = res.annualReturnPct.toFixed(1).replace('.', ',') + '% / năm';
+      document.getElementById('exAfter36m').textContent =
+        `Số tiền còn lại sau 36 tháng, đã trừ vốn lắp đặt: ${fmtSignedVnd(res.netAfter36mVnd)}`;
+
+      document.getElementById('exLedgerBody').innerHTML = buildLedgerRowsHtml(res, exInp.tariffVnd, exInp.mode);
+      renderCashflowChartAndTable(res, 'exChartSvgWrap', 'exMilestoneTableWrap', 'exChartReadout', 'exChartBadge');
+
+      // Cập nhật khối Nhẩm sơ ở cuối Tab 1 đồng bộ 100% với kịch bản văn phòng 86 m2
+      document.getElementById('teaserCapex').textContent = fmtVnd(res.capexVnd);
+      document.getElementById('teaserPayback').textContent = res.paybackMonths.toFixed(1).replace('.', ',') + ' tháng';
+      document.getElementById('teaserNetMonth').textContent = `Tiết kiệm ròng ${fmtSignedVnd(res.netMonthVnd)}/tháng`;
+      document.getElementById('teaserRoi').textContent = res.annualReturnPct.toFixed(1).replace('.', ',') + '% / năm';
+      document.getElementById('teaser36m').textContent = `Sau 36 tháng còn ${fmtSignedVnd(res.netAfter36mVnd)}`;
+    }
+
+    // =========================================================================
+    // 7. PHIẾU KHẢO SÁT 3 BƯỚC, RÀNG BUỘC LOGIC & GỬI DỮ LIỆU AN TOÀN
+    // =========================================================================
+    let currentSurveyStep = 1;
+    let isSubmittingSurvey = false;
+
+    const STEP_TITLES = {
+      1: 'Bước 1/3 · Không gian sử dụng',
+      2: 'Bước 2/3 · Thói quen và băn khoăn',
+      3: 'Bước 3/3 · Ngân sách và liên hệ'
+    };
+
+    function refreshOptionRowHighlights() {
+      document.querySelectorAll('#aresSurveyForm .opt-row').forEach(row => {
+        const inp = row.querySelector('input[type="radio"], input[type="checkbox"]');
+        if (inp) row.classList.toggle('selected', inp.checked);
+      });
+    }
+
+    function setFieldError(errId, msg, focusSelector) {
+      const box = document.getElementById(errId);
+      if (!box) return;
+      if (msg) {
+        box.textContent = msg;
+        box.classList.add('visible');
+        if (focusSelector) {
+          const target = document.querySelector(focusSelector);
+          if (target) {
+            scrollElementBelowNav(box.closest('.q-block') || target);
+            target.focus({ preventScroll: true });
+          }
+        }
+      } else {
+        box.textContent = '';
+        box.classList.remove('visible');
+      }
+    }
+
+    function initSurveyInteractions() {
+      const form = document.getElementById('aresSurveyForm');
+
+      form.addEventListener('change', function (e) {
+        const t = e.target;
+
+        // Câu 01: Hiện ô Khác
+        if (t.name === 'q1_model') {
+          const isOther = t.value === 'Khác' && t.checked;
+          document.getElementById('q1OtherWrap').classList.toggle('hidden', !isOther);
+          if (isOther) document.getElementById('q1OtherInput').focus();
+          setFieldError('errQ1', '');
+        }
+        if (t.name === 'q2_rooms') setFieldError('errQ2', '');
+        if (t.name === 'q3_bill') setFieldError('errQ3', '');
+
+        // Câu 04 & 05: Lựa chọn phủ định loại trừ các lựa chọn còn lại
+        if (t.dataset.group === 'q4' || t.dataset.group === 'q5') {
+          const groupBoxes = Array.from(form.querySelectorAll(`input[data-group="${t.dataset.group}"]`));
+          const isExcl = t.dataset.exclusive === 'true';
+          if (t.checked) {
+            if (isExcl) {
+              groupBoxes.forEach(cb => { if (cb !== t) cb.checked = false; });
+            } else {
+              groupBoxes.forEach(cb => { if (cb.dataset.exclusive === 'true') cb.checked = false; });
+            }
+          }
+          if (t.dataset.group === 'q4') {
+            const otherChecked = document.getElementById('q4OtherChk').checked;
+            document.getElementById('q4OtherWrap').classList.toggle('hidden', !otherChecked);
+            setFieldError('errQ4', '');
+          } else {
+            const otherChecked = document.getElementById('q5OtherChk').checked;
+            document.getElementById('q5OtherWrap').classList.toggle('hidden', !otherChecked);
+            setFieldError('errQ5', '');
+          }
+        }
+
+        if (t.name === 'q7_payment') setFieldError('errQ7', '');
+
+        // Câu 08: Chỉ hiện ô Zalo/Email khi muốn nhận thông tin; ẩn khi chỉ góp ý
+        if (t.name === 'q8_interest') {
+          const wantContact = t.value !== 'Chỉ góp ý khảo sát';
+          const wrap = document.getElementById('q8ContactWrap');
+          wrap.classList.toggle('hidden', !wantContact);
+          if (!wantContact) {
+            document.getElementById('q9ContactInput').value = '';
+          }
+          setFieldError('errQ8', '');
+        }
+
+        refreshOptionRowHighlights();
+      });
+    }
+
+    function onQ6BudgetTyping(el) {
+      const val = formatDigitsLive(el);
+      if (Number.isFinite(val) && val > 0) {
+        document.getElementById('q6UnsureChk').checked = false;
+        setFieldError('errQ6', '');
+        revealQuestion7();
+      } else {
+        maybeHideQuestion7();
+      }
+      refreshOptionRowHighlights();
+    }
+
+    function onQ6UnsureToggle(chk) {
+      if (chk.checked) {
+        document.getElementById('q6BudgetInput').value = '';
+        setFieldError('errQ6', '');
+        revealQuestion7();
+      } else {
+        maybeHideQuestion7();
+      }
+      refreshOptionRowHighlights();
+    }
+
+    function hasValidQ6Answer() {
+      const unsure = document.getElementById('q6UnsureChk').checked;
+      const vnd = parseFormattedDigits(document.getElementById('q6BudgetInput').value);
+      return unsure || (Number.isFinite(vnd) && vnd > 0);
+    }
+
+    function revealQuestion7() {
+      document.getElementById('qBlock7').classList.remove('hidden');
+    }
+
+    function maybeHideQuestion7() {
+      if (!hasValidQ6Answer()) {
+        document.getElementById('qBlock7').classList.add('hidden');
+      }
+    }
+
+    function validateSurveyStep(step) {
+      const form = document.getElementById('aresSurveyForm');
+
+      if (step === 1) {
+        const q1 = form.querySelector('input[name="q1_model"]:checked');
+        if (!q1) {
+          setFieldError('errQ1', 'Vui lòng chọn không gian bạn muốn áp dụng ARES.', 'input[name="q1_model"]');
+          return false;
+        }
+        if (q1.value === 'Khác' && !document.getElementById('q1OtherInput').value.trim()) {
+          setFieldError('errQ1', 'Vui lòng nhập mô tả ngắn cho loại không gian "Khác".', '#q1OtherInput');
+          return false;
+        }
+        setFieldError('errQ1', '');
+
+        const q2 = form.querySelector('input[name="q2_rooms"]:checked');
+        if (!q2) {
+          setFieldError('errQ2', 'Vui lòng chọn số lượng phòng đang dùng máy lạnh.', 'input[name="q2_rooms"]');
+          return false;
+        }
+        setFieldError('errQ2', '');
+
+        const q3 = form.querySelector('input[name="q3_bill"]:checked');
+        if (!q3) {
+          setFieldError('errQ3', 'Vui lòng chọn khoảng tiền điện trung bình mỗi tháng.', 'input[name="q3_bill"]');
+          return false;
+        }
+        setFieldError('errQ3', '');
+        return true;
+      }
+
+      if (step === 2) {
+        const q4Checked = Array.from(form.querySelectorAll('input[name="q4_waste"]:checked'));
+        if (!q4Checked.length) {
+          setFieldError('errQ4', 'Vui lòng chọn ít nhất một tình huống (hoặc chọn "Không gặp tình huống nào").', 'input[name="q4_waste"]');
+          return false;
+        }
+        if (document.getElementById('q4OtherChk').checked && !document.getElementById('q4OtherInput').value.trim()) {
+          setFieldError('errQ4', 'Vui lòng mô tả ngắn tình huống "Khác".', '#q4OtherInput');
+          return false;
+        }
+        setFieldError('errQ4', '');
+
+        const q5Checked = Array.from(form.querySelectorAll('input[name="q5_fear"]:checked'));
+        if (!q5Checked.length) {
+          setFieldError('errQ5', 'Vui lòng chọn điều bạn lo ngại (hoặc chọn "Chưa có lo ngại").', 'input[name="q5_fear"]');
+          return false;
+        }
+        if (document.getElementById('q5OtherChk').checked && !document.getElementById('q5OtherInput').value.trim()) {
+          setFieldError('errQ5', 'Vui lòng mô tả ngắn lo ngại "Khác".', '#q5OtherInput');
+          return false;
+        }
+        setFieldError('errQ5', '');
+        return true;
+      }
+
+      if (step === 3) {
+        if (!hasValidQ6Answer()) {
+          setFieldError('errQ6', 'Vui lòng nhập mức chi tối đa (số tiền VNĐ dương) hoặc chọn "Chưa đủ thông tin để quyết định".', '#q6BudgetInput');
+          return false;
+        }
+        setFieldError('errQ6', '');
+        revealQuestion7();
+
+        const q7 = form.querySelector('input[name="q7_payment"]:checked');
+        if (!q7) {
+          setFieldError('errQ7', 'Vui lòng chọn hình thức thanh toán bạn ưu tiên.', 'input[name="q7_payment"]');
+          return false;
+        }
+        setFieldError('errQ7', '');
+
+        const q8 = form.querySelector('input[name="q8_interest"]:checked');
+        if (!q8) {
+          setFieldError('errQ8', 'Vui lòng chọn một tùy chọn ở câu 08.', 'input[name="q8_interest"]');
+          return false;
+        }
+        setFieldError('errQ8', '');
+        return true;
+      }
+
+      return true;
+    }
+
+    function goSurveyStep(targetStep) {
+      if (targetStep > currentSurveyStep) {
+        if (!validateSurveyStep(currentSurveyStep)) return;
+      }
+      currentSurveyStep = targetStep;
+      [1, 2, 3].forEach(s => {
+        document.getElementById('surveyStep' + s).classList.toggle('hidden', s !== currentSurveyStep);
+      });
+      document.getElementById('stepTitleText').textContent = STEP_TITLES[currentSurveyStep];
+      document.getElementById('stepCountText').textContent = `${currentSurveyStep} / 3`;
+      document.getElementById('stepProgressFill').style.width = `${(currentSurveyStep / 3) * 100}%`;
+      scrollElementBelowNav(document.getElementById('surveyAnchor'));
+    }
+
+    function bucketQ6ForLegacyStats(vnd, isUnsure) {
+      if (isUnsure || !Number.isFinite(vnd) || vnd <= 0) return 'Chưa đủ thông tin để quyết định';
+      if (vnd < 2000000) return 'Dưới 2 triệu/phòng';
+      if (vnd <= 3000000) return '2 - 3 triệu/phòng';
+      if (vnd <= 4000000) return '3 - 4 triệu/phòng';
+      return 'Trên 4 triệu/phòng';
+    }
+
     const STORAGE_KEY = 'ares_survey_minimal_v3';
     const WEBHOOK_KEY = 'ares_google_sheet_webhook_url';
     const DEFAULT_WEBHOOK = '';
 
-    async function submitSurvey(e) {
+    async function handleSurveySubmit(e) {
       e.preventDefault();
-      const btn = document.getElementById('submitBtn');
-      btn.disabled = true;
-      btn.textContent = 'Đang gửi...';
+      if (isSubmittingSurvey) return;
+      if (!validateSurveyStep(1)) { goSurveyStep(1); return; }
+      if (!validateSurveyStep(2)) { goSurveyStep(2); return; }
+      if (!validateSurveyStep(3)) return;
 
-      const fd = new FormData(e.target);
-      const entry = {
-        timestamp: new Date().toLocaleString('vi-VN'),
-        q1_model: fd.get('q1_model') || '',
-        q2_rooms: fd.get('q2_rooms') || '',
-        q3_bill: fd.get('q3_bill') || '',
-        q4_waste: fd.getAll('q4_waste').join('; '),
-        q5_fear: fd.getAll('q5_fear').join('; '),
-        q6_good_price: fd.get('q6_good_price') || '',
-        q7_payment: fd.get('q7_payment') || '',
-        q8_interest: fd.get('q8_interest') || '',
-        q9_contact: (fd.get('q9_contact') || '').trim(),
-        calc_bill_vnd: lastComputedSnapshot.billVnd || '',
-        calc_tariff: lastComputedSnapshot.tariff || '',
-        calc_rooms: lastComputedSnapshot.rooms || '',
-        calc_hours_day: lastComputedSnapshot.hoursPerDay || '',
-        calc_payback_months: lastComputedSnapshot.paybackMonths || '',
-        calc_roi_pct: lastComputedSnapshot.roiAnnualPct || ''
-      };
+      const form = e.target;
+      const submitBtn = document.getElementById('surveySubmitBtn');
+      const errBanner = document.getElementById('submitErrorBanner');
+      errBanner.classList.remove('visible');
+      errBanner.textContent = '';
 
-      try {
-        const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-        list.push(entry);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-      } catch (_) {}
-
-      if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
-        try {
-          await fetch('/api/submit', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(entry)
-          });
-        } catch (_) {}
+      let q1Val = form.querySelector('input[name="q1_model"]:checked').value;
+      if (q1Val === 'Khác') {
+        q1Val = 'Khác: ' + document.getElementById('q1OtherInput').value.trim();
       }
 
-      const hook = localStorage.getItem(WEBHOOK_KEY) || DEFAULT_WEBHOOK;
-      if (hook) {
-        try {
-          await fetch(hook, {
+      const q4List = Array.from(form.querySelectorAll('input[name="q4_waste"]:checked')).map(cb => {
+        return cb.value === 'Khác' ? ('Khác: ' + document.getElementById('q4OtherInput').value.trim()) : cb.value;
+      });
+      const q5List = Array.from(form.querySelectorAll('input[name="q5_fear"]:checked')).map(cb => {
+        return cb.value === 'Khác' ? ('Khác: ' + document.getElementById('q5OtherInput').value.trim()) : cb.value;
+      });
+
+      const isUnsure = document.getElementById('q6UnsureChk').checked;
+      const rawBudgetNum = isUnsure ? null : parseFormattedDigits(document.getElementById('q6BudgetInput').value);
+      const q6Bucket = bucketQ6ForLegacyStats(rawBudgetNum, isUnsure);
+      const q6RawStr = isUnsure ? 'Chưa đủ thông tin' : String(Math.round(rawBudgetNum));
+
+      const q8Val = form.querySelector('input[name="q8_interest"]:checked').value;
+      const cleanContact = q8Val === 'Chỉ góp ý khảo sát'
+        ? ''
+        : document.getElementById('q9ContactInput').value.trim();
+
+      const payload = {
+        timestamp: new Date().toLocaleString('vi-VN'),
+        q1_model: q1Val,
+        q2_rooms: form.querySelector('input[name="q2_rooms"]:checked').value,
+        q3_bill: form.querySelector('input[name="q3_bill"]:checked').value,
+        q4_waste: q4List.join('; '),
+        q5_fear: q5List.join('; '),
+        q6_good_price: q6Bucket,
+        q6_raw_vnd: q6RawStr,
+        q7_payment: form.querySelector('input[name="q7_payment"]:checked').value,
+        q8_interest: q8Val,
+        q9_contact: cleanContact,
+        calc_bill_vnd: lastValidCalcSnapshot.billVnd || '',
+        calc_tariff: lastValidCalcSnapshot.tariff || '',
+        calc_rooms: lastValidCalcSnapshot.rooms || '',
+        calc_hours_day: lastValidCalcSnapshot.hoursPerDay || '',
+        calc_payback_months: lastValidCalcSnapshot.paybackMonths || '',
+        calc_roi_pct: lastValidCalcSnapshot.roiAnnualPct || ''
+      };
+
+      isSubmittingSurvey = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Đang gửi khảo sát...';
+
+      const isLocalServer = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+      const hookUrl = localStorage.getItem(WEBHOOK_KEY) || DEFAULT_WEBHOOK;
+
+      try {
+        if (isLocalServer) {
+          const qs = new URLSearchParams(window.location.search);
+          const apiPath = qs.get('fail') === '1'
+            ? '/api/submit?test=1&fail=1'
+            : (qs.get('test') === '1' ? '/api/submit?test=1' : '/api/submit');
+          const resp = await fetch(apiPath, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          const data = await resp.json();
+          if (!data || !data.ok) throw new Error('Server rejected payload');
+        } else if (hookUrl) {
+          await fetch(hookUrl, {
             method: 'POST',
             mode: 'no-cors',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(entry)
+            body: JSON.stringify(payload)
           });
+        } else if (!navigator.onLine) {
+          throw new Error('Offline');
+        }
+
+        // Lưu bản ghi cục bộ sau khi xác nhận gửi thành công
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+          saved.push(payload);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
         } catch (_) {}
+
+        document.getElementById('surveyFormContainer').classList.add('hidden');
+        document.getElementById('surveyThankYou').classList.remove('hidden');
+        scrollElementBelowNav(document.getElementById('surveyAnchor'));
+      } catch (err) {
+        errBanner.textContent = 'Chưa thể gửi phiếu khảo sát do gián đoạn kết nối. Câu trả lời của bạn vẫn được giữ nguyên — vui lòng bấm "Thử gửi lại".';
+        errBanner.classList.add('visible');
+        submitBtn.textContent = 'Thử gửi lại';
+      } finally {
+        isSubmittingSurvey = false;
+        submitBtn.disabled = false;
+      }
+    }
+
+    function resetSurveyForAnother() {
+      const form = document.getElementById('aresSurveyForm');
+      form.reset();
+      ['q1OtherWrap', 'q4OtherWrap', 'q5OtherWrap', 'qBlock7', 'q8ContactWrap'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById('surveySubmitBtn').textContent = 'Gửi khảo sát';
+      refreshOptionRowHighlights();
+      document.getElementById('surveyThankYou').classList.add('hidden');
+      document.getElementById('surveyFormContainer').classList.remove('hidden');
+      goSurveyStep(1);
+    }
+
+    // =========================================================================
+    // 8. KHỞI TẠO TOÀN TRANG
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', function () {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('hook')) {
+        localStorage.setItem(WEBHOOK_KEY, params.get('hook'));
       }
 
-      btn.disabled = false;
-      btn.textContent = 'Gửi khảo sát';
-      e.target.reset();
-      const banner = document.getElementById('surveySuccess');
-      banner.style.display = 'block';
-      banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
+      populatePackageOptions();
+      initVideoPlayer();
+      initSurveyInteractions();
+      renderStaticOfficeExampleAndTeaser();
+      loadDatasetIntoCalculator(ARES_CONFIG.defaultQuickSample, true);
+
+      const initialTab = resolveHashToTab(window.location.hash);
+      navigateTab(initialTab, false);
+    });
   </script>
 </body>
 </html>
