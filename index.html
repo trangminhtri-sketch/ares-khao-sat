@@ -996,11 +996,11 @@
 
         <div class="video-card">
           <div class="video-wrap">
-            <video id="aresVideoPlayer" src="assets/v1_innovation_fast.mp4" controls playsinline preload="metadata" poster="assets/poster_innovation.jpg">
+            <video id="aresVideoPlayer" src="assets/v1_innovation_fast.mp4" autoplay muted loop playsinline controls preload="auto" poster="assets/poster_innovation.jpg">
               <track id="viCaptionTrack" kind="captions" srclang="vi" label="Tiếng Việt" default />
             </video>
-            <button type="button" id="videoOverlayBtn" class="video-overlay-play" onclick="startHeroVideo()" aria-label="Phát video minh họa ARES">
-              <span class="play-pill">▶ Xem video minh họa (02:02)</span>
+            <button type="button" id="muteToggleBtn" onclick="toggleHeroVideoMute()" aria-label="Bật hoặc tắt tiếng video" style="position:absolute;top:10px;right:10px;z-index:10;cursor:pointer;min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid rgba(245,247,255,0.28);background:rgba(11,16,32,0.84);backdrop-filter:blur(8px);color:#F5F7FF;font-family:inherit;font-size:14px;font-weight:700;">
+              🔇 Bật tiếng
             </button>
           </div>
           <div class="video-meta">
@@ -2080,11 +2080,18 @@
     }
 
     // =========================================================================
-    // 5. VIDEO MINH HỌA (BẤM ĐỂ PHÁT + PHỤ ĐỀ TIẾNG VIỆT WEBVTT)
+    // 5. VIDEO MINH HỌA (TỰ ĐỘNG PHÁT NGAY + NÚT BẬT TIẾNG + PHỤ ĐỀ WEBVTT)
     // =========================================================================
+    function syncMuteButtonLabel() {
+      const video = document.getElementById('aresVideoPlayer');
+      const btn = document.getElementById('muteToggleBtn');
+      if (!video || !btn) return;
+      const isMuted = video.muted || video.volume === 0;
+      btn.textContent = isMuted ? '🔇 Bật tiếng' : '🔊 Đang bật tiếng';
+    }
+
     function initVideoPlayer() {
       const video = document.getElementById('aresVideoPlayer');
-      const overlay = document.getElementById('videoOverlayBtn');
       const track = document.getElementById('viCaptionTrack');
 
       const vttContent = [
@@ -2111,22 +2118,20 @@
         track.src = URL.createObjectURL(blob);
       } catch (_) {}
 
-      if (video && overlay) {
-        video.addEventListener('play', () => overlay.classList.add('hidden'));
-        video.addEventListener('ended', () => overlay.classList.remove('hidden'));
+      if (video) {
+        video.addEventListener('volumechange', syncMuteButtonLabel);
+        video.muted = true;
+        video.play().catch(() => {});
       }
     }
 
-    function startHeroVideo() {
+    function toggleHeroVideoMute() {
       const video = document.getElementById('aresVideoPlayer');
-      const overlay = document.getElementById('videoOverlayBtn');
       if (!video) return;
-      overlay.classList.add('hidden');
-      video.muted = false;
-      video.play().catch(() => {
-        video.muted = true;
-        video.play().catch(() => {});
-      });
+      video.muted = !video.muted;
+      if (!video.muted && video.volume === 0) video.volume = 1;
+      syncMuteButtonLabel();
+      if (video.paused) video.play().catch(() => {});
     }
 
     // =========================================================================
